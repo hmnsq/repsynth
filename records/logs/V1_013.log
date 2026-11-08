@@ -1,0 +1,24 @@
+=== acceptance P4.2
++ /usr/local/bin/python3 -m repsynth tiera qemu
+moved anchor: 4 ANCHOR MOVED: target/riscv/translate.c: anchor '#include "insn_trans/trans_xventanacondops.c.inc"' found 0 times (expected exactly once); the pinned tree has moved, so nothing was written
+{
+ "generated_written": [],
+ "patch_exit": 0,
+ "patch_log_tail": "present target/riscv/cpu_cfg_fields.h.inc: BOOL_FIELD(ext_xayepd)\npresent target/riscv/cpu_cfg.h: MATERIALISE_EXT_PREDICATE(xayepd)\npresent target/riscv/cpu.c: MULTI_EXT_CFG_BOOL(\"x-xayepd\", ext_xayepd, false),\npresent target/riscv/helper.h: #include \"xaye/packed_decimal/helper_xayepd.h\"\npresent target/riscv/translate.c: #include \"decode-xayepd.c.inc\" | #include \"xaye/packed_decimal/trans_xayepd.c.inc\"\npresent target/riscv/translate.c: { has_xayepd_p, decode_xayepd },",
+ "reapply_changes_nothing": true,
+ "build": {
+  "exit": 0,
+  "started_utc": "2026-11-06T03:53:47Z",
+  "elapsed": "0:00.70",
+  "peak_rss_kb": 62528,
+  "log": ".cache/logs/qemu_patched_make.log",
+  "parallelism": "-j3 (4 processors, 15 GB; contract limit)"
+ },
+ "moved_anchor": {
+  "exit": 4,
+  "stderr": "ANCHOR MOVED: target/riscv/translate.c: anchor '#include \"insn_trans/trans_xventanacondops.c.inc\"' found 0 times (expected exactly once); the pinned tree has moved, so nothing was written",
+  "tree_unchanged": true
+ }
+}
+record /home/user/build/repsynth/records/20261106T035351Z_P4.2_qemu.json
+

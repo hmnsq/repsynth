@@ -1,0 +1,7 @@
+{
+  "packet": "P4.6",
+  "state": "wired_unproven",
+  "evidence": [],
+  "summary": "Code complete; acceptance not run in the completion round. step_xv6 in repsynth/lanes/tiera.py builds the derived xv6-riscv with the test programs and boots it under the patched qemu-system-riscv64. Acceptance: repsynth tiera xv6.",
+  "blocked_by": []
+}

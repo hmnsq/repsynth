@@ -1,0 +1,30 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "python3 -m repsynth capability --selftest",
+    "exit_code": 0,
+    "finished_utc": "2026-11-06T18:51:55Z",
+    "image_digests": {},
+    "inputs": {},
+    "packet": "P12.6",
+    "started_utc": "2026-11-06T18:51:53Z",
+    "state": "done",
+    "step": "selftest",
+    "tool_versions": {}
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "3b6d644274e3047b196df814317fe29b72d5802e94a70a4a2fc8ce4a2580d1da"
+      },
+      "name": "reports/xsc/selftest.json"
+    },
+    {
+      "digest": {
+        "sha256": "01c0a9a428a4ef0bfefc4b04546910691e2ba9d06df1a4e5fde23aa28e4982e6"
+      },
+      "name": "records/20261106T185155Z_P12.6_selftest.json"
+    }
+  ]
+}

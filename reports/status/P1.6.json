@@ -1,0 +1,9 @@
+{
+  "packet": "P1.6",
+  "state": "done",
+  "evidence": [
+    "records/20261106T032830Z_P1.6_acceptance.json"
+  ],
+  "summary": "Executing APCISR on its corpus reproduces every extracted cell assignment.",
+  "blocked_by": []
+}

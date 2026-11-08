@@ -1,0 +1,172 @@
+{
+  "command": "python3 -m repsynth legacy",
+  "exit_code": 0,
+  "finished_utc": "2026-11-06T19:00:57Z",
+  "image_digests": {},
+  "inputs": {},
+  "notes": "",
+  "outputs": {
+    "reports/software/legacy_and_codecs.json": "760a9ef591bedf0d29fb4f4553bf0b3207c9280ed156c6659c92769f1acb89c1"
+  },
+  "packet": "P2.2",
+  "results": {
+    "codecs": {
+      "alfox": {
+        "cases": 3,
+        "javascript": true,
+        "native": true,
+        "ok": true,
+        "python": true,
+        "wasm": true
+      },
+      "anahiero": {
+        "cases": 3,
+        "javascript": true,
+        "native": true,
+        "ok": true,
+        "python": true,
+        "wasm": true
+      },
+      "ayeun": {
+        "cases": 3,
+        "javascript": true,
+        "native": true,
+        "ok": true,
+        "python": true,
+        "wasm": true
+      },
+      "bangla": {
+        "cases": 3,
+        "javascript": true,
+        "native": true,
+        "ok": true,
+        "python": true,
+        "wasm": true
+      },
+      "genes": {
+        "cases": 3,
+        "javascript": true,
+        "native": true,
+        "ok": true,
+        "python": true,
+        "wasm": true
+      },
+      "hands": {
+        "cases": 3,
+        "javascript": true,
+        "native": true,
+        "ok": true,
+        "python": true,
+        "wasm": true
+      },
+      "hiero": {
+        "cases": 3,
+        "javascript": true,
+        "native": true,
+        "ok": true,
+        "python": true,
+        "wasm": true
+      },
+      "indus": {
+        "cases": 3,
+        "javascript": true,
+        "native": true,
+        "ok": true,
+        "python": true,
+        "wasm": true
+      },
+      "saga": {
+        "cases": 3,
+        "javascript": true,
+        "native": true,
+        "ok": true,
+        "python": true,
+        "wasm": true
+      },
+      "sarega": {
+        "cases": 3,
+        "javascript": true,
+        "native": true,
+        "ok": true,
+        "python": true,
+        "wasm": true
+      },
+      "telugu": {
+        "cases": 3,
+        "javascript": true,
+        "native": true,
+        "ok": true,
+        "python": true,
+        "wasm": true
+      },
+      "toy": {
+        "cases": 3,
+        "javascript": true,
+        "native": true,
+        "ok": true,
+        "python": true,
+        "wasm": true
+      }
+    },
+    "legacy": {
+      "apcisr_native": {
+        "after": {
+          "commit": "cf614ff2dd8da9e23f2f98c49686640e2ec2e181",
+          "status_clean": true,
+          "tree": "c3f5dfa69d513c3f9afa0351a573731fcf41c3af"
+        },
+        "before": {
+          "commit": "cf614ff2dd8da9e23f2f98c49686640e2ec2e181",
+          "status_clean": true,
+          "tree": "c3f5dfa69d513c3f9afa0351a573731fcf41c3af"
+        },
+        "clone_unchanged": true,
+        "ok": true,
+        "outputs": {
+          "acii2csr": "/home/user/build/repsynth/.cache/script/derived/_legacy_apcisr/native/APCISR/acii2csr",
+          "acii2csr.o": "/home/user/build/repsynth/.cache/script/derived/_legacy_apcisr/native/APCISR/acii2csr.o",
+          "apcisr_probe": "/home/user/build/repsynth/.cache/script/derived/_legacy_apcisr/native/apcisr_probe",
+          "libapcisr.a": "/home/user/build/repsynth/.cache/script/derived/_legacy_apcisr/native/APCISR/libapcisr.a"
+        }
+      },
+      "apcisr_wasm": {
+        "after": {
+          "commit": "cf614ff2dd8da9e23f2f98c49686640e2ec2e181",
+          "status_clean": true,
+          "tree": "c3f5dfa69d513c3f9afa0351a573731fcf41c3af"
+        },
+        "before": {
+          "commit": "cf614ff2dd8da9e23f2f98c49686640e2ec2e181",
+          "status_clean": true,
+          "tree": "c3f5dfa69d513c3f9afa0351a573731fcf41c3af"
+        },
+        "clone_unchanged": true,
+        "ok": true,
+        "outputs": {
+          "acii2csr.wasm": "/home/user/build/repsynth/.cache/script/derived/_legacy_apcisr/wasm/APCISR/acii2csr.wasm"
+        }
+      },
+      "romenagri": {
+        "after": {
+          "commit": "cf614ff2dd8da9e23f2f98c49686640e2ec2e181",
+          "status_clean": true,
+          "tree": "c3f5dfa69d513c3f9afa0351a573731fcf41c3af"
+        },
+        "before": {
+          "commit": "cf614ff2dd8da9e23f2f98c49686640e2ec2e181",
+          "status_clean": true,
+          "tree": "c3f5dfa69d513c3f9afa0351a573731fcf41c3af"
+        },
+        "clone_unchanged": true,
+        "ok": true,
+        "outputs": {
+          "uni2acii": "/home/user/build/repsynth/.cache/script/derived/_romenagri/Romenagri/uni2acii"
+        }
+      }
+    }
+  },
+  "started_utc": "2026-11-06T19:00:45Z",
+  "state": "done",
+  "step": "legacy-and-codecs",
+  "tool_versions": {}
+}

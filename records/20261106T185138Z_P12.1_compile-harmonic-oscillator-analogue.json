@@ -1,0 +1,23 @@
+{
+  "command": "repsynth compile harmonic-oscillator --substrate analogue",
+  "exit_code": 1,
+  "finished_utc": "2026-11-06T18:51:38Z",
+  "image_digests": {},
+  "inputs": {},
+  "notes": "",
+  "outputs": {
+    "gen/xsc/out/harmonic-oscillator/analogue/patch.yaml": "6cdbe836654ef03436e48e4dd221c998ce425a43eee2faf80091c5c7dfe9ed0a",
+    "gen/xsc/out/harmonic-oscillator/analogue/result.json": "5f508b2b96f1b43ae6f80ff96af345a2ba0051edf728d4511185d8f75d547b65"
+  },
+  "packet": "P12.1",
+  "results": {
+    "class": null,
+    "model": "harmonic-oscillator",
+    "not_established": "node exit 1: file:///home/user/build/anasim/docs/src/anasim.js:36\n      throw new SubcoreError(e.code, e.path, e.message, modelCheck.errors);\n            ^\n\nSubcoreError: SEMANTIC at elements[1]: integrator I_x: d/dt(x) = 1.9999962161884728 but its inputs give 2.039996140512242 at t = 11.78 (deviation 1.569e-2 of its scale > 0.000001)\n    at compilePatch (file:///home/user/build/anasim/docs/src/an",
+    "substrate": "analogue"
+  },
+  "started_utc": "2026-11-06T18:51:38Z",
+  "state": "failed",
+  "step": "compile-harmonic-oscillator-analogue",
+  "tool_versions": {}
+}

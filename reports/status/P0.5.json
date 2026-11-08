@@ -1,0 +1,9 @@
+{
+  "packet": "P0.5",
+  "state": "done",
+  "evidence": [
+    "records/20261106T032433Z_P0.5_acceptance.json"
+  ],
+  "summary": "The received-material code hashes originals, writes cleaned reading copies and an invisible-character report.",
+  "blocked_by": []
+}

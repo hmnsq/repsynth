@@ -1,0 +1,11 @@
+{
+  "packet": "P6.6",
+  "state": "wired_unproven",
+  "evidence": [
+    "repsynth/lanes/script.py"
+  ],
+  "summary": "Code complete; acceptance is human: python3 -m repsynth script review writes one packet per working-set script for native readers.",
+  "blocked_by": [
+    "native readers"
+  ]
+}

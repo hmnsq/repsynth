@@ -1,0 +1,33 @@
+[
+  {
+    "id": "apcisr_hra_purna",
+    "expected": [
+      "ब्रह्र",
+      "ह्रद",
+      "ह्रस्व",
+      "ह्रास",
+      "ह्री"
+    ],
+    "observed": [
+      "ब्रह्र",
+      "ह्रद",
+      "ह्रस्व",
+      "ह्रास",
+      "ह्री"
+    ],
+    "pass": true,
+    "clone_unchanged": true,
+    "negative_control": {
+      "undeclared_change": "second chart entry, madhya lipik cell",
+      "observed": [
+        "क्षत्रिय",
+        "ब्रह्र",
+        "ह्रद",
+        "ह्रस्व",
+        "ह्रास",
+        "ह्री"
+      ],
+      "refused": true
+    }
+  }
+]

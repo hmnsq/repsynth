@@ -1,0 +1,7 @@
+{
+  "packet": "P8.3",
+  "state": "wired_unproven",
+  "evidence": [],
+  "summary": "Code complete; acceptance not run in the completion round. ops/verify.sh, CONTRACT, CONTEXT and AGENTS overlays, README, NOTICE, CITATION.cff, VERIFY.md and the generated site (docs/). Acceptance: bash ops/verify.sh.",
+  "blocked_by": []
+}

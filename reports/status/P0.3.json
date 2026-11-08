@@ -1,0 +1,12 @@
+{
+  "packet": "P0.3",
+  "state": "failed",
+  "evidence": [
+    "records/20261106T035346Z_P0.3_acceptance.json",
+    "reports/issues/hindawi_standards_register.md"
+  ],
+  "summary": "Every oracle builds and runs with its clone unchanged except one step: Hindawi's own test suite fails its standards-register audit (5 bookkeeping checks: TASKS.md entries, work packages for T-63, T-64, T-68, T-69). Issue text: reports/issues/hindawi_standards_register.md. The pipeline steps the harness relies on pass.",
+  "blocked_by": [
+    "hindawiai/hindawi2026.10 register fix (author)"
+  ]
+}

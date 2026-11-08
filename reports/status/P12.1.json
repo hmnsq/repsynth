@@ -1,0 +1,12 @@
+{
+  "packet": "P12.1",
+  "state": "done",
+  "evidence": [
+    "records/20261106T184603Z_P12.1_compile-harmonic-oscillator-mechanical.json",
+    "records/20261106T184603Z_P12.1_compile-harmonic-oscillator-analogue.json",
+    "records/20261106T184603Z_P12.1_compile-harmonic-oscillator-digital.json",
+    "records/20261106T184605Z_P12.1_compile-harmonic-oscillator-quantum.json"
+  ],
+  "summary": "repsynth compile writes mechsim configurations, anasim patches, RV64 fixed-point programs and oscillator Hamiltonians from CMS models, runs each on its simulator, undoes the scale factors and assigns a class from the record: the harmonic oscillator compiles to every substrate with a class and its evidence.",
+  "blocked_by": []
+}

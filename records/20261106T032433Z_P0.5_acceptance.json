@@ -1,0 +1,20 @@
+{
+  "command": "repsynth intake received",
+  "exit_code": 0,
+  "finished_utc": "2026-11-06T03:24:33Z",
+  "image_digests": {},
+  "inputs": {},
+  "notes": "",
+  "outputs": {},
+  "packet": "P0.5",
+  "results": {
+    "intake received": {
+      "exit": 0,
+      "tail": "{\n  \"record\": \"/home/user/build/repsynth/records/20261106T032433Z_P0.5_received.json\",\n  \"results\": {\n    \"r_documents_in_package\": \"none: R1, R2 and R3 are not in the package\",\n    \"package_files_searched\": 24,\n    \"package_test\": {\n      \"documents\": 16,\n      \"all_byte_identical\": true,\n      \"manifest_mismatches\": [],\n      \"not_in_manifest\": [\n        \"00_Sovereignty_Architecture_v0.3.0.md\",\n        \"01_MRD_repsynth_v0.3.0.md\",\n        \"02_Implementation_Guidelines_v0.3.0.md\",\n        \"03_Repository_Map_v0.3.0.md\",\n        \"04_Build_Plan_v0.3.0.md\",\n        \"05_Test_Plan_v0.3.0.md\"\n      ],\n      \"invisible_total\": 0,\n      \"remaining_after_clean\": 0\n    }\n  }\n}\n"
+    }
+  },
+  "started_utc": "2026-11-06T03:24:33Z",
+  "state": "done",
+  "step": "acceptance",
+  "tool_versions": {}
+}

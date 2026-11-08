@@ -1,0 +1,9 @@
+{
+  "packet": "P4.12",
+  "state": "done",
+  "evidence": [
+    "records/20261106T032933Z_P4.12_acceptance.json"
+  ],
+  "summary": "A wrong funct3, swapped intrinsic operands and a wrong helper are each caught.",
+  "blocked_by": []
+}

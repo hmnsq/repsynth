@@ -1,0 +1,30 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "python3 -m repsynth divergence",
+    "exit_code": 0,
+    "finished_utc": "2026-11-06T19:01:45Z",
+    "image_digests": {},
+    "inputs": {},
+    "packet": "P3.6",
+    "started_utc": "2026-11-06T19:01:44Z",
+    "state": "done",
+    "step": "divergence",
+    "tool_versions": {}
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "c8545e842c42de3ebac59bb0475d9e80798fe0afa029b38e2ef0eccc960d6500"
+      },
+      "name": "reports/divergence.json"
+    },
+    {
+      "digest": {
+        "sha256": "7bffa9f9f3d4ba089fcf2f88e6d3aeecad1860084212caa6bda8ac302f0a6313"
+      },
+      "name": "records/20261106T190145Z_P3.6_divergence.json"
+    }
+  ]
+}

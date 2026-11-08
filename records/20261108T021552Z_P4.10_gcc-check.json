@@ -1,0 +1,19 @@
+{
+  "command": "python3 -m repsynth toolchain gcc check --spec balanced_ternary",
+  "exit_code": 1,
+  "finished_utc": "2026-11-08T02:15:52Z",
+  "image_digests": {},
+  "inputs": {},
+  "notes": "",
+  "outputs": {},
+  "packet": "P4.10",
+  "results": {
+    "ok": false,
+    "stderr": "Assembler messages:\nFatal error: invalid -march= option: `rv64gc_xayebt'\n",
+    "step": "compile"
+  },
+  "started_utc": "2026-11-08T02:15:52Z",
+  "state": "failed",
+  "step": "gcc-check",
+  "tool_versions": {}
+}

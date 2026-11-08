@@ -1,0 +1,87 @@
+=== acceptance P3.5
++ /usr/local/bin/python3 -m repsynth impact c --confirm
+impact of dep05c_new_operation: 27 artefacts predicted
+  predicted conformance/vectors/balanced_ternary/abs.16.vec
+  predicted conformance/vectors/balanced_ternary/abs.32.vec
+  predicted gen/binutils/out/balanced_ternary/gas/xayebt.d
+  predicted gen/binutils/out/balanced_ternary/gas/xayebt.s
+  predicted gen/binutils/out/balanced_ternary/ops/abs.opc.c
+  predicted gen/binutils/out/balanced_ternary/ops/abs.opc.h
+  predicted gen/binutils/out/balanced_ternary/ops/abs.s
+  predicted gen/binutils/out/balanced_ternary/patches.json
+  predicted gen/binutils/out/balanced_ternary/xayebt-opc.c
+  predicted gen/binutils/out/balanced_ternary/xayebt-opc.h
+  predicted gen/hindawi/out/balanced_ternary/xayebt.constructs.json
+  predicted gen/insn/out/balanced_ternary/ops/abs.h
+  predicted gen/insn/out/balanced_ternary/test_xayebt.c
+  predicted gen/insn/out/balanced_ternary/xayebt.h
+  predicted gen/qemu/out/balanced_ternary/helper_xayebt.h
+  predicted gen/qemu/out/balanced_ternary/ops/abs.helper.c.inc
+  predicted gen/qemu/out/balanced_ternary/ops/abs.helper.h
+  predicted gen/qemu/out/balanced_ternary/ops/abs.trans.c.inc
+  predicted gen/qemu/out/balanced_ternary/patches.json
+  predicted gen/qemu/out/balanced_ternary/trans_xayebt.c.inc
+  predicted gen/qemu/out/balanced_ternary/xayebt.decode
+  predicted gen/qemu/out/balanced_ternary/xayebt_helper.c
+  predicted ledger/allocations/balanced_ternary/abs.yaml
+  predicted out/software/balanced_ternary/balanced_ternary.mjs
+  predicted out/software/balanced_ternary/balanced_ternary.wasm
+  predicted out/software/balanced_ternary/balanced_ternary_glue.py
+  predicted out/software/balanced_ternary/libbalanced_ternary.so
+  observed_minus_predicted: ['gen/isb/targets/qemu_patches.json', 'gen/isb/targets/twm/qemu/hw/twm/board.c', 'gen/isb/targets/twm/qemu/target/twm/cpu-param.h', 'gen/isb/targets/twm/qemu/target/twm/cpu-qom.h', 'gen/isb/targets/twm/qemu/target/twm/cpu.c', 'gen/isb/targets/twm/qemu/target/twm/cpu.h', 'gen/isb/targets/twm/qemu/target/twm/helper.h', 'gen/isb/targets/twm/qemu/target/twm/insn.decode', 'gen/isb/targets/twm/qemu/target/twm/op_helper.c', 'gen/isb/targets/twm/qemu/target/twm/translate.c', 'gen/isb/targets/twm/roundtrip.asm', 'gen/isb/targets/twm/roundtrip.expect', 'gen/isb/targets/twm/twm.cpu.asm', 'spec/ref/machine_twm/twm.c', 'spec/ref/machine_twm/twm.h', 'spec/reps/machine/twm.yaml']
+  observed_minus_expected: ['gen/isb/targets/qemu_patches.json', 'gen/isb/targets/twm/qemu/hw/twm/board.c', 'gen/isb/targets/twm/qemu/target/twm/cpu-param.h', 'gen/isb/targets/twm/qemu/target/twm/cpu-qom.h', 'gen/isb/targets/twm/qemu/target/twm/cpu.c', 'gen/isb/targets/twm/qemu/target/twm/cpu.h', 'gen/isb/targets/twm/qemu/target/twm/helper.h', 'gen/isb/targets/twm/qemu/target/twm/insn.decode', 'gen/isb/targets/twm/qemu/target/twm/op_helper.c', 'gen/isb/targets/twm/qemu/target/twm/translate.c', 'gen/isb/targets/twm/roundtrip.asm', 'gen/isb/targets/twm/roundtrip.expect', 'gen/isb/targets/twm/twm.cpu.asm', 'spec/ref/machine_twm/twm.c', 'spec/ref/machine_twm/twm.h', 'spec/reps/machine/twm.yaml']
+dep05c_new_operation: predicted=27 observed=43 expected=27 equal=False restored=True
+
++ /usr/local/bin/python3 -m repsynth impact d --confirm
+sub.h
+  predicted gen/insn/out/balanced_ternary/ops/to_int.h
+  predicted gen/insn/out/balanced_ternary/test_xayebt.c
+  predicted gen/insn/out/balanced_ternary/xayebt.h
+  predicted gen/qemu/out/balanced_ternary/helper_xayebt.h
+  predicted gen/qemu/out/balanced_ternary/ops/add.helper.c.inc
+  predicted gen/qemu/out/balanced_ternary/ops/add.helper.h
+  predicted gen/qemu/out/balanced_ternary/ops/add.trans.c.inc
+  predicted gen/qemu/out/balanced_ternary/ops/cmp.helper.c.inc
+  predicted gen/qemu/out/balanced_ternary/ops/cmp.helper.h
+  predicted gen/qemu/out/balanced_ternary/ops/cmp.trans.c.inc
+  predicted gen/qemu/out/balanced_ternary/ops/from_int.helper.c.inc
+  predicted gen/qemu/out/balanced_ternary/ops/from_int.helper.h
+  predicted gen/qemu/out/balanced_ternary/ops/from_int.trans.c.inc
+  predicted gen/qemu/out/balanced_ternary/ops/mul.helper.c.inc
+  predicted gen/qemu/out/balanced_ternary/ops/mul.helper.h
+  predicted gen/qemu/out/balanced_ternary/ops/mul.trans.c.inc
+  predicted gen/qemu/out/balanced_ternary/ops/neg.helper.c.inc
+  predicted gen/qemu/out/balanced_ternary/ops/neg.helper.h
+  predicted gen/qemu/out/balanced_ternary/ops/neg.trans.c.inc
+  predicted gen/qemu/out/balanced_ternary/ops/shl.helper.c.inc
+  predicted gen/qemu/out/balanced_ternary/ops/shl.helper.h
+  predicted gen/qemu/out/balanced_ternary/ops/shl.trans.c.inc
+  predicted gen/qemu/out/balanced_ternary/ops/shr.helper.c.inc
+  predicted gen/qemu/out/balanced_ternary/ops/shr.helper.h
+  predicted gen/qemu/out/balanced_ternary/ops/shr.trans.c.inc
+  predicted gen/qemu/out/balanced_ternary/ops/sub.helper.c.inc
+  predicted gen/qemu/out/balanced_ternary/ops/sub.helper.h
+  predicted gen/qemu/out/balanced_ternary/ops/sub.trans.c.inc
+  predicted gen/qemu/out/balanced_ternary/ops/to_int.helper.c.inc
+  predicted gen/qemu/out/balanced_ternary/ops/to_int.helper.h
+  predicted gen/qemu/out/balanced_ternary/ops/to_int.trans.c.inc
+  predicted gen/qemu/out/balanced_ternary/patches.json
+  predicted gen/qemu/out/balanced_ternary/trans_xayebt.c.inc
+  predicted gen/qemu/out/balanced_ternary/xayebt.decode
+  predicted gen/qemu/out/balanced_ternary/xayebt_helper.c
+  predicted ledger/allocations/balanced_ternary/add.yaml
+  predicted ledger/allocations/balanced_ternary/cmp.yaml
+  predicted ledger/allocations/balanced_ternary/from_int.yaml
+  predicted ledger/allocations/balanced_ternary/mul.yaml
+  predicted ledger/allocations/balanced_ternary/neg.yaml
+  predicted ledger/allocations/balanced_ternary/shl.yaml
+  predicted ledger/allocations/balanced_ternary/shr.yaml
+  predicted ledger/allocations/balanced_ternary/sub.yaml
+  predicted ledger/allocations/balanced_ternary/to_int.yaml
+  predicted out/software/balanced_ternary/balanced_ternary.wasm
+  predicted out/software/balanced_ternary/libbalanced_ternary.so
+  predicted spec/ref/balanced_ternary/bt_codec.h
+  observed_minus_predicted: ['gen/isb/targets/qemu_patches.json', 'gen/isb/targets/twm/qemu/hw/twm/board.c', 'gen/isb/targets/twm/qemu/target/twm/cpu-param.h', 'gen/isb/targets/twm/qemu/target/twm/cpu-qom.h', 'gen/isb/targets/twm/qemu/target/twm/cpu.c', 'gen/isb/targets/twm/qemu/target/twm/cpu.h', 'gen/isb/targets/twm/qemu/target/twm/helper.h', 'gen/isb/targets/twm/qemu/target/twm/op_helper.c', 'gen/isb/targets/twm/qemu/target/twm/translate.c', 'spec/ref/machine_twm/twm.c', 'spec/ref/machine_twm/twm.h', 'spec/reps/machine/twm.yaml']
+  observed_minus_expected: ['gen/isb/targets/qemu_patches.json', 'gen/isb/targets/twm/qemu/hw/twm/board.c', 'gen/isb/targets/twm/qemu/target/twm/cpu-param.h', 'gen/isb/targets/twm/qemu/target/twm/cpu-qom.h', 'gen/isb/targets/twm/qemu/target/twm/cpu.c', 'gen/isb/targets/twm/qemu/target/twm/cpu.h', 'gen/isb/targets/twm/qemu/target/twm/helper.h', 'gen/isb/targets/twm/qemu/target/twm/op_helper.c', 'gen/isb/targets/twm/qemu/target/twm/translate.c', 'spec/ref/machine_twm/twm.c', 'spec/ref/machine_twm/twm.h', 'spec/reps/machine/twm.yaml']
+dep05d_trit_encoding: predicted=142 observed=154 expected=142 equal=False restored=True
+

@@ -1,0 +1,51 @@
+{
+  "_notice": "© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC0-1.0",
+  "generator": "repsynth.lanes.intake 0.3.0",
+  "machine_role": "not-reference-unit",
+  "label": "Measured on a machine whose processor is not the reference unit's. It does not settle RD4.",
+  "memory": {
+    "source": "/proc/meminfo",
+    "mem_total_bytes": 16867418112,
+    "mem_available_bytes": 16173363200,
+    "swap_total_bytes": 0,
+    "mem_total_gib": 15.71,
+    "cgroup_memory_limit": "9223372036854771712"
+  },
+  "processors": {
+    "os_cpu_count": 4,
+    "usable_by_this_process": 4,
+    "model": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cgroup_cpu_max": "none found",
+    "machine": "x86_64"
+  },
+  "disk": {
+    "path": "/home/user/build/repsynth",
+    "total_bytes": 270553174016,
+    "used_bytes": 32943046656,
+    "free_bytes": 8340488192,
+    "free_gib": 7.77
+  },
+  "os": {
+    "system": "Linux",
+    "release": "6.18.44-fc-v242",
+    "pretty_name": "Ubuntu 24.04.5 LTS"
+  },
+  "container_storage": {
+    "docker_info": {
+      "command": "docker info --format {{json .DockerRootDir}}|{{json .Driver}}|{{json .ServerVersion}}|{{json .NCPU}}|{{json .MemTotal}}|{{json .Images}}",
+      "exit_code": 1,
+      "stderr_tail": "Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?"
+    },
+    "state": "not established: docker info failed"
+  },
+  "rd4": {
+    "state": "awaiting the author's run on the reference unit",
+    "measured_here_gib": 15.71,
+    "machine": "not-reference-unit",
+    "note": "This figure is the machine the run happened on, not the reference unit; it does not settle RD4."
+  },
+  "derived": {
+    "max_jobs": 3,
+    "rule": "min(processors - 1, available memory / 2 GiB), at least 1"
+  }
+}

@@ -1,0 +1,30 @@
+/* © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: GPL-3.0-or-later */
+:root{--bg:#0f1419;--surface:#1a2332;--border:#2d3a4d;--text:#e7ecf3;--muted:#9aa9c0;--accent:#5b9dff;--ok:#86efac;--okbg:#14532d;
+--warn:#fcd34d;--warnbg:#422006;--bad:#fca5a5;--badbg:#5a1414;--nb:#94a3b8;--nbbg:#1e293b;--code:#0b1220;--radius:10px;
+font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+@media (prefers-color-scheme:light){:root{--bg:#f7f8fa;--surface:#fff;--border:#d6dbe3;--text:#14181f;--muted:#566275;--accent:#1d5fd1;
+--ok:#14532d;--okbg:#dcfce7;--warn:#713f12;--warnbg:#fef3c7;--bad:#7f1d1d;--badbg:#fee2e2;--nb:#334155;--nbbg:#e2e8f0;--code:#f1f4f8}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);line-height:1.5}
+a{color:var(--accent)}a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header{border-bottom:1px solid var(--border);padding:.8rem 1rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between;background:var(--surface);position:sticky;top:0;z-index:10}
+header h1{margin:0;font-size:1.1rem;font-weight:650}header h1 span{color:var(--accent)}
+nav{display:flex;flex-wrap:wrap;gap:.2rem .9rem}nav a{color:var(--muted);font-size:.92rem;text-decoration:none;padding:.2rem 0}nav a.active,nav a:hover{color:var(--text)}
+main{max-width:1100px;margin:0 auto;padding:1rem}
+.hero h2{margin:.2rem 0 .4rem;font-size:1.5rem}.hero p{margin:0 0 1rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}
+.card{display:block;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;color:var(--text);text-decoration:none}
+a.card:hover{border-color:var(--accent)}.card h3{margin:0 0 .35rem;font-size:1rem}.card p{margin:0;color:var(--muted);font-size:.9rem}
+.badge{display:inline-block;font-size:.74rem;padding:.12rem .5rem;border-radius:999px;font-weight:650;white-space:nowrap}
+.done{background:var(--okbg);color:var(--ok)}.wired_unproven{background:var(--warnbg);color:var(--warn)}.failed{background:var(--badbg);color:var(--bad)}.not_built{background:var(--nbbg);color:var(--nb)}
+.tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:.88rem}th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--surface)}td.num{text-align:right;font-variant-numeric:tabular-nums}
+pre,code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre{background:var(--code);border:1px solid var(--border);border-radius:var(--radius);padding:.8rem;font-size:.82rem;overflow:auto}
+button,select,input{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:.45rem .7rem;font:inherit}
+button{cursor:pointer}button:hover{border-color:var(--accent)}input{min-width:0}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.6rem 0}.row label{display:flex;flex-direction:column;gap:.2rem;font-size:.85rem;color:var(--muted)}
+.counts{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0 1rem}.muted{color:var(--muted)}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.notices{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--border);color:var(--muted);font-size:.8rem}
+footer{text-align:center;color:var(--muted);font-size:.78rem;padding:1.5rem}
+.trits{letter-spacing:.08em;word-break:break-all}

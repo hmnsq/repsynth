@@ -1,0 +1,31 @@
+{
+  "command": "python3 -m repsynth intake host --role not-reference-unit",
+  "exit_code": 0,
+  "finished_utc": "2026-11-06T03:24:33Z",
+  "image_digests": {},
+  "inputs": {},
+  "notes": "Measured on a machine whose processor is not the reference unit's. It does not settle RD4.",
+  "outputs": {
+    "reports/host.md": "837fb02ee24969031f9fc56e3f83cef5673293b404f671d0f27ced601fbe2f6c",
+    "reports/host.not-reference-unit.json": "8c05fb16c72317d4442ba45e4876f0b3b61445358cfada698edf24560aed9134"
+  },
+  "packet": "P0.6",
+  "results": {
+    "free_disk_bytes": 8340488192,
+    "mem_total_bytes": 16867418112,
+    "processors": 4,
+    "rd4": {
+      "machine": "not-reference-unit",
+      "measured_here_gib": 15.71,
+      "note": "This figure is the machine the run happened on, not the reference unit; it does not settle RD4.",
+      "state": "awaiting the author's run on the reference unit"
+    }
+  },
+  "started_utc": "2026-11-06T03:24:32Z",
+  "state": "wired_unproven",
+  "step": "host_not-reference-unit",
+  "tool_versions": {
+    "docker": "unavailable",
+    "python": "3.13.18"
+  }
+}

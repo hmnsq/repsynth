@@ -1,9 +1,9 @@
 {
   "packet": "P3.4",
-  "state": "done",
+  "state": "failed",
   "evidence": [
-    "records/20261104T231532Z_P3.5_acceptance.json"
+    "records/20261106T035431Z_P3.5_acceptance.json"
   ],
-  "summary": "repsynth impact predicts artefacts and conformance cells before the build; post-build confirmation shows predicted equal to observed for cases (c) and (d).",
+  "summary": "Prediction differed from observation.",
   "blocked_by": []
 }

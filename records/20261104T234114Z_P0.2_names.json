@@ -1,0 +1,20 @@
+{
+  "command": "python3 -m repsynth intake names",
+  "exit_code": 0,
+  "finished_utc": "2026-11-04T23:41:14Z",
+  "image_digests": {},
+  "inputs": {},
+  "notes": "",
+  "outputs": {
+    "reports/asset_register.json": "44272068b6b04352af51985f2ca7414115b004d351fe9506b2f3665cca04bbcb"
+  },
+  "packet": "P0.2",
+  "results": {
+    "checks": 55,
+    "collisions": []
+  },
+  "started_utc": "2026-11-04T23:40:58Z",
+  "state": "wired_unproven",
+  "step": "names",
+  "tool_versions": {}
+}

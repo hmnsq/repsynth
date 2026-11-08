@@ -1,0 +1,20 @@
+{
+  "command": "repsynth oracles check romenagri",
+  "exit_code": 0,
+  "finished_utc": "2026-11-06T03:28:29Z",
+  "image_digests": {},
+  "inputs": {},
+  "notes": "",
+  "outputs": {},
+  "packet": "P1.5",
+  "results": {
+    "oracles check romenagri": {
+      "exit": 0,
+      "tail": "{\n  \"record\": \"/home/user/build/repsynth/records/20261106T032829Z_P1.5_check_romenagri.json\",\n  \"ok\": true,\n  \"checked\": 362,\n  \"mismatches\": 0,\n  \"planted_refused\": true,\n  \"spec_check_exit\": 0,\n  \"spec_check\": \"VALID /home/user/build/repsynth/spec/reps/transliteration/romenagri_devanagari.yaml\"\n}\n"
+    }
+  },
+  "started_utc": "2026-11-06T03:28:28Z",
+  "state": "done",
+  "step": "acceptance",
+  "tool_versions": {}
+}

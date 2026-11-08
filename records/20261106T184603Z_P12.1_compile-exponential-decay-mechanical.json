@@ -1,0 +1,36 @@
+{
+  "command": "repsynth compile exponential-decay --substrate mechanical",
+  "exit_code": 0,
+  "finished_utc": "2026-11-06T18:46:03Z",
+  "image_digests": {},
+  "inputs": {},
+  "notes": "",
+  "outputs": {
+    "gen/xsc/out/exponential-decay/mechanical/program.yaml": "882c37ea05203fdf9fdd87c3e2bd37a5c271f3cfa5d0a69f1aaebdf26cc215b7",
+    "gen/xsc/out/exponential-decay/mechanical/result.json": "1138dbb3ffbe90c0a7c41c0ad083b91d1108e02622d25626dbb35ea1518b6219"
+  },
+  "packet": "P12.1",
+  "results": {
+    "class": "Supported",
+    "error": 1.9240165016753963e-12,
+    "model": "exponential-decay",
+    "program": "program.yaml",
+    "scale_factors": {
+      "x": {
+        "coefficient": -0.5,
+        "ratio_error": 0.0,
+        "realised": -0.5,
+        "teeth": [
+          8,
+          16
+        ]
+      }
+    },
+    "substrate": "mechanical",
+    "trace_sha256": "04f943467bd7fe73715a1792fdc5f088511d81ea6c8dbaee83568d41b195ed30"
+  },
+  "started_utc": "2026-11-06T18:46:03Z",
+  "state": "done",
+  "step": "compile-exponential-decay-mechanical",
+  "tool_versions": {}
+}

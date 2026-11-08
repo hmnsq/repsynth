@@ -1,0 +1,42 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/build/repsynth/repsynth/__main__.py", line 4, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/user/build/repsynth/repsynth/cli.py", line 164, in main
+    return _lane(raw[0])(ns)
+           ~~~~~~~~~~~~~^^^^
+  File "/home/user/build/repsynth/repsynth/cli.py", line 89, in f
+    return m.run(args)
+           ~~~~~^^^^^^
+  File "/home/user/build/repsynth/repsynth/lanes/isb.py", line 333, in run
+    return STEPS[step]()
+           ~~~~~~~~~~~^^
+  File "/home/user/build/repsynth/repsynth/lanes/isb.py", line 305, in step_selftest
+    return selftest_isb.run_and_record()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/user/build/repsynth/repsynth/lanes/selftest_isb.py", line 171, in run_and_record
+    res = run_mutants()
+  File "/home/user/build/repsynth/repsynth/lanes/selftest_isb.py", line 160, in run_mutants
+    out.update({f"qemu:{k}": v for k, v in qemu_mutants().items()})
+                                           ~~~~~~~~~~~~^^
+  File "/home/user/build/repsynth/repsynth/lanes/selftest_isb.py", line 92, in qemu_mutants
+    r = isb.run_vectors(n, timeout=120)
+  File "/home/user/build/repsynth/repsynth/lanes/isb.py", line 216, in run_vectors
+    r = run_image.run(str(qemu_bin(n)), f"{n}-board", str(image_path(n)), timeout)
+  File "/home/user/build/repsynth/conformance/runners/isb/run_image.py", line 26, in run
+    p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+  File "/usr/local/lib/python3.13/subprocess.py", line 557, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 1223, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/subprocess.py", line 2196, in _communicate
+    stdout = self._translate_newlines(stdout,
+                                      self.stdout.encoding,
+                                      self.stdout.errors)
+  File "/usr/local/lib/python3.13/subprocess.py", line 1100, in _translate_newlines
+    data = data.decode(encoding, errors)
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xba in position 0: invalid start byte

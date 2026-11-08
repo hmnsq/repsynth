@@ -1,0 +1,222 @@
+{
+  "conventions": {
+    "qiskit": {
+      "qubit_order": "little-endian: qubit 0 is the least significant",
+      "bitstring": "qubit 0 printed rightmost",
+      "global_phase": "ignored in comparisons; state vectors aligned on their largest component"
+    },
+    "paniniq": {
+      "basis": "statevector_after(K, t, i) starts from basis state i of ceil(log2 N) qubits; little-endian as Qiskit, which it uses",
+      "source": "pedler/quantum_validator.py lines 91 to 102"
+    },
+    "mapping_test_x_on_qubit0": {
+      "probabilities": {
+        "001": 1.0
+      },
+      "pass": true
+    }
+  },
+  "shots": 100000,
+  "seed": 20261106,
+  "bounds": {
+    "tvd": 0.02,
+    "statevector": 1e-10
+  },
+  "circuits": {
+    "bell": {
+      "qasm": "gen/xsc/quantum/bell.qasm",
+      "exact": {
+        "00": 0.5,
+        "11": 0.5
+      },
+      "aer_counts": {
+        "00": 49770,
+        "11": 50230
+      },
+      "tvd_aer_vs_exact": 0.0022999999999999965,
+      "tvd_pass": true,
+      "statevector": [
+        [
+          0.7071067811865475,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.7071067811865475,
+          0.0
+        ]
+      ]
+    },
+    "ghz3": {
+      "qasm": "gen/xsc/quantum/ghz3.qasm",
+      "exact": {
+        "000": 0.5,
+        "111": 0.5
+      },
+      "aer_counts": {
+        "000": 49817,
+        "111": 50183
+      },
+      "tvd_aer_vs_exact": 0.0018299999999999983,
+      "tvd_pass": true,
+      "statevector": [
+        [
+          0.7071067811865475,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.7071067811865475,
+          0.0
+        ]
+      ]
+    },
+    "qft3_on_1": {
+      "qasm": "gen/xsc/quantum/qft3_on_1.qasm",
+      "exact": {
+        "000": 0.125,
+        "001": 0.125,
+        "010": 0.125,
+        "011": 0.125,
+        "100": 0.125,
+        "101": 0.125,
+        "110": 0.125,
+        "111": 0.125
+      },
+      "aer_counts": {
+        "000": 12486,
+        "001": 12603,
+        "010": 12554,
+        "011": 12398,
+        "100": 12396,
+        "101": 12478,
+        "110": 12474,
+        "111": 12611
+      },
+      "tvd_aer_vs_exact": 0.0026799999999999463,
+      "tvd_pass": true,
+      "statevector": [
+        [
+          0.3535533905932737,
+          0.0
+        ],
+        [
+          0.24999999999999994,
+          0.24999999999999992
+        ],
+        [
+          2.1648901405887326e-17,
+          0.3535533905932737
+        ],
+        [
+          -0.24999999999999992,
+          0.24999999999999994
+        ],
+        [
+          -0.3535533905932737,
+          0.0
+        ],
+        [
+          -0.24999999999999994,
+          -0.24999999999999992
+        ],
+        [
+          -2.1648901405887326e-17,
+          -0.3535533905932737
+        ],
+        [
+          0.24999999999999992,
+          -0.24999999999999994
+        ]
+      ]
+    },
+    "grover2_marked_11": {
+      "qasm": "gen/xsc/quantum/grover2_marked_11.qasm",
+      "exact": {
+        "11": 1.0
+      },
+      "aer_counts": {
+        "11": 100000
+      },
+      "tvd_aer_vs_exact": 4.440892098500626e-16,
+      "tvd_pass": true,
+      "statevector": [
+        [
+          -1.2631615347037043e-34,
+          0.0
+        ],
+        [
+          -2.3615800235104456e-17,
+          0.0
+        ],
+        [
+          -9.52420782539596e-18,
+          0.0
+        ],
+        [
+          -0.9999999999999996,
+          0.0
+        ]
+      ]
+    },
+    "ctqw_k2": {
+      "qasm": "gen/xsc/quantum/ctqw_k2.qasm",
+      "exact": {
+        "0": 0.58498357145,
+        "1": 0.41501642855
+      },
+      "aer_counts": {
+        "0": 58554,
+        "1": 41446
+      },
+      "tvd_aer_vs_exact": 0.0005564285498796118,
+      "tvd_pass": true,
+      "statevector": [
+        [
+          0.7648421872844884,
+          0.0
+        ],
+        [
+          0.0,
+          -0.6442176872376911
+        ]
+      ],
+      "paniniq": {
+        "state": "run",
+        "max_amplitude_difference": 0.0,
+        "pass": true,
+        "driver": "pedler.quantum_validator.QiskitValidator.statevector_after"
+      }
+    }
+  }
+}

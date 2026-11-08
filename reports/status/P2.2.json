@@ -1,0 +1,9 @@
+{
+  "packet": "P2.2",
+  "state": "done",
+  "evidence": [
+    "records/20261106T190057Z_P2.2_legacy-and-codecs.json"
+  ],
+  "summary": "Legacy APCISR (native and WebAssembly) and Romenagri build from exports with every clone unchanged; the AyeHandSum codec of every pinned alphabet, generated from the specification, reproduces the oracle's corpus in C, WebAssembly, Python and JavaScript.",
+  "blocked_by": []
+}

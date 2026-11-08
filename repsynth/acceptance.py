@@ -151,6 +151,17 @@ def p3_tests(packet):
     return _finish(packet, "acceptance", "pytest tests/test_graph.py", rc, t0, msg, "Graph tests failed.", results={"tail": o[-1500:]})
 
 
+def p5_9():
+    """D2 again with the instruction and hardware artefacts present (P5.9): the same four DEP-05 changes, now with the
+    Tier A, hardware and Tier B generators registered in the graph; recorded under P5.9."""
+    rc = p3_5()
+    src = ROOT / "reports" / "status" / "P3.5.json"
+    if src.exists():
+        d = json.loads(src.read_text())
+        write_status("P5.9", d["state"], d["evidence"], "With QEMU helpers, intrinsics and hardware units in the graph: " + d["summary"], d.get("blocked_by", []))
+    return rc
+
+
 def p3_5():
     """D2 over software artefacts for the changes that exist; (a) and (b) are blocked until P1.7 and P1.6."""
     t0 = utc_now()
@@ -190,7 +201,61 @@ def p3_5():
 
 PACKETS = {"P1.1": p1_1, "P1.2": p1_2, "P1.3": p1_3, "P1.4": p1_4, "P2.1": p2_1, "P2.3": p2_3, "P2.4": p2_4,
            "P2.5": p2_5, "P3.1": lambda: p3_tests("P3.1"), "P3.2": lambda: p3_tests("P3.2"), "P3.3": lambda: p3_tests("P3.3"),
-           "P3.5": p3_5}
+           "P3.5": p3_5, "P5.9": p5_9}
+
+
+# ---------------------------------------------------------------- lane packets: acceptance by the lane's own step
+
+
+LANE_PACKETS = {
+    # packet: ([repsynth subcommand and arguments, ...], what a pass shows)
+    "P0.2": ([["intake", "clone"], ["intake", "locate"], ["intake", "names"], ["intake", "verify"]],
+             "Every asset of MRD 7.1 is cloned shallow at a recorded commit or listed as not found with every place searched; every clone's tree hash is unchanged after the run; no proposed name collides."),
+    "P0.4": ([["intake", "licences"]], "Every tool of MRD section 8 that could be fetched has its licence recorded from its own file, with the path; the others are listed as not established."),
+    "P0.5": ([["intake", "received"]], "The received-material code hashes originals, writes cleaned reading copies and an invisible-character report."),
+    "P0.6": ([["intake", "host"]], "Memory, processors and disk of this machine are measured; RD4 is settled only by the author's run on the reference unit."),
+    "P0.3": ([["oracles", "run", "all"]], "Hindawi, Romenagri, APCISR and AyeHandSum run through their own drivers on their own samples; every command, exit code and output is in reports/oracles."),
+    "P1.5": ([["oracles", "check", "romenagri"]], "Executing Romenagri on its corpus reproduces every extracted mapping."),
+    "P1.6": ([["oracles", "check", "apcisr"]], "Executing APCISR on its corpus reproduces every extracted cell assignment."),
+    "P1.7": ([["oracles", "check", "ayehandsum"]], "Executing AyeHandSum on its corpus reproduces every extracted rule."),
+    "P1.8": ([["oracles", "check", "hindawi"]], "Forward and reverse runs through the shaili drivers are recorded, and the descriptor names each transform with its driver."),
+    "P4.1": ([["tiera", "ledger"]], "Allocations are made once in the custom opcode space; a standard collision is refused, a vendor collision reported, and regeneration leaves every allocation unchanged."),
+    "P4.2": ([["tiera", "qemu"]], "Decodetree, translation, helpers, CPU property and build entries are generated and applied by exact-anchor patches; QEMU builds; a moved anchor stops the patcher, naming it."),
+    "P4.3": ([["tiera", "user"]], "With the property on, results equal the vectors in qemu-riscv64 and qemu-riscv32; with it off each new instruction raises SIGILL."),
+    "P4.4": ([["tiera", "benefit"]], "Every candidate has measured dynamic instruction counts, base ISA against extension; only candidates with recorded benefit are promoted."),
+    "P4.5": ([["tiera", "binutils"]], "gas assembles every mnemonic, objdump disassembles it, and the generated gas tests pass in the pinned binutils."),
+    "P4.6": ([["tiera", "xv6"]], "The test program's output inside xv6-riscv equals the vectors with the property on."),
+    "P4.7": ([["tiera", "linux"]], "The test binary's output on the booted kernel equals the vectors; the firmware used is recorded."),
+    "P4.12": ([["tiera", "mutate"]], "A wrong funct3, swapped intrinsic operands and a wrong helper are each caught."),
+    "P4.13": ([["baseline", "--check"]], "Embench-IoT kernels and the CMS-03 fixed-point programs on RV32 and RV64 reproduce their dynamic instruction counts exactly on rerun."),
+}
+
+
+def lane_packet(packet: str) -> int:
+    """Run a lane packet's acceptance steps; the packet is done only when every step exits 0. A status the lane
+    itself writes during this run is kept (it knows its own details); otherwise this writes one."""
+    steps, ok_summary = LANE_PACKETS[packet]
+    t0 = utc_now()
+    status = ROOT / "reports" / "status" / f"{packet}.json"
+    before = status.stat().st_mtime if status.exists() else 0
+    results, rc_all = {}, 0
+    for argv in steps:
+        rc, out = _sh([PY, "-m", "repsynth", *argv], timeout=4 * 3600)
+        results[" ".join(argv)] = {"exit": rc, "tail": out[-1200:]}
+        rc_all |= (rc != 0)
+    state = "done" if rc_all == 0 else "failed"
+    rec = write_record(packet, "acceptance", "; ".join("repsynth " + " ".join(a) for a in steps), int(rc_all), started_utc=t0,
+                       results=results, state=state)
+    lane_wrote = status.exists() and status.stat().st_mtime > before
+    if not lane_wrote:
+        failed = [k for k, v in results.items() if v["exit"]]
+        write_status(packet, state, [rec.relative_to(ROOT)],
+                     ok_summary if not failed else "Acceptance failed at: " + ", ".join(f"repsynth {k} (exit {results[k]['exit']})" for k in failed) + "; see the record.")
+    return int(rc_all)
+
+
+for _p in LANE_PACKETS:
+    PACKETS[_p] = (lambda p: (lambda: lane_packet(p)))(_p)
 
 if __name__ == "__main__":
     rc = 0

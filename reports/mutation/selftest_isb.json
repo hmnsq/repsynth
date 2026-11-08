@@ -1,0 +1,62 @@
+{
+  "_notice": "\u00a9 1993\u20132026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC0-1.0",
+  "planted": 11,
+  "caught": 11,
+  "clean_after_restore": true,
+  "mutants": {
+    "spec:spec-drift": {
+      "caught": true,
+      "refusal": "bwm instance_derivation: FAIL {\"detail\": \"\"}"
+    },
+    "spec:ref-swapped": {
+      "caught": true,
+      "refusal": "twm homomorphism: FAIL {\"cases\": 107460, \"failures\": [\"sub(0, 1) = 1, vector 2\", \"sub(0, 2) = 2, vector 1\", \"sub(0, 6) = 6, vector 9\", \"sub(0, 9) = 9, vector 6\", \"sub(0, 5555555555555555) = 5555555555555555, vector aaaaaaaaaaaaaaaa\", \"sub(0, aaaaaaaaaaaaaaaa) = aaaaaaaaaaaaaaaa, vector 5555555555555"
+    },
+    "spec:asm-opcode": {
+      "caught": true,
+      "refusal": "bwm: FAIL words=76 refusals={'register r16': True, 'immediate past its field': True, 'misaligned branch': True} failures=[\"add {'ra': 0, 'rb': 0, 'rd': 0}: assembled 0c000000, specification 08000000\", \"0c000000 decodes to ('sub', {'rd': 0, 'ra': 0, 'rb': 0}), written as add {'ra': 0, 'rb': 0, 'rd': "
+    },
+    "qemu:bwm:wrong-opcode-field": {
+      "caught": true,
+      "refusal": "vector image did not pass: exit 1, machine check failed"
+    },
+    "qemu:bwm:swapped-operands": {
+      "caught": true,
+      "refusal": "vector image did not pass: exit 1, FAIL neg"
+    },
+    "qemu:bwm:wrong-carry-rule": {
+      "caught": true,
+      "refusal": "vector image did not pass: exit 1, FAIL add"
+    },
+    "qemu:bwm:wrong-branch-rule": {
+      "caught": true,
+      "refusal": "vector image did not pass: exit 2, FAIL machine, machine check failed"
+    },
+    "qemu:twm:wrong-opcode-field": {
+      "caught": true,
+      "refusal": "vector image did not pass: exit 1, machine check failed"
+    },
+    "qemu:twm:swapped-operands": {
+      "caught": true,
+      "refusal": "vector image did not pass: exit 1, FAIL neg"
+    },
+    "qemu:twm:wrong-carry-rule": {
+      "caught": true,
+      "refusal": "vector image did not pass: exit 99, machine check failed"
+    },
+    "qemu:twm:wrong-branch-rule": {
+      "caught": true,
+      "refusal": "vector image did not pass: exit 2, FAIL machine, machine check failed"
+    },
+    "qemu:bwm:clean-after-restore": {
+      "caught": false,
+      "refusal": "clean image pass=True exit 0",
+      "clean_pass": true
+    },
+    "qemu:twm:clean-after-restore": {
+      "caught": false,
+      "refusal": "clean image pass=True exit 0",
+      "clean_pass": true
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "packet": "P7.2",
+  "state": "wired_unproven",
+  "evidence": [],
+  "summary": "Code complete; acceptance not run in the completion round. gen/isb generates both QEMU targets (CPU, decodetree translation, helpers, a board with memory, a UART and an exit device) as exact-anchor patches; step_qemu builds them. Acceptance: repsynth isb qemu.",
+  "blocked_by": []
+}

@@ -75,6 +75,9 @@ def resolve_change(change: str, root: Path) -> Case:
             "software": lambda n: is_bt(n) and not n.id.startswith("codec:"),
             "vectors": lambda n: n.id.startswith("vectors:balanced_ternary:abs:"),
             "tier_a": lambda n: is_bt(n) and getattr(n, "op", None) in (None, "abs"),
+            # Tier B: the ternary word machine is instantiated from balanced_ternary (its operations become twm
+            # instructions), so its specification and every twm target regenerate; bwm does not
+            "tier_b": _twm_node,
         }
         return c
     if change in ("d", "trit-encoding"):
@@ -86,6 +89,7 @@ def resolve_change(change: str, root: Path) -> Case:
             "vectors": is_bt,
             "tier_a": is_bt,
             "hardware": is_bt,
+            "tier_b": _twm_node,
         }
         return c
     if change in ("a", "ayehandsum-rule"):
@@ -95,6 +99,11 @@ def resolve_change(change: str, root: Path) -> Case:
         return _lane_case("repsynth.lanes.script_change_b", root,
                           "DEP-05(b) needs the Devanagari grid specification and the APCISR derived build (P1.6, P6.3)")
     raise KeyError(f"unknown change {change!r}; use a, b, c or d")
+
+
+def _twm_node(n) -> bool:
+    """Tier B nodes built from the balanced ternary instance (the twm machine) and the shared patch list."""
+    return n.id.endswith(":twm") or n.id == "isb-patches" or any("/twm/" in o or o.endswith("twm.yaml") for o in n.outputs)
 
 
 def _lane_case(module: str, root: Path, why: str) -> Case:

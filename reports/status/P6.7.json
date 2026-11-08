@@ -1,0 +1,9 @@
+{
+  "packet": "P6.7",
+  "state": "wired_unproven",
+  "evidence": [
+    "repsynth/lanes/script.py"
+  ],
+  "summary": "Code complete; acceptance not run in the completion round. Acceptance: python3 -m repsynth script findings (after P6.3 builds the working set).",
+  "blocked_by": []
+}

@@ -1,0 +1,42 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "repsynth compile harmonic-oscillator --substrate digital",
+    "exit_code": 0,
+    "finished_utc": "2026-11-06T18:46:06Z",
+    "image_digests": {},
+    "inputs": {},
+    "packet": "P12.1",
+    "started_utc": "2026-11-06T18:46:06Z",
+    "state": "done",
+    "step": "compile-harmonic-oscillator-digital",
+    "tool_versions": {}
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "707dfbaac61827d969d2b5a6e9b939d47cb277cc182a61649d018f71da07f2da"
+      },
+      "name": "gen/xsc/out/harmonic-oscillator/digital/program.c"
+    },
+    {
+      "digest": {
+        "sha256": "08a2dd1ea07cb5fc9d76225304217777e583eb0f6e060eced7ae42778b19ffb2"
+      },
+      "name": "gen/xsc/out/harmonic-oscillator/digital/program.elf"
+    },
+    {
+      "digest": {
+        "sha256": "c67d803111b16deb8c0c058e24a9f1bc6eb9238118575c6d64a2e18e01730242"
+      },
+      "name": "gen/xsc/out/harmonic-oscillator/digital/result.json"
+    },
+    {
+      "digest": {
+        "sha256": "e0263cb33cf2c19be2b9a0b5636a55227a2ae7839fbb5ed55000f24089db329d"
+      },
+      "name": "records/20261106T184606Z_P12.1_compile-harmonic-oscillator-digital.json"
+    }
+  ]
+}

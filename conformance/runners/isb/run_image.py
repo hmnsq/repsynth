@@ -23,7 +23,7 @@ def run(qemu: str, machine: str, image: str, timeout: int = 120, plugin: str | N
     if plugin:
         cmd += ["-plugin", plugin, "-d", "plugin"]
     try:
-        p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+        p = subprocess.run(cmd, capture_output=True, text=True, errors="replace", timeout=timeout)
         rc, out, err, to = p.returncode, p.stdout, p.stderr, False
     except subprocess.TimeoutExpired as e:
         rc, out, err, to = None, (e.stdout or b"").decode(errors="replace") if isinstance(e.stdout, bytes) else (e.stdout or ""), \

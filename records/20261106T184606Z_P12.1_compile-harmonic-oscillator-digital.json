@@ -1,0 +1,35 @@
+{
+  "command": "repsynth compile harmonic-oscillator --substrate digital",
+  "exit_code": 0,
+  "finished_utc": "2026-11-06T18:46:06Z",
+  "image_digests": {},
+  "inputs": {},
+  "notes": "",
+  "outputs": {
+    "gen/xsc/out/harmonic-oscillator/digital/program.c": "707dfbaac61827d969d2b5a6e9b939d47cb277cc182a61649d018f71da07f2da",
+    "gen/xsc/out/harmonic-oscillator/digital/program.elf": "08a2dd1ea07cb5fc9d76225304217777e583eb0f6e060eced7ae42778b19ffb2",
+    "gen/xsc/out/harmonic-oscillator/digital/result.json": "c67d803111b16deb8c0c058e24a9f1bc6eb9238118575c6d64a2e18e01730242"
+  },
+  "packet": "P12.1",
+  "results": {
+    "class": "Not realisable under stated constraints",
+    "elf_sha256": "08a2dd1ea07cb5fc9d76225304217777e583eb0f6e060eced7ae42778b19ffb2",
+    "error": 0.7287821486047639,
+    "model": "harmonic-oscillator",
+    "program": "program.c",
+    "scale_factors": {
+      "coefficients": {
+        "v": -4.08,
+        "x": 1.02
+      },
+      "format": "Q31.32",
+      "step": 0.01,
+      "steps": 2000
+    },
+    "substrate": "digital"
+  },
+  "started_utc": "2026-11-06T18:46:06Z",
+  "state": "done",
+  "step": "compile-harmonic-oscillator-digital",
+  "tool_versions": {}
+}

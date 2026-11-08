@@ -1,0 +1,9 @@
+{
+  "packet": "P0.4",
+  "state": "done",
+  "evidence": [
+    "records/20261106T032441Z_P0.4_acceptance.json"
+  ],
+  "summary": "Every tool of MRD section 8 that could be fetched has its licence recorded from its own file, with the path; the others are listed as not established.",
+  "blocked_by": []
+}

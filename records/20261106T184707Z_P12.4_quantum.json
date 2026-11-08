@@ -1,0 +1,44 @@
+{
+  "command": "python3 -m repsynth quantum",
+  "exit_code": 0,
+  "finished_utc": "2026-11-06T18:47:07Z",
+  "image_digests": {},
+  "inputs": {},
+  "notes": "",
+  "outputs": {
+    "docs/quantum/data.js": "597853acabacc2caa4287b26db2d4bcdc743365e71a4a7f60bccc0ef8397abaa",
+    "reports/quantum/d11.json": "8a16ca792a3f71eca54fc867fe2e9e7e415e26818274bde87fb756bdd49c75b7"
+  },
+  "packet": "P12.4",
+  "results": {
+    "bell": {
+      "paniniq": null,
+      "tvd": 0.0022999999999999965
+    },
+    "ctqw_k2": {
+      "paniniq": {
+        "driver": "pedler.quantum_validator.QiskitValidator.statevector_after",
+        "max_amplitude_difference": 0.0,
+        "pass": true,
+        "state": "run"
+      },
+      "tvd": 0.0005564285498796118
+    },
+    "ghz3": {
+      "paniniq": null,
+      "tvd": 0.0018299999999999983
+    },
+    "grover2_marked_11": {
+      "paniniq": null,
+      "tvd": 4.440892098500626e-16
+    },
+    "qft3_on_1": {
+      "paniniq": null,
+      "tvd": 0.0026799999999999463
+    }
+  },
+  "started_utc": "2026-11-06T18:47:06Z",
+  "state": "done",
+  "step": "quantum",
+  "tool_versions": {}
+}

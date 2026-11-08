@@ -1,0 +1,1 @@
+[{"name":"zero_word","statement":"The all-zero host word is numeric zero in every instance's encoding, so r0 is zero in every instance"},{"name":"word_fits","statement":"2 digits fit in register_bits for balanced ternary (two bits per trit) and digits = register_bits for binary"}]

@@ -1,0 +1,24 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "repsynth compile lorenz --substrate digital",
+    "exit_code": 0,
+    "finished_utc": "2026-11-06T18:46:05Z",
+    "image_digests": {},
+    "inputs": {},
+    "packet": "P12.1",
+    "started_utc": "2026-11-06T18:46:05Z",
+    "state": "done",
+    "step": "compile-lorenz-digital",
+    "tool_versions": {}
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "a27f6357e2f6cb92ed7babf043b78285c5d06c234449cf1417b3eb16cb740144"
+      },
+      "name": "records/20261106T184605Z_P12.1_compile-lorenz-digital.json"
+    }
+  ]
+}

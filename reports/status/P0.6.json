@@ -1,0 +1,9 @@
+{
+  "packet": "P0.6",
+  "state": "done",
+  "evidence": [
+    "records/20261106T032433Z_P0.6_acceptance.json"
+  ],
+  "summary": "Memory, processors and disk of this machine are measured; RD4 is settled only by the author's run on the reference unit.",
+  "blocked_by": []
+}

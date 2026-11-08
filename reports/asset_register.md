@@ -52,13 +52,14 @@ Paginated organisation listing could not run on this machine (see org_listings f
 | MSRR | not found | tried: hindawiai/msrr, hindawiai/msrr-robotics, project-ilm/msrr, project-ilm/msrr-robotics, zistgah/msrr, zistgah/msrr-robotics, hmnsq/msrr, hmnsq/msrr-robotics, ayevdi/msrr, ayevdi/msrr-robotics, ayeai/msrr, ayeai/msrr-robotics, ayecnse/msrr, ayecnse/msrr-robotics, ayehandsum/msrr, ayehandsum/msrr-robotics, pvjournal/msrr, pvjournal/msrr-robotics, kaivalyik/msrr, kaivalyik/msrr-robotics, c-polis/msrr, c-polis/msrr-robotics | | | |
 | SHAKTI sources (for P5.6) | found | gitlab.com/shaktiproject/cores/c-class | f52775317b0e6c16272f5c42d3dd7d52282f0e65 | 53572a1854bf45f4741a6843fefba21eb4b17287 | True |
 | SHAKTI sources (for P5.6) | found | gitlab.com/shaktiproject/software/shakti-sdk | 578a286aaf3f0e62b78da6835cdc08e442b6321f | 2f32f029052889f243387f281986231ba89cebf1 | True |
+| SHAKTI sources (for P5.6) | found | gitlab.com/shaktiproject/cores/soc_config | 7d5beeb60a48fecf84aa1043a158991d5203011e | 85ce0666d1b458b5ec21004799a2dfcccd688dac | True |
 | SHAKTI sources (for P5.6) | found | hmnsq/shakti-sdk | 07f55cfd1e6d27d1bd24384147e587cabb6e73ef | cffc6e2074892f32676323f7268b35bcb1604b78 | True |
 
 ## Searches for received-only assets
 
 ### AyeHandSum
 
-Searched 104 (repository, term) pairs; 14 had mentions.
+Searched 108 (repository, term) pairs; 14 had mentions.
 
 - hindawiai/hindawi2026.10, term `ayehandsum`: 12 content lines, 0 paths. First: AUDIT.md:63:| ayehandsum/ayehandsum (AyeCode) | its alphabets in the explainer site | live |; CHANGE-LOG.md:611:**Why.** He named where AyeCode lives (ayehandsum) and asked for focus on productization. The explainer site now writes the typed text in any AyeCode alphabet (NATO words, Egyptian and Anatolian hieroglyphs, Sa Re Ga notes; TASKS.md:41:| T-51 | AyeCode: reuse what it has for the explaine
 - hindawiai/hindawi2026.10, term `ayesha`: 3 content lines, 0 paths. First: tools/pushkalavati-compiler/vendor/romenagri/upstream/attest/receipts/20260724T094541Z-PUSH-project-ilm_romenagri.json:18:    "ayesha1": null,; tools/pushkalavati-compiler/vendor/romenagri/upstream/attest/receipts/20260724T145735Z-PUSH-project-ilm_romenagri.json:18:    "ayesha1": null,; tools/pushkalavati-compiler/vendor/romenagri/upstream/attest/receipts/20260724T164710Z-PUSH-project-ilm_romenagr
@@ -77,7 +78,7 @@ Searched 104 (repository, term) pairs; 14 had mentions.
 
 ### Machine-stack explainer
 
-Searched 104 (repository, term) pairs; 3 had mentions.
+Searched 108 (repository, term) pairs; 3 had mentions.
 
 - hindawiai/hindawi2026.10, term `machine-stack`: 1 content lines, 0 paths. First: docs/faq/index.html:284:<div class="card"><p>It is not merely promotional material. It is a common visual laboratory in which beginners can understand the stack and experts can inspect the intermediate representations and implementation beh
 - hindawiai/hindawi2026.10, term `stack explainer`: 1 content lines, 0 paths. First: docs/faq/index.html:284:<div class="card"><p>It is not merely promotional material. It is a common visual laboratory in which beginners can understand the stack and experts can inspect the intermediate representations and implementation beh
@@ -94,7 +95,7 @@ Searched 6 (repository, term) pairs; 4 had mentions.
 
 ### NI2A2
 
-Searched 26 (repository, term) pairs; 3 had mentions.
+Searched 27 (repository, term) pairs; 3 had mentions.
 
 - hindawiai/hindawi2026.10, term `ni2a2`: 2 content lines, 0 paths. First: work-packages/estate-inventory.json:611:    "ni2a2",; work-packages/estate-repositories.json:10:  "ayeai/ni2a2",
 - ayevdi/ayevdi, term `ni2a2`: 1 content lines, 0 paths. First: LICENSE:124:NI2A2 cognitive architeture along with its embodied cognitive
@@ -102,7 +103,7 @@ Searched 26 (repository, term) pairs; 3 had mentions.
 
 ### MSRR
 
-Searched 78 (repository, term) pairs; 0 had mentions.
+Searched 81 (repository, term) pairs; 0 had mentions.
 
 
 ### SHAKTI sources (for P5.6)
@@ -124,8 +125,7 @@ fatal: Authentication failed for 'https://github.com/hindawiai/repsynth/' |
 fatal: Authentication failed for 'https://github.com/project-ilm/repsynth/' |
 | repsynth | zistgah | 128 | not established: remote: Invalid username or token. Password authentication is not supported for Git operations.
 fatal: Authentication failed for 'https://github.com/zistgah/repsynth/' |
-| repsynth | hmnsq | 128 | not established: remote: Invalid username or token. Password authentication is not supported for Git operations.
-fatal: Authentication failed for 'https://github.com/hmnsq/repsynth/' |
+| repsynth | hmnsq | 0 | public repository |
 | repsynth | ayevdi | 128 | not established: remote: Invalid username or token. Password authentication is not supported for Git operations.
 fatal: Authentication failed for 'https://github.com/ayevdi/repsynth/' |
 | repsynth | ayeai | 128 | not established: remote: Invalid username or token. Password authentication is not supported for Git operations.
@@ -146,8 +146,7 @@ fatal: Authentication failed for 'https://github.com/hindawiai/subcore/' |
 fatal: Authentication failed for 'https://github.com/project-ilm/subcore/' |
 | subcore | zistgah | 128 | not established: remote: Invalid username or token. Password authentication is not supported for Git operations.
 fatal: Authentication failed for 'https://github.com/zistgah/subcore/' |
-| subcore | hmnsq | 128 | not established: remote: Invalid username or token. Password authentication is not supported for Git operations.
-fatal: Authentication failed for 'https://github.com/hmnsq/subcore/' |
+| subcore | hmnsq | 0 | public repository |
 | subcore | ayevdi | 128 | not established: remote: Invalid username or token. Password authentication is not supported for Git operations.
 fatal: Authentication failed for 'https://github.com/ayevdi/subcore/' |
 | subcore | ayeai | 128 | not established: remote: Invalid username or token. Password authentication is not supported for Git operations.
@@ -168,8 +167,7 @@ fatal: Authentication failed for 'https://github.com/hindawiai/mechsim/' |
 fatal: Authentication failed for 'https://github.com/project-ilm/mechsim/' |
 | mechsim | zistgah | 128 | not established: remote: Invalid username or token. Password authentication is not supported for Git operations.
 fatal: Authentication failed for 'https://github.com/zistgah/mechsim/' |
-| mechsim | hmnsq | 128 | not established: remote: Invalid username or token. Password authentication is not supported for Git operations.
-fatal: Authentication failed for 'https://github.com/hmnsq/mechsim/' |
+| mechsim | hmnsq | 0 | public repository |
 | mechsim | ayevdi | 128 | not established: remote: Invalid username or token. Password authentication is not supported for Git operations.
 fatal: Authentication failed for 'https://github.com/ayevdi/mechsim/' |
 | mechsim | ayeai | 128 | not established: remote: Invalid username or token. Password authentication is not supported for Git operations.
@@ -190,8 +188,7 @@ fatal: Authentication failed for 'https://github.com/hindawiai/anasim/' |
 fatal: Authentication failed for 'https://github.com/project-ilm/anasim/' |
 | anasim | zistgah | 128 | not established: remote: Invalid username or token. Password authentication is not supported for Git operations.
 fatal: Authentication failed for 'https://github.com/zistgah/anasim/' |
-| anasim | hmnsq | 128 | not established: remote: Invalid username or token. Password authentication is not supported for Git operations.
-fatal: Authentication failed for 'https://github.com/hmnsq/anasim/' |
+| anasim | hmnsq | 0 | public repository |
 | anasim | ayevdi | 128 | not established: remote: Invalid username or token. Password authentication is not supported for Git operations.
 fatal: Authentication failed for 'https://github.com/ayevdi/anasim/' |
 | anasim | ayeai | 128 | not established: remote: Invalid username or token. Password authentication is not supported for Git operations.

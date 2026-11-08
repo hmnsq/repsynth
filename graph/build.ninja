@@ -221,6 +221,42 @@ build gen/hdl/units/balanced_ternary/vhdl/bt_cmp32.vhd gen/hdl/units/balanced_te
 build conformance/runners/hdl/manifests/balanced_ternary/cmp.json: gen graph/slices/balanced_ternary/identity~id.json graph/slices/balanced_ternary/identity~version.json graph/slices/balanced_ternary/operations~4.json graph/slices/balanced_ternary/domain~widths.json repsynth/lanes/graph_hdl.py
   cmd = cd /home/user/build/repsynth && /usr/local/bin/python3 -m repsynth gen-one hdl:balanced_ternary:cmp:cocotb
   desc = hdl:balanced_ternary:cmp:cocotb
+build gen/hdl/units/balanced_ternary/sv/bt_shl32.sv gen/hdl/units/balanced_ternary/sv/bt_shl16.sv: gen graph/slices/balanced_ternary/identity~id.json graph/slices/balanced_ternary/identity~version.json graph/slices/balanced_ternary/operations~5.json graph/slices/balanced_ternary/domain~widths.json graph/slices/balanced_ternary/encoding~active.json graph/slices/balanced_ternary/encoding~encodings.json gen/hdl/hdl.py repsynth/lanes/graph_hdl.py
+  cmd = cd /home/user/build/repsynth && /usr/local/bin/python3 -m repsynth gen-one hdl:balanced_ternary:shl:sv
+  desc = hdl:balanced_ternary:shl:sv
+build gen/hdl/units/balanced_ternary/vhdl/bt_shl32.vhd gen/hdl/units/balanced_ternary/vhdl/bt_shl16.vhd: gen graph/slices/balanced_ternary/identity~id.json graph/slices/balanced_ternary/identity~version.json graph/slices/balanced_ternary/operations~5.json graph/slices/balanced_ternary/domain~widths.json graph/slices/balanced_ternary/encoding~active.json graph/slices/balanced_ternary/encoding~encodings.json gen/hdl/hdl.py repsynth/lanes/graph_hdl.py
+  cmd = cd /home/user/build/repsynth && /usr/local/bin/python3 -m repsynth gen-one hdl:balanced_ternary:shl:vhdl
+  desc = hdl:balanced_ternary:shl:vhdl
+build conformance/runners/hdl/manifests/balanced_ternary/shl.json: gen graph/slices/balanced_ternary/identity~id.json graph/slices/balanced_ternary/identity~version.json graph/slices/balanced_ternary/operations~5.json graph/slices/balanced_ternary/domain~widths.json repsynth/lanes/graph_hdl.py
+  cmd = cd /home/user/build/repsynth && /usr/local/bin/python3 -m repsynth gen-one hdl:balanced_ternary:shl:cocotb
+  desc = hdl:balanced_ternary:shl:cocotb
+build gen/hdl/units/balanced_ternary/sv/bt_shr32.sv gen/hdl/units/balanced_ternary/sv/bt_shr16.sv: gen graph/slices/balanced_ternary/identity~id.json graph/slices/balanced_ternary/identity~version.json graph/slices/balanced_ternary/operations~6.json graph/slices/balanced_ternary/domain~widths.json graph/slices/balanced_ternary/encoding~active.json graph/slices/balanced_ternary/encoding~encodings.json gen/hdl/hdl.py repsynth/lanes/graph_hdl.py
+  cmd = cd /home/user/build/repsynth && /usr/local/bin/python3 -m repsynth gen-one hdl:balanced_ternary:shr:sv
+  desc = hdl:balanced_ternary:shr:sv
+build gen/hdl/units/balanced_ternary/vhdl/bt_shr32.vhd gen/hdl/units/balanced_ternary/vhdl/bt_shr16.vhd: gen graph/slices/balanced_ternary/identity~id.json graph/slices/balanced_ternary/identity~version.json graph/slices/balanced_ternary/operations~6.json graph/slices/balanced_ternary/domain~widths.json graph/slices/balanced_ternary/encoding~active.json graph/slices/balanced_ternary/encoding~encodings.json gen/hdl/hdl.py repsynth/lanes/graph_hdl.py
+  cmd = cd /home/user/build/repsynth && /usr/local/bin/python3 -m repsynth gen-one hdl:balanced_ternary:shr:vhdl
+  desc = hdl:balanced_ternary:shr:vhdl
+build conformance/runners/hdl/manifests/balanced_ternary/shr.json: gen graph/slices/balanced_ternary/identity~id.json graph/slices/balanced_ternary/identity~version.json graph/slices/balanced_ternary/operations~6.json graph/slices/balanced_ternary/domain~widths.json repsynth/lanes/graph_hdl.py
+  cmd = cd /home/user/build/repsynth && /usr/local/bin/python3 -m repsynth gen-one hdl:balanced_ternary:shr:cocotb
+  desc = hdl:balanced_ternary:shr:cocotb
+build gen/hdl/units/balanced_ternary/sv/bt_from_int32.sv gen/hdl/units/balanced_ternary/sv/bt_from_int16.sv: gen graph/slices/balanced_ternary/identity~id.json graph/slices/balanced_ternary/identity~version.json graph/slices/balanced_ternary/operations~7.json graph/slices/balanced_ternary/domain~widths.json graph/slices/balanced_ternary/encoding~active.json graph/slices/balanced_ternary/encoding~encodings.json gen/hdl/hdl.py repsynth/lanes/graph_hdl.py
+  cmd = cd /home/user/build/repsynth && /usr/local/bin/python3 -m repsynth gen-one hdl:balanced_ternary:from_int:sv
+  desc = hdl:balanced_ternary:from_int:sv
+build gen/hdl/units/balanced_ternary/vhdl/bt_from_int32.vhd gen/hdl/units/balanced_ternary/vhdl/bt_from_int16.vhd: gen graph/slices/balanced_ternary/identity~id.json graph/slices/balanced_ternary/identity~version.json graph/slices/balanced_ternary/operations~7.json graph/slices/balanced_ternary/domain~widths.json graph/slices/balanced_ternary/encoding~active.json graph/slices/balanced_ternary/encoding~encodings.json gen/hdl/hdl.py repsynth/lanes/graph_hdl.py
+  cmd = cd /home/user/build/repsynth && /usr/local/bin/python3 -m repsynth gen-one hdl:balanced_ternary:from_int:vhdl
+  desc = hdl:balanced_ternary:from_int:vhdl
+build conformance/runners/hdl/manifests/balanced_ternary/from_int.json: gen graph/slices/balanced_ternary/identity~id.json graph/slices/balanced_ternary/identity~version.json graph/slices/balanced_ternary/operations~7.json graph/slices/balanced_ternary/domain~widths.json repsynth/lanes/graph_hdl.py
+  cmd = cd /home/user/build/repsynth && /usr/local/bin/python3 -m repsynth gen-one hdl:balanced_ternary:from_int:cocotb
+  desc = hdl:balanced_ternary:from_int:cocotb
+build gen/hdl/units/balanced_ternary/sv/bt_to_int32.sv gen/hdl/units/balanced_ternary/sv/bt_to_int16.sv: gen graph/slices/balanced_ternary/identity~id.json graph/slices/balanced_ternary/identity~version.json graph/slices/balanced_ternary/operations~8.json graph/slices/balanced_ternary/domain~widths.json graph/slices/balanced_ternary/encoding~active.json graph/slices/balanced_ternary/encoding~encodings.json gen/hdl/hdl.py repsynth/lanes/graph_hdl.py
+  cmd = cd /home/user/build/repsynth && /usr/local/bin/python3 -m repsynth gen-one hdl:balanced_ternary:to_int:sv
+  desc = hdl:balanced_ternary:to_int:sv
+build gen/hdl/units/balanced_ternary/vhdl/bt_to_int32.vhd gen/hdl/units/balanced_ternary/vhdl/bt_to_int16.vhd: gen graph/slices/balanced_ternary/identity~id.json graph/slices/balanced_ternary/identity~version.json graph/slices/balanced_ternary/operations~8.json graph/slices/balanced_ternary/domain~widths.json graph/slices/balanced_ternary/encoding~active.json graph/slices/balanced_ternary/encoding~encodings.json gen/hdl/hdl.py repsynth/lanes/graph_hdl.py
+  cmd = cd /home/user/build/repsynth && /usr/local/bin/python3 -m repsynth gen-one hdl:balanced_ternary:to_int:vhdl
+  desc = hdl:balanced_ternary:to_int:vhdl
+build conformance/runners/hdl/manifests/balanced_ternary/to_int.json: gen graph/slices/balanced_ternary/identity~id.json graph/slices/balanced_ternary/identity~version.json graph/slices/balanced_ternary/operations~8.json graph/slices/balanced_ternary/domain~widths.json repsynth/lanes/graph_hdl.py
+  cmd = cd /home/user/build/repsynth && /usr/local/bin/python3 -m repsynth gen-one hdl:balanced_ternary:to_int:cocotb
+  desc = hdl:balanced_ternary:to_int:cocotb
 build gen/hdl/units/binary_integer/sv/bin_add64.sv gen/hdl/units/binary_integer/sv/bin_add32.sv: gen graph/slices/binary_integer/identity~id.json graph/slices/binary_integer/identity~version.json graph/slices/binary_integer/operations~1.json graph/slices/binary_integer/domain~widths.json gen/hdl/hdl.py repsynth/lanes/graph_hdl.py
   cmd = cd /home/user/build/repsynth && /usr/local/bin/python3 -m repsynth gen-one hdl:binary_integer:add:sv
   desc = hdl:binary_integer:add:sv
@@ -239,6 +275,36 @@ build gen/hdl/units/binary_integer/vhdl/bin_mul64.vhd gen/hdl/units/binary_integ
 build conformance/runners/hdl/manifests/binary_integer/mul.json: gen graph/slices/binary_integer/identity~id.json graph/slices/binary_integer/identity~version.json graph/slices/binary_integer/operations~3.json graph/slices/binary_integer/domain~widths.json repsynth/lanes/graph_hdl.py
   cmd = cd /home/user/build/repsynth && /usr/local/bin/python3 -m repsynth gen-one hdl:binary_integer:mul:cocotb
   desc = hdl:binary_integer:mul:cocotb
+build spec/reps/machine/bwm.yaml: gen graph/slices/word_machine_family/identity.json graph/slices/word_machine_family/structure.json graph/slices/word_machine_family/encoding.json graph/slices/word_machine_family/decoding.json graph/slices/word_machine_family/semantics.json graph/slices/word_machine_family/composition.json graph/slices/word_machine_family/constraints.json graph/slices/word_machine_family/interfaces.json graph/slices/word_machine_family/verification.json graph/slices/word_machine_family/generation~isb~instances~bwm.json graph/slices/word_machine_family/evolution.json graph/slices/word_machine_family/provenance.json gen/isb/isa.py repsynth/lanes/graph_isb.py gen/isb/instantiate.py spec/reps/numeric/binary_integer.yaml
+  cmd = cd /home/user/build/repsynth && /usr/local/bin/python3 -m repsynth gen-one isb-spec:bwm
+  desc = isb-spec:bwm
+build spec/ref/machine_bwm/bwm.h spec/ref/machine_bwm/bwm.c: gen graph/slices/bwm/operations.json graph/slices/bwm/structure~parameters.json graph/slices/bwm/domain~widths.json gen/isb/isa.py repsynth/lanes/graph_isb.py gen/isb/gen_ref.py spec/reps/machine/bwm.yaml spec/reps/numeric/binary_integer.yaml
+  cmd = cd /home/user/build/repsynth && /usr/local/bin/python3 -m repsynth gen-one isb-ref:bwm
+  desc = isb-ref:bwm
+build gen/isb/targets/bwm/bwm.cpu.asm gen/isb/targets/bwm/roundtrip.asm gen/isb/targets/bwm/roundtrip.expect: gen graph/slices/bwm/encoding~encodings~fixed32.json graph/slices/bwm/interfaces~memory_map.json gen/isb/isa.py repsynth/lanes/graph_isb.py gen/isb/gen_asm.py spec/reps/machine/bwm.yaml
+  cmd = cd /home/user/build/repsynth && /usr/local/bin/python3 -m repsynth gen-one isb-asm:bwm
+  desc = isb-asm:bwm
+build gen/isb/targets/bwm/qemu/target/bwm/Kconfig gen/isb/targets/bwm/qemu/target/bwm/cpu-param.h gen/isb/targets/bwm/qemu/target/bwm/cpu-qom.h gen/isb/targets/bwm/qemu/target/bwm/cpu.h gen/isb/targets/bwm/qemu/target/bwm/cpu.c gen/isb/targets/bwm/qemu/target/bwm/helper.h gen/isb/targets/bwm/qemu/target/bwm/op_helper.c gen/isb/targets/bwm/qemu/target/bwm/insn.decode gen/isb/targets/bwm/qemu/target/bwm/translate.c gen/isb/targets/bwm/qemu/target/bwm/meson.build gen/isb/targets/bwm/qemu/hw/bwm/Kconfig gen/isb/targets/bwm/qemu/hw/bwm/meson.build gen/isb/targets/bwm/qemu/hw/bwm/board.c gen/isb/targets/bwm/qemu/configs/targets/bwm-softmmu.mak gen/isb/targets/bwm/qemu/configs/devices/bwm-softmmu/default.mak: gen graph/slices/bwm/encoding~encodings~fixed32.json graph/slices/bwm/operations.json graph/slices/bwm/interfaces~memory_map.json graph/slices/bwm/interfaces~fault_exit_code.json graph/slices/bwm/structure~parameters.json gen/isb/isa.py repsynth/lanes/graph_isb.py gen/isb/gen_qemu.py spec/reps/machine/bwm.yaml spec/ref/machine_bwm/bwm.h spec/ref/machine_bwm/bwm.c
+  cmd = cd /home/user/build/repsynth && /usr/local/bin/python3 -m repsynth gen-one isb-qemu:bwm
+  desc = isb-qemu:bwm
+build spec/reps/machine/twm.yaml: gen graph/slices/word_machine_family/identity.json graph/slices/word_machine_family/structure.json graph/slices/word_machine_family/encoding.json graph/slices/word_machine_family/decoding.json graph/slices/word_machine_family/semantics.json graph/slices/word_machine_family/composition.json graph/slices/word_machine_family/constraints.json graph/slices/word_machine_family/interfaces.json graph/slices/word_machine_family/verification.json graph/slices/word_machine_family/generation~isb~instances~twm.json graph/slices/word_machine_family/evolution.json graph/slices/word_machine_family/provenance.json gen/isb/isa.py repsynth/lanes/graph_isb.py gen/isb/instantiate.py spec/reps/numeric/balanced_ternary.yaml
+  cmd = cd /home/user/build/repsynth && /usr/local/bin/python3 -m repsynth gen-one isb-spec:twm
+  desc = isb-spec:twm
+build spec/ref/machine_twm/twm.h spec/ref/machine_twm/twm.c: gen graph/slices/twm/operations.json graph/slices/twm/structure~parameters.json graph/slices/twm/domain~widths.json gen/isb/isa.py repsynth/lanes/graph_isb.py gen/isb/gen_ref.py spec/reps/machine/twm.yaml spec/reps/numeric/balanced_ternary.yaml
+  cmd = cd /home/user/build/repsynth && /usr/local/bin/python3 -m repsynth gen-one isb-ref:twm
+  desc = isb-ref:twm
+build gen/isb/targets/twm/twm.cpu.asm gen/isb/targets/twm/roundtrip.asm gen/isb/targets/twm/roundtrip.expect: gen graph/slices/twm/encoding~encodings~fixed32.json graph/slices/twm/interfaces~memory_map.json gen/isb/isa.py repsynth/lanes/graph_isb.py gen/isb/gen_asm.py spec/reps/machine/twm.yaml
+  cmd = cd /home/user/build/repsynth && /usr/local/bin/python3 -m repsynth gen-one isb-asm:twm
+  desc = isb-asm:twm
+build gen/isb/targets/twm/qemu/target/twm/Kconfig gen/isb/targets/twm/qemu/target/twm/cpu-param.h gen/isb/targets/twm/qemu/target/twm/cpu-qom.h gen/isb/targets/twm/qemu/target/twm/cpu.h gen/isb/targets/twm/qemu/target/twm/cpu.c gen/isb/targets/twm/qemu/target/twm/helper.h gen/isb/targets/twm/qemu/target/twm/op_helper.c gen/isb/targets/twm/qemu/target/twm/insn.decode gen/isb/targets/twm/qemu/target/twm/translate.c gen/isb/targets/twm/qemu/target/twm/meson.build gen/isb/targets/twm/qemu/hw/twm/Kconfig gen/isb/targets/twm/qemu/hw/twm/meson.build gen/isb/targets/twm/qemu/hw/twm/board.c gen/isb/targets/twm/qemu/configs/targets/twm-softmmu.mak gen/isb/targets/twm/qemu/configs/devices/twm-softmmu/default.mak: gen graph/slices/twm/encoding~encodings~fixed32.json graph/slices/twm/operations.json graph/slices/twm/interfaces~memory_map.json graph/slices/twm/interfaces~fault_exit_code.json graph/slices/twm/structure~parameters.json gen/isb/isa.py repsynth/lanes/graph_isb.py gen/isb/gen_qemu.py spec/reps/machine/twm.yaml spec/ref/machine_twm/twm.h spec/ref/machine_twm/twm.c
+  cmd = cd /home/user/build/repsynth && /usr/local/bin/python3 -m repsynth gen-one isb-qemu:twm
+  desc = isb-qemu:twm
+build gen/isb/targets/qemu_patches.json: gen graph/slices/word_machine_family/generation~isb~instances.json gen/isb/isa.py repsynth/lanes/graph_isb.py gen/isb/gen_qemu.py spec/reps/machine/bwm.yaml spec/reps/machine/twm.yaml
+  cmd = cd /home/user/build/repsynth && /usr/local/bin/python3 -m repsynth gen-one isb-patches
+  desc = isb-patches
+build gen/isb/targets/bwm/workloads/cms03_decay.asm gen/isb/targets/bwm/workloads/cms03_oscillator.asm gen/isb/targets/bwm/workloads/expected.txt: gen graph/slices/bwm/interfaces~memory_map.json gen/isb/isa.py repsynth/lanes/graph_isb.py gen/isb/gen_workloads.py spec/reps/machine/bwm.yaml
+  cmd = cd /home/user/build/repsynth && /usr/local/bin/python3 -m repsynth gen-one isb-workloads
+  desc = isb-workloads
 build ledger/allocations/balanced_ternary/neg.yaml: gen graph/slices/balanced_ternary/identity~id.json graph/slices/balanced_ternary/identity~version.json graph/slices/balanced_ternary/operations~0.json graph/slices/balanced_ternary/encoding~active.json graph/slices/balanced_ternary/domain~widths.json graph/slices/balanced_ternary/generation~tier_a.json repsynth/lanes/graph_tiera.py ledger/allocate.py ledger/extensions.yaml
   cmd = cd /home/user/build/repsynth && /usr/local/bin/python3 -m repsynth gen-one ledger:balanced_ternary:neg
   desc = ledger:balanced_ternary:neg

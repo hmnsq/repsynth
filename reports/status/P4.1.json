@@ -1,0 +1,9 @@
+{
+  "packet": "P4.1",
+  "state": "done",
+  "evidence": [
+    "records/20261106T032837Z_P4.1_acceptance.json"
+  ],
+  "summary": "Allocations are made once in the custom opcode space; a standard collision is refused, a vendor collision reported, and regeneration leaves every allocation unchanged.",
+  "blocked_by": []
+}

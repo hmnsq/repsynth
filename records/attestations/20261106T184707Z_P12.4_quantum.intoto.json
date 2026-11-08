@@ -1,0 +1,36 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "python3 -m repsynth quantum",
+    "exit_code": 0,
+    "finished_utc": "2026-11-06T18:47:07Z",
+    "image_digests": {},
+    "inputs": {},
+    "packet": "P12.4",
+    "started_utc": "2026-11-06T18:47:06Z",
+    "state": "done",
+    "step": "quantum",
+    "tool_versions": {}
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "597853acabacc2caa4287b26db2d4bcdc743365e71a4a7f60bccc0ef8397abaa"
+      },
+      "name": "docs/quantum/data.js"
+    },
+    {
+      "digest": {
+        "sha256": "8a16ca792a3f71eca54fc867fe2e9e7e415e26818274bde87fb756bdd49c75b7"
+      },
+      "name": "reports/quantum/d11.json"
+    },
+    {
+      "digest": {
+        "sha256": "7efc2d5c24a09d83501f97088b80562c866568b830e576e418b5b91fa93b65d2"
+      },
+      "name": "records/20261106T184707Z_P12.4_quantum.json"
+    }
+  ]
+}

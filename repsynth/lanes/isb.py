@@ -40,7 +40,7 @@ CONFIGURE = ["--target-list=bwm-softmmu,twm-softmmu", "--without-default-feature
 
 
 def sh(cmd, cwd=ROOT, log: Path | None = None, timeout=None) -> tuple[int, str]:
-    p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout)
+    p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, errors="replace", timeout=timeout)
     out = p.stdout + p.stderr
     if log:
         log.parent.mkdir(parents=True, exist_ok=True)
@@ -189,6 +189,17 @@ def step_qemu() -> int:
     res["patch"] = {"exit_code": c2, "inserted": [l for l in out2.splitlines() if not l.startswith("copied")][:40]}
     print(out2.rstrip()[-2000:])
     rc = c | c2
+    if rc == 0 and os.environ.get("REPSYNTH_PRIV") == "1":   # RC2 overlay (gen/isb/priv_qemu_target.py)
+        cp, outp = sh([PY, "gen/isb/priv_qemu_target.py"])
+        rc |= cp
+        for n in NAMES:
+            src = GEN / f"targets/{n}/qemu-priv"
+            for f in src.rglob("*"):
+                if f.is_file():
+                    d = QTREE / f.relative_to(src)
+                    d.parent.mkdir(parents=True, exist_ok=True)
+                    d.write_text(f.read_text())
+        res["priv_overlay"] = {"exit_code": cp, "files": outp.splitlines()}
     if rc == 0:
         c3, out3 = build_qemu()
         res["build"] = {"exit_code": c3, "tail": out3[-3000:], "log": ".cache/logs/isb_qemu_build.log"}

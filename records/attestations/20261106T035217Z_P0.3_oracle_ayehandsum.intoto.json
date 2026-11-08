@@ -1,0 +1,43 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "python3 -m repsynth oracles run ayehandsum",
+    "exit_code": 0,
+    "finished_utc": "2026-11-06T03:52:17Z",
+    "image_digests": {},
+    "inputs": {},
+    "packet": "P0.3",
+    "started_utc": "2026-11-06T03:44:40Z",
+    "state": "wired_unproven",
+    "step": "oracle_ayehandsum",
+    "tool_versions": {
+      "awk": "GNU Awk 5.2.1, API 3.2, PMA Avon 8-g1, (GNU MPFR 4.2.1, GNU MP 6.3.0)",
+      "bash": "GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)",
+      "flex": "flex 2.6.4",
+      "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "make": "GNU Make 4.3",
+      "python": "3.13.18"
+    }
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "0943bd3b90ffde0c4663200f940ffa7eb71619a657666c6d1912e360b003fc22"
+      },
+      "name": "reports/oracles/ayehandsum.json"
+    },
+    {
+      "digest": {
+        "sha256": "26498752ffbb9f40ccd3b2e4c1c6c3f4fc8fb9a4959e18cd8a1be8a716480b3b"
+      },
+      "name": "reports/oracles/ayehandsum.md"
+    },
+    {
+      "digest": {
+        "sha256": "eb7f7689132eaa511b3f92e585c01ffaef263f7c91d02fe868f7fa82b3cc13ee"
+      },
+      "name": "records/20261106T035217Z_P0.3_oracle_ayehandsum.json"
+    }
+  ]
+}

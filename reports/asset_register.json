@@ -1805,6 +1805,34 @@
           "path_hit_count": 0
         },
         {
+          "repository": "gitlab.com/shaktiproject/cores/soc_config",
+          "term": "ayehandsum",
+          "grep_exit": 1,
+          "content_hits": 0,
+          "path_hit_count": 0
+        },
+        {
+          "repository": "gitlab.com/shaktiproject/cores/soc_config",
+          "term": "aye hand sum",
+          "grep_exit": 1,
+          "content_hits": 0,
+          "path_hit_count": 0
+        },
+        {
+          "repository": "gitlab.com/shaktiproject/cores/soc_config",
+          "term": "ayesha",
+          "grep_exit": 1,
+          "content_hits": 0,
+          "path_hit_count": 0
+        },
+        {
+          "repository": "gitlab.com/shaktiproject/cores/soc_config",
+          "term": "ayecode",
+          "grep_exit": 1,
+          "content_hits": 0,
+          "path_hit_count": 0
+        },
+        {
           "repository": "hmnsq/shakti-sdk",
           "term": "ayehandsum",
           "grep_exit": 1,
@@ -2918,6 +2946,34 @@
         },
         {
           "repository": "gitlab.com/shaktiproject/software/shakti-sdk",
+          "term": "explainer site",
+          "grep_exit": 1,
+          "content_hits": 0,
+          "path_hit_count": 0
+        },
+        {
+          "repository": "gitlab.com/shaktiproject/cores/soc_config",
+          "term": "machine-stack",
+          "grep_exit": 1,
+          "content_hits": 0,
+          "path_hit_count": 0
+        },
+        {
+          "repository": "gitlab.com/shaktiproject/cores/soc_config",
+          "term": "machine stack",
+          "grep_exit": 1,
+          "content_hits": 0,
+          "path_hit_count": 0
+        },
+        {
+          "repository": "gitlab.com/shaktiproject/cores/soc_config",
+          "term": "stack explainer",
+          "grep_exit": 1,
+          "content_hits": 0,
+          "path_hit_count": 0
+        },
+        {
+          "repository": "gitlab.com/shaktiproject/cores/soc_config",
           "term": "explainer site",
           "grep_exit": 1,
           "content_hits": 0,
@@ -5046,6 +5102,13 @@
           "path_hit_count": 0
         },
         {
+          "repository": "gitlab.com/shaktiproject/cores/soc_config",
+          "term": "ni2a2",
+          "grep_exit": 1,
+          "content_hits": 0,
+          "path_hit_count": 0
+        },
+        {
           "repository": "hmnsq/shakti-sdk",
           "term": "ni2a2",
           "grep_exit": 1,
@@ -5728,6 +5791,27 @@
           "path_hit_count": 0
         },
         {
+          "repository": "gitlab.com/shaktiproject/cores/soc_config",
+          "term": "msrr",
+          "grep_exit": 1,
+          "content_hits": 0,
+          "path_hit_count": 0
+        },
+        {
+          "repository": "gitlab.com/shaktiproject/cores/soc_config",
+          "term": "self-reconfigur",
+          "grep_exit": 1,
+          "content_hits": 0,
+          "path_hit_count": 0
+        },
+        {
+          "repository": "gitlab.com/shaktiproject/cores/soc_config",
+          "term": "modular robot",
+          "grep_exit": 1,
+          "content_hits": 0,
+          "path_hit_count": 0
+        },
+        {
           "repository": "hmnsq/shakti-sdk",
           "term": "msrr",
           "grep_exit": 1,
@@ -5764,6 +5848,12 @@
         {
           "slug": "gitlab.com/shaktiproject/software/shakti-sdk",
           "command": "git -c credential.helper= -c ls-remote https://gitlab.com/shaktiproject/software/shakti-sdk HEAD",
+          "exit_code": 0,
+          "finding": "public repository"
+        },
+        {
+          "slug": "gitlab.com/shaktiproject/cores/soc_config",
+          "command": "git -c credential.helper= -c ls-remote https://gitlab.com/shaktiproject/cores/soc_config HEAD",
           "exit_code": 0,
           "finding": "public repository"
         },
@@ -5811,29 +5901,8 @@
           "pinned": "f52775317b0e6c16272f5c42d3dd7d52282f0e65",
           "clone": {
             "path": "/home/user/build/repsynth/.cache/assets/gitlab.com__shaktiproject__cores__c-class",
-            "action": "cloned",
-            "steps": [
-              {
-                "command": "git init -q /home/user/build/repsynth/.cache/assets/gitlab.com__shaktiproject__cores__c-class",
-                "exit_code": 0,
-                "stderr_tail": ""
-              },
-              {
-                "command": "git -C /home/user/build/repsynth/.cache/assets/gitlab.com__shaktiproject__cores__c-class remote add origin https://gitlab.com/shaktiproject/cores/c-class",
-                "exit_code": 0,
-                "stderr_tail": ""
-              },
-              {
-                "command": "git -c credential.helper= -c -C /home/user/build/repsynth/.cache/assets/gitlab.com__shaktiproject__cores__c-class fetch --depth 1 --no-tags origin f52775317b0e6c16272f5c42d3dd7d52282f0e65",
-                "exit_code": 0,
-                "stderr_tail": "warning: redirecting to https://gitlab.com/shaktiproject/cores/c-class.git/\nFrom https://gitlab.com/shaktiproject/cores/c-class\n * branch            f52775317b0e6c16272f5c42d3dd7d52282f0e65 -> FETCH_HEAD"
-              },
-              {
-                "command": "git -C /home/user/build/repsynth/.cache/assets/gitlab.com__shaktiproject__cores__c-class -c advice.detachedHead=false checkout -q --detach FETCH_HEAD",
-                "exit_code": 0,
-                "stderr_tail": ""
-              }
-            ],
+            "action": "reused existing clone at the pinned commit",
+            "steps": [],
             "ok": true
           },
           "commit": "f52775317b0e6c16272f5c42d3dd7d52282f0e65",
@@ -5868,29 +5937,8 @@
           "pinned": "578a286aaf3f0e62b78da6835cdc08e442b6321f",
           "clone": {
             "path": "/home/user/build/repsynth/.cache/assets/gitlab.com__shaktiproject__software__shakti-sdk",
-            "action": "cloned",
-            "steps": [
-              {
-                "command": "git init -q /home/user/build/repsynth/.cache/assets/gitlab.com__shaktiproject__software__shakti-sdk",
-                "exit_code": 0,
-                "stderr_tail": ""
-              },
-              {
-                "command": "git -C /home/user/build/repsynth/.cache/assets/gitlab.com__shaktiproject__software__shakti-sdk remote add origin https://gitlab.com/shaktiproject/software/shakti-sdk",
-                "exit_code": 0,
-                "stderr_tail": ""
-              },
-              {
-                "command": "git -c credential.helper= -c -C /home/user/build/repsynth/.cache/assets/gitlab.com__shaktiproject__software__shakti-sdk fetch --depth 1 --no-tags origin 578a286aaf3f0e62b78da6835cdc08e442b6321f",
-                "exit_code": 0,
-                "stderr_tail": "warning: redirecting to https://gitlab.com/shaktiproject/software/shakti-sdk.git/\nFrom https://gitlab.com/shaktiproject/software/shakti-sdk\n * branch            578a286aaf3f0e62b78da6835cdc08e442b6321f -> FETCH_HEAD"
-              },
-              {
-                "command": "git -C /home/user/build/repsynth/.cache/assets/gitlab.com__shaktiproject__software__shakti-sdk -c advice.detachedHead=false checkout -q --detach FETCH_HEAD",
-                "exit_code": 0,
-                "stderr_tail": ""
-              }
-            ],
+            "action": "reused existing clone at the pinned commit",
+            "steps": [],
             "ok": true
           },
           "commit": "578a286aaf3f0e62b78da6835cdc08e442b6321f",
@@ -5915,6 +5963,42 @@
             "content": {
               "files": 280,
               "sha256": "a56649846337b3b024788ccb1d40ecc1e430907c7c5a6ba163540657c99429fd"
+            }
+          },
+          "unchanged": true
+        },
+        {
+          "slug": "gitlab.com/shaktiproject/cores/soc_config",
+          "remote_head": "7d5beeb60a48fecf84aa1043a158991d5203011e",
+          "pinned": "7d5beeb60a48fecf84aa1043a158991d5203011e",
+          "clone": {
+            "path": "/home/user/build/repsynth/.cache/assets/gitlab.com__shaktiproject__cores__soc_config",
+            "action": "reused existing clone at the pinned commit",
+            "steps": [],
+            "ok": true
+          },
+          "commit": "7d5beeb60a48fecf84aa1043a158991d5203011e",
+          "tree": "85ce0666d1b458b5ec21004799a2dfcccd688dac",
+          "before": {
+            "commit": "7d5beeb60a48fecf84aa1043a158991d5203011e",
+            "tree": "85ce0666d1b458b5ec21004799a2dfcccd688dac",
+            "status_exit": 0,
+            "status_clean": true,
+            "status_lines": [],
+            "content": {
+              "files": 14,
+              "sha256": "f774538636d1359c8de5d411a2342b94c7aa0be3a0f9b19e0bfabfd1a4dad0eb"
+            }
+          },
+          "after": {
+            "commit": "7d5beeb60a48fecf84aa1043a158991d5203011e",
+            "tree": "85ce0666d1b458b5ec21004799a2dfcccd688dac",
+            "status_exit": 0,
+            "status_clean": true,
+            "status_lines": [],
+            "content": {
+              "files": 14,
+              "sha256": "f774538636d1359c8de5d411a2342b94c7aa0be3a0f9b19e0bfabfd1a4dad0eb"
             }
           },
           "unchanged": true
@@ -6353,9 +6437,9 @@
         "name": "repsynth",
         "org": "hmnsq",
         "command": "git -c credential.helper= -c ls-remote https://github.com/hmnsq/repsynth HEAD",
-        "exit_code": 128,
-        "exists_publicly": false,
-        "finding": "not established: remote: Invalid username or token. Password authentication is not supported for Git operations.\nfatal: Authentication failed for 'https://github.com/hmnsq/repsynth/'"
+        "exit_code": 0,
+        "exists_publicly": true,
+        "finding": "public repository"
       },
       {
         "name": "repsynth",
@@ -6441,9 +6525,9 @@
         "name": "subcore",
         "org": "hmnsq",
         "command": "git -c credential.helper= -c ls-remote https://github.com/hmnsq/subcore HEAD",
-        "exit_code": 128,
-        "exists_publicly": false,
-        "finding": "not established: remote: Invalid username or token. Password authentication is not supported for Git operations.\nfatal: Authentication failed for 'https://github.com/hmnsq/subcore/'"
+        "exit_code": 0,
+        "exists_publicly": true,
+        "finding": "public repository"
       },
       {
         "name": "subcore",
@@ -6529,9 +6613,9 @@
         "name": "mechsim",
         "org": "hmnsq",
         "command": "git -c credential.helper= -c ls-remote https://github.com/hmnsq/mechsim HEAD",
-        "exit_code": 128,
-        "exists_publicly": false,
-        "finding": "not established: remote: Invalid username or token. Password authentication is not supported for Git operations.\nfatal: Authentication failed for 'https://github.com/hmnsq/mechsim/'"
+        "exit_code": 0,
+        "exists_publicly": true,
+        "finding": "public repository"
       },
       {
         "name": "mechsim",
@@ -6617,9 +6701,9 @@
         "name": "anasim",
         "org": "hmnsq",
         "command": "git -c credential.helper= -c ls-remote https://github.com/hmnsq/anasim HEAD",
-        "exit_code": 128,
-        "exists_publicly": false,
-        "finding": "not established: remote: Invalid username or token. Password authentication is not supported for Git operations.\nfatal: Authentication failed for 'https://github.com/hmnsq/anasim/'"
+        "exit_code": 0,
+        "exists_publicly": true,
+        "finding": "public repository"
       },
       {
         "name": "anasim",
@@ -6767,12 +6851,38 @@
       }
     ],
     "collisions": [],
+    "own_seeds": [
+      {
+        "repo": "hmnsq/repsynth",
+        "seed_name": "repsynth",
+        "artifact": "files/repsynth_FINAL_20261104T2339Z.zip",
+        "commit": "d7749279e04325d9f065588bac4d2ce3d03b997d"
+      },
+      {
+        "repo": "hmnsq/subcore",
+        "seed_name": "subcore",
+        "artifact": "files/subcore_FINAL_20261104T2339Z.zip",
+        "commit": "db22fd898bdd2226a6ae374f735b0b44dd6825f5"
+      },
+      {
+        "repo": "hmnsq/mechsim",
+        "seed_name": "mechsim",
+        "artifact": "files/mechsim_FINAL_20261104T2339Z.zip",
+        "commit": "7a0db7388135e425de74cdb5dcae3864890c086d"
+      },
+      {
+        "repo": "hmnsq/anasim",
+        "seed_name": "anasim",
+        "artifact": "files/anasim_FINAL_20261104T2339Z.zip",
+        "commit": "7faa5be0c538cd7df3ed92e95af168a0b6c381db"
+      }
+    ],
     "estate_list_matches": [],
     "estate_list_source": "hindawiai/hindawi2026.10 at b53530f624a0dd3065f9370ff439223a43d49994",
     "limit": "git ls-remote answers alike for an absent and a private repository; with a GitHub CLI login handed in, private repositories the login can see are also detected."
   },
   "verification": {
-    "checked": 26,
+    "checked": 27,
     "changed": [],
     "rule": "commit, git tree, content digest equal and working tree clean, before and after"
   }

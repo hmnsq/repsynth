@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Script lane · repsynth</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>table{border-collapse:collapse;width:100%;font-size:.85rem}td,th{border-bottom:1px solid #8884;padding:.25rem .4rem;text-align:left}.wrap{overflow-x:auto}</style>
+</head>
+<body>
+<!-- © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: GPL-3.0-or-later -->
+<header><h1>rep<span>synth</span></h1><nav aria-label="Pages"><a href="../index.html">Overview</a><a href="../status.html">Status</a><a href="../substrates.html">Substrates</a><a href="./" class="active" aria-current="page">Scripts</a></nav></header>
+<main>
+<div class="hero"><h2>The script lane</h2>
+<p>APCISR, the author's text renderer, draws Indian scripts on a 3 by 3 grid: a row above the line, the line itself and a row below, each with a column before, at and after the letter. This lane asks how far that grid model reaches. For each script it derives candidate tables in APCISR's own format from Unicode and CLDR data, builds APCISR with them (natively and in WebAssembly) and measures the result against HarfBuzz, the shaping engine browsers use, and against Unicode's grapheme cluster rules.</p></div>
+<details open><summary><strong>How to read this page</strong></summary>
+<p><strong>Builds</strong> lists the first working set (nine scripts across regions). For Devanagari the generated tables must reproduce APCISR's own tables exactly: that checks the generator reads the model correctly before it is used on other scripts.</p>
+<p><strong>Conformance</strong> counts sample texts whose cluster boundaries agree. A cluster is what a reader treats as one unit (a consonant with its vowel sign, for example). A disagreement is a measurement, not a failure, and each one goes to the findings register for the author's ruling. The harness never changes the model to make a number agree.</p>
+<p><strong>Registry</strong> lists every script in the ILM registry with its state: canon (APCISR's own chart), candidate (tables derived), or not applicable (not encoded in the pinned Unicode). Coverage is reported, never used as a gate.</p>
+<p>Everything here is recorded data from <code>python3 -m repsynth script all</code>; the page computes nothing. Native-reader review (one packet per script) is a human step recorded separately.</p></details>
+<h3>Builds</h3><div class="wrap" id="builds"></div>
+<h3>Conformance</h3><div class="wrap" id="conf"></div>
+<h3>Registry</h3><div class="wrap" id="reg"></div>
+<h3>Findings</h3><div class="wrap" id="find"></div>
+<div class="notices"><p>© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. Software GPL-3.0-or-later; documents CC-BY-SA-4.0; schemas and data CC0-1.0.</p></div>
+</main>
+<script src="data.js"></script>
+<script>
+"use strict";
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const S = window.SCRIPTS || {};
+const table = (id, head, rows) => { document.getElementById(id).innerHTML = rows.length
+  ? `<table><thead><tr>${head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`
+  : "<p>Not run yet.</p>"; };
+table("builds", ["Script", "Specification", "Native", "WebAssembly", "Reproduces APCISR's tables", "Entries", "Excluded"],
+  Object.values(S.builds || {}).map((b) => [esc(b.script), esc(b.spec), b.native?.ok ? "built" : esc(b.error || "failed"), b.wasm?.ok ? "built" : "not built",
+    b.reproduces_apcisr_tables === undefined ? "n/a" : (b.reproduces_apcisr_tables ? "yes" : "no"), esc(b.entries ?? ""), esc(b.excluded ?? "")]));
+table("conf", ["Script", "Locale", "State", "Texts", "APCISR = ICU", "APCISR = HarfBuzz", "HarfBuzz = ICU"],
+  Object.entries(S.conformance || {}).map(([k, v]) => { const a = v.cluster_agreement || {};
+    return [esc(k), esc(v.locale), esc(v.state) + (v.reason ? ` (${esc(v.reason)})` : ""), esc(v.texts ?? ""), esc(a.apcisr_icu ?? ""), esc(a.apcisr_hb ?? ""), esc(a.hb_icu ?? "")]; }));
+table("reg", ["Code", "Name", "State", "Entries", "Excluded"], (S.registry || []).map((r) => [esc(r.code), esc(r.name), esc(r.state), esc(r.entries ?? ""), esc(r.excluded ?? "")]));
+table("find", ["Script", "Text", "Measurement"], (S.findings || []).map((f) => [esc(f.script), esc(f.text), esc(f.measurement)]));
+</script>
+</body>
+</html>

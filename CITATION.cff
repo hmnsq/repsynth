@@ -2,10 +2,14 @@
 cff-version: 1.2.0
 title: "repsynth: representation synthesis harness"
 message: "If you use this software, please cite it as below."
-version: "0.3.0"
+version: "0.3.3"
 license: GPL-3.0-or-later
 repository-code: "https://github.com/hmnsq/repsynth"
-doi: "10.5281/zenodo.23966369"
+doi: "__REPSYNTH_DOI__"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.23966369"
+    description: "Version 0.3.0, seeded 5 November 2026"
 authors:
   - family-names: Choudhary
     given-names: Abhishek

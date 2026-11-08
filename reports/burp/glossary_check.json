@@ -1,0 +1,957 @@
+{
+ "arabic": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [
+   "أعلى",
+   "تعداد"
+  ],
+  "glossary_entries": 40,
+  "clean": false
+ },
+ "aramaic": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "clean": true
+ },
+ "assamese": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "glossary_entries": 40,
+  "clean": true
+ },
+ "awadhi": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "glossary_entries": 40,
+  "clean": true
+ },
+ "balinese": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "clean": true
+ },
+ "balochi": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "glossary_entries": 40,
+  "clean": true
+ },
+ "batak": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "clean": true
+ },
+ "bengali": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "glossary_entries": 40,
+  "clean": true
+ },
+ "bhojpuri": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "glossary_entries": 40,
+  "clean": true
+ },
+ "bodo": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "glossary_entries": 40,
+  "clean": true
+ },
+ "buginese": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "clean": true
+ },
+ "bulgarian": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "clean": true
+ },
+ "burmese": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "clean": true
+ },
+ "chhattisgarhi": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "glossary_entries": 40,
+  "clean": true
+ },
+ "chinese": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "clean": true
+ },
+ "dari": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [
+   "راست",
+   "چپ"
+  ],
+  "glossary_entries": 40,
+  "clean": false
+ },
+ "dogri": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "glossary_entries": 40,
+  "clean": true
+ },
+ "dzongkha": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "clean": true
+ },
+ "gujarati": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "glossary_entries": 40,
+  "clean": true
+ },
+ "hausa_ajami": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [
+   {
+    "word": "لمب",
+    "english": [
+     "num",
+     "number"
+    ]
+   }
+  ],
+  "glossary_keyword_clashes": [],
+  "glossary_entries": 40,
+  "clean": false
+ },
+ "hebrew": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "clean": true
+ },
+ "hindi": {
+  "keyword_mismatches": [
+   {
+    "shaili": "c",
+    "word": "प्राथमिक.स",
+    "keyword": "basstub.c",
+    "reverse_gives": null
+   },
+   {
+    "shaili": "c",
+    "word": "भाग.स",
+    "keyword": "alloc.h",
+    "reverse_gives": null
+   },
+   {
+    "shaili": "c",
+    "word": "निश्चित.स",
+    "keyword": "assert.h",
+    "reverse_gives": null
+   },
+   {
+    "shaili": "c",
+    "word": "मूलप्रण.स",
+    "keyword": "bios.h",
+    "reverse_gives": null
+   },
+   {
+    "shaili": "c",
+    "word": "पट्टपन.स",
+    "keyword": "conio.h",
+    "reverse_gives": null
+   },
+   {
+    "shaili": "c",
+    "word": "प्रकार.स",
+    "keyword": "ctype.h",
+    "reverse_gives": null
+   },
+   {
+    "shaili": "c",
+    "word": "सूची.स",
+    "keyword": "dir.h",
+    "reverse_gives": null
+   },
+   {
+    "shaili": "c",
+    "word": "डॉस.स",
+    "keyword": "dos.h",
+    "reverse_gives": null
+   },
+   {
+    "shaili": "c",
+    "word": "त्रुटिसं.स",
+    "keyword": "errno.h",
+    "reverse_gives": null
+   },
+   {
+    "shaili": "c",
+    "word": "भग्न.स",
+    "keyword": "float.h",
+    "reverse_gives": null
+   },
+   {
+    "shaili": "c",
+    "word": "पन.स",
+    "keyword": "io.h",
+    "reverse_gives": null
+   },
+   {
+    "shaili": "c",
+    "word": "सीमा.स",
+    "keyword": "limits.h",
+    "reverse_gives": null
+   },
+   {
+    "shaili": "c",
+    "word": "क्षेत्र.स",
+    "keyword": "locale.h",
+    "reverse_gives": null
+   },
+   {
+    "shaili": "c",
+    "word": "गणित.स",
+    "keyword": "math.h",
+    "reverse_gives": null
+   },
+   {
+    "shaili": "c",
+    "word": "स्मृति.स",
+    "keyword": "mem.h",
+    "reverse_gives": null
+   },
+   {
+    "shaili": "c",
+    "word": "क्रिया.स",
+    "keyword": "process.h",
+    "reverse_gives": null
+   },
+   {
+    "shaili": "c",
+    "word": "समलाँघ.स",
+    "keyword": "setjmp.h",
+    "reverse_gives": null
+   },
+   {
+    "shaili": "c",
+    "word": "संकेत.स",
+    "keyword": "signal.h",
+    "reverse_gives": null
+   },
+   {
+    "shaili": "c",
+    "word": "मानकतर्क.स",
+    "keyword": "stdarg.h",
+    "reverse_gives": null
+   },
+   {
+    "shaili": "c",
+    "word": "मानकघोष.स",
+    "keyword": "stddef.h",
+    "reverse_gives": null
+   },
+   {
+    "shaili": "c",
+    "word": "मानकपन.स",
+    "keyword": "stdio.h",
+    "reverse_gives": null
+   },
+   {
+    "shaili": "c",
+    "word": "मानककोष.स",
+    "keyword": "stdlib.h",
+    "reverse_gives": null
+   },
+   {
+    "shaili": "c",
+    "word": "माला.स",
+    "keyword": "string.h",
+    "reverse_gives": null
+   },
+   {
+    "shaili": "c",
+    "word": "स्थिति.स",
+    "keyword": "stat.h",
+    "reverse_gives": null
+   },
+   {
+    "shaili": "c",
+    "word": "समय.स",
+    "keyword": "time.h",
+    "reverse_gives": null
+   },
+   {
+    "shaili": "c",
+    "word": "ब_समय.स",
+    "keyword": "timeb.h",
+    "reverse_gives": null
+   },
+   {
+    "shaili": "c",
+    "word": "अणु",
+    "keyword": "{",
+    "reverse_gives": null
+   },
+   {
+    "shaili": "c",
+    "word": "#घोषणा",
+    "keyword": "#define",
+    "reverse_gives": null
+   },
+   {
+    "shaili": "c",
+    "word": "#या_अगर",
+    "keyword": "#elif",
+    "reverse_gives": null
+   },
+   {
+    "shaili": "c",
+    "word": "#अन्यथा",
+    "keyword": "#else",
+    "reverse_gives": null
+   },
+   {
+    "shaili": "c",
+    "word": "#पूर्ण_अगर",
+    "keyword": "#endif",
+    "reverse_gives": null
+   },
+   {
+    "shaili": "c",
+    "word": "#त्रुटि",
+    "keyword": "#error",
+    "reverse_gives": null
+   },
+   {
+    "shaili": "c",
+    "word": "#अगर",
+    "keyword": "#if",
+    "reverse_gives": null
+   },
+   {
+    "shaili": "c",
+    "word": "#अगर_घोषित",
+    "keyword": "#ifdef",
+    "reverse_gives": null
+   },
+   {
+    "shaili": "c",
+    "word": "#अगर_अघोषित",
+    "keyword": "#ifndef",
+    "reverse_gives": null
+   },
+   {
+    "shaili": "c",
+    "word": "#समावेश",
+    "keyword": "#include",
+    "reverse_gives": null
+   },
+   {
+    "shaili": "c",
+    "word": "#पंक्ति",
+    "keyword": "#line",
+    "reverse_gives": null
+   },
+   {
+    "shaili": "c",
+    "word": "#आशय",
+    "keyword": "#pragma",
+    "reverse_gives": null
+   },
+   {
+    "shaili": "c",
+    "word": "#अघोषित",
+    "keyword": "#undef",
+    "reverse_gives": null
+   }
+  ],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "glossary_entries": 40,
+  "clean": false
+ },
+ "japanese": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "clean": true
+ },
+ "javanese": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "clean": true
+ },
+ "kannada": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [
+   "ಎಡ",
+   "ಎಣಿಕೆ",
+   "ತೆಗೆ",
+   "ಬಲ"
+  ],
+  "glossary_entries": 40,
+  "clean": false
+ },
+ "kashmiri": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "glossary_entries": 40,
+  "clean": true
+ },
+ "kashmiri_dev": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "glossary_entries": 40,
+  "clean": true
+ },
+ "khmer": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "clean": true
+ },
+ "konkani": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "glossary_entries": 40,
+  "clean": true
+ },
+ "korean": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "clean": true
+ },
+ "kurdish_sorani": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "glossary_entries": 40,
+  "clean": true
+ },
+ "lao": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "clean": true
+ },
+ "lepcha": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "clean": true
+ },
+ "limbu": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "clean": true
+ },
+ "magahi": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "glossary_entries": 40,
+  "clean": true
+ },
+ "maithili": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "glossary_entries": 40,
+  "clean": true
+ },
+ "malay_jawi": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "glossary_entries": 40,
+  "clean": true
+ },
+ "malayalam": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "glossary_entries": 40,
+  "clean": true
+ },
+ "mandaic": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [
+   {
+    "word": "رقم",
+    "english": [
+     "num",
+     "number"
+    ]
+   }
+  ],
+  "glossary_keyword_clashes": [],
+  "glossary_entries": 40,
+  "clean": false
+ },
+ "manipuri_beng": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "glossary_entries": 40,
+  "clean": true
+ },
+ "marathi": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "glossary_entries": 40,
+  "clean": true
+ },
+ "marwari": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "glossary_entries": 40,
+  "clean": true
+ },
+ "nabataean": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [
+   {
+    "word": "رقم",
+    "english": [
+     "num",
+     "number"
+    ]
+   }
+  ],
+  "glossary_keyword_clashes": [],
+  "glossary_entries": 40,
+  "clean": false
+ },
+ "nepali": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "glossary_entries": 40,
+  "clean": true
+ },
+ "newari": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "glossary_entries": 40,
+  "clean": true
+ },
+ "odia": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [
+   "ଗଣନା"
+  ],
+  "glossary_entries": 40,
+  "clean": false
+ },
+ "pali": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "glossary_entries": 40,
+  "clean": true
+ },
+ "pashto": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [
+   "ښی",
+   "کیڼ"
+  ],
+  "glossary_entries": 40,
+  "clean": false
+ },
+ "persian": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "glossary_entries": 40,
+  "clean": true
+ },
+ "phoenician": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "clean": true
+ },
+ "prakrit": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "glossary_entries": 40,
+  "clean": true
+ },
+ "punjabi": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [
+   "ਗਿਣਤੀ"
+  ],
+  "glossary_entries": 40,
+  "clean": false
+ },
+ "punjabi_shahmukhi": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "glossary_entries": 40,
+  "clean": true
+ },
+ "rajasthani": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "glossary_entries": 40,
+  "clean": true
+ },
+ "russian": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "clean": true
+ },
+ "samaritan": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [
+   {
+    "word": "رقم",
+    "english": [
+     "num",
+     "number"
+    ]
+   }
+  ],
+  "glossary_keyword_clashes": [],
+  "glossary_entries": 40,
+  "clean": false
+ },
+ "sanskrit": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [
+   "निवेशः",
+   "निवेशय"
+  ],
+  "glossary_entries": 40,
+  "clean": false
+ },
+ "santali": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "clean": true
+ },
+ "saraiki": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "glossary_entries": 40,
+  "clean": true
+ },
+ "serbian": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "clean": true
+ },
+ "shan": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "clean": true
+ },
+ "sindhi": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "glossary_entries": 40,
+  "clean": true
+ },
+ "sindhi_dev": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "glossary_entries": 40,
+  "clean": true
+ },
+ "sinhala": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "clean": true
+ },
+ "sundanese": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "clean": true
+ },
+ "syriac": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "clean": true
+ },
+ "tagalog": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [
+   {
+    "word": "नुमेरो",
+    "english": [
+     "num",
+     "number"
+    ]
+   }
+  ],
+  "glossary_keyword_clashes": [],
+  "glossary_entries": 40,
+  "clean": false
+ },
+ "tamil": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "glossary_entries": 40,
+  "clean": true
+ },
+ "telugu": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [
+   "ఎడమ",
+   "కుడి"
+  ],
+  "glossary_entries": 40,
+  "clean": false
+ },
+ "thai": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "clean": true
+ },
+ "tibetan": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "clean": true
+ },
+ "tulu": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "glossary_entries": 40,
+  "clean": true
+ },
+ "ukrainian": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "clean": true
+ },
+ "urdu": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "glossary_entries": 40,
+  "clean": true
+ },
+ "uyghur": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "glossary_entries": 40,
+  "clean": true
+ },
+ "vietnamese": {
+  "keyword_mismatches": [],
+  "shared_keyword_words": [],
+  "glossary_problems": [],
+  "glossary_merges": [],
+  "glossary_keyword_clashes": [],
+  "clean": true
+ }
+}

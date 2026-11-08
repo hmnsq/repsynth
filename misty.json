@@ -1,7 +1,7 @@
 {
   "upload_type": "software",
   "title": "repsynth: representation synthesis harness",
-  "version": "0.3.0",
+  "version": "0.3.3",
   "language": "eng",
   "creators": [
     {
@@ -10,8 +10,13 @@
       "orcid": "0009-0002-0684-8320"
     }
   ],
-  "description": "A specification-driven representation synthesis harness. It generates and checks software, instruction, hardware and simulator artefacts against shared vectors. Software is GPL-3.0-or-later; documents are CC-BY-SA-4.0; schemas and data are CC0-1.0.",
-  "keywords": ["representation synthesis", "balanced ternary", "conformance", "simulation"],
+  "description": "<p>Version 0.3.3 (8 November 2026): the Indic stack at Docker level. Generated and statically checked; the word-machine GNU/Linux stack is not yet built end to end.</p>A specification-driven representation synthesis harness. It generates and checks software, instruction, hardware and simulator artefacts against shared vectors. Software is GPL-3.0-or-later; documents are CC-BY-SA-4.0; schemas and data are CC0-1.0.",
+  "keywords": [
+    "representation synthesis",
+    "balanced ternary",
+    "conformance",
+    "simulation"
+  ],
   "license": "gpl-3.0-or-later",
   "access_right": "open",
   "notes": "Copyright (c) 1993-2026 Abhishek Choudhary. All rights reserved. AyeAI."

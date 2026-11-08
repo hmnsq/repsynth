@@ -1,0 +1,30 @@
+_notice: '© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC0-1.0'
+# An expected-divergence set (DEP-06, P3.6): a deliberate change to a legacy asset in a derived build, and the
+# differences it is meant to cause against the unmodified oracle. Anything else that differs fails conformance.
+id: apcisr_hra_purna
+asset: hindawiai/chintamani APCISR (derived build; the clone is never edited)
+change:
+  spec: spec/reps/script/apcisr_devanagari.yaml
+  pointer: /encoding/grid_table/0/purna
+  from: 1
+  to: 0
+  why: the same grid-rule change as DEP-05 case (b), now built and run against the oracle
+expected_divergence:
+  rule: exactly the corpus lines whose ACII input contains the chart entry's bytes d8 e8 cf (_hra)
+  acii_contains: d8e8cf
+corpus:
+  - ह्रास
+  - ह्रद
+  - ह्रस्व
+  - ह्री
+  - ब्रह्र
+  - कमल
+  - नमस्ते
+  - हिन्दी
+  - प्रकाश
+  - क्षत्रिय
+  - हर
+  - ह्य
+  - श्री
+  - द्वार
+  - अर्थ

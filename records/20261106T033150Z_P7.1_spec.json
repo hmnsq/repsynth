@@ -1,0 +1,45 @@
+{
+  "command": "python3 -m repsynth isb spec",
+  "exit_code": 0,
+  "finished_utc": "2026-11-06T03:31:50Z",
+  "image_digests": {},
+  "inputs": {
+    "spec/ref/machine_family/word_machine_family.h": "f73469468142c60dd9630079e7896d215d7a4cbb85f03085e04a608cad0e2413",
+    "spec/reps/machine/word_machine_family.yaml": "394277465b2291e8098779436c9bfdb33e557d7dc44642bf014cd28409de21e5",
+    "spec/reps/numeric/balanced_ternary.yaml": "55f0f7dd9e79d62cc07537f7cf3f7f191d810876215f96b9131c662f96272cd8",
+    "spec/reps/numeric/binary_integer.yaml": "322191237cb8fddc33b65f0ac47f2c1c2013c8da0fc7e35171dba219ec8477b2"
+  },
+  "notes": "",
+  "outputs": {
+    "reports/isb/properties.json": "7ce01faf721d5ab4d6188a077f1723743b62b91c3ab2962c4d9d30f3e0bec1d3",
+    "spec/ref/machine_bwm/bwm.c": "7ce07e47527f2aab441bb2a5e4b60933c4c64fda9a460752e621e07714cbc100",
+    "spec/ref/machine_twm/twm.c": "0fb376dfa623b5d89bd28d107b1438a274a5854b4fd1139ef7f4d4bfa064aaec",
+    "spec/reps/machine/bwm.yaml": "5307c4d6e4b62981d4f3a53a666dca49ad80725066e038c14ed0ebc0d7915abc",
+    "spec/reps/machine/twm.yaml": "a1813e3c0c51ef9b497b4b10dfefd170971e01f3f3210bb3e6b1fb21b99ce4e6"
+  },
+  "packet": "P7.1",
+  "results": {
+    "-m repsynth spec check spec/reps/machine/word_machine_family.yaml spec/reps/machine/bwm.yaml spec/reps/machine/twm.yaml": {
+      "exit_code": 0,
+      "tail": "VALID spec/reps/machine/word_machine_family.yaml\nVALID spec/reps/machine/bwm.yaml\nVALID spec/reps/machine/twm.yaml\n"
+    },
+    "conformance/runners/isb/properties.py --json /home/user/build/repsynth/reports/isb/properties.json": {
+      "exit_code": 0,
+      "tail": "bwm instance_derivation: PASS {\"detail\": \"equal spec/reps/machine/bwm.yaml\"}\nbwm encoding_round_trip: PASS {\"cases\": 48160, \"random_legal_words\": 37513, \"failures\": []}\nbwm homomorphism: PASS {\"cases\": 97878, \"failures\": []}\ntwm instance_derivation: PASS {\"detail\": \"equal spec/reps/machine/twm.yaml\"}\ntwm encoding_round_trip: PASS {\"cases\": 48672, \"random_legal_words\": 37513, \"failures\": []}\ntwm homomorphism: PASS {\"cases\": 107460, \"failures\": []}\nALL PROPERTIES HOLD\n"
+    },
+    "gen/isb/gen_ref.py": {
+      "exit_code": 0,
+      "tail": ""
+    },
+    "gen/isb/instantiate.py": {
+      "exit_code": 0,
+      "tail": ""
+    }
+  },
+  "started_utc": "2026-11-06T03:31:45Z",
+  "state": "done",
+  "step": "spec",
+  "tool_versions": {
+    "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  }
+}

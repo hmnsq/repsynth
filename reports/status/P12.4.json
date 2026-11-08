@@ -1,0 +1,9 @@
+{
+  "packet": "P12.4",
+  "state": "done",
+  "evidence": [
+    "records/20261106T184707Z_P12.4_quantum.json"
+  ],
+  "summary": "Five circuits generated in Qiskit and exported as OpenQASM 3; the mapping test passes before comparison; Qiskit Aer's distributions agree with the exact ones within TVD 0.02 at 100,000 shots, and Panini Q's walk agrees with Qiskit's state vector within 1e-10 (D11, with Panini Q where its interface applies). The browser library of RD12 is not yet vendored; the browser face shows the recorded results.",
+  "blocked_by": []
+}

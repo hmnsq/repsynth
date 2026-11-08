@@ -1,0 +1,34 @@
+{
+  "command": "repsynth compile exponential-decay --substrate digital",
+  "exit_code": 0,
+  "finished_utc": "2026-11-06T18:46:03Z",
+  "image_digests": {},
+  "inputs": {},
+  "notes": "",
+  "outputs": {
+    "gen/xsc/out/exponential-decay/digital/program.c": "3579e1ad2997a0636ac8fc146ef3c972ea3377ce005b3074bd55e10b49a0697a",
+    "gen/xsc/out/exponential-decay/digital/program.elf": "70f96dbaa1d17cd786674297308a7fd61c92a01a9e72ab08d1dd76970173f7e0",
+    "gen/xsc/out/exponential-decay/digital/result.json": "9f6e8b316a3fe8b9b8f80b9052ca32632da87b5908e82f5f6b3164195009dff8"
+  },
+  "packet": "P12.1",
+  "results": {
+    "class": "Supported with restrictions",
+    "elf_sha256": "70f96dbaa1d17cd786674297308a7fd61c92a01a9e72ab08d1dd76970173f7e0",
+    "error": 3.037645845971326e-08,
+    "model": "exponential-decay",
+    "program": "program.c",
+    "scale_factors": {
+      "coefficients": {
+        "x": -0.5
+      },
+      "format": "Q31.32",
+      "step": 0.01,
+      "steps": 1000
+    },
+    "substrate": "digital"
+  },
+  "started_utc": "2026-11-06T18:46:03Z",
+  "state": "done",
+  "step": "compile-exponential-decay-digital",
+  "tool_versions": {}
+}

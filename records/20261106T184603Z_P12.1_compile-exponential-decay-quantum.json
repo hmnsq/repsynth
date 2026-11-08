@@ -1,0 +1,20 @@
+{
+  "command": "repsynth compile exponential-decay --substrate quantum",
+  "exit_code": 0,
+  "finished_utc": "2026-11-06T18:46:03Z",
+  "image_digests": {},
+  "inputs": {},
+  "notes": "",
+  "outputs": {},
+  "packet": "P12.1",
+  "results": {
+    "class": "Not realisable under stated constraints",
+    "constraint": "only a harmonic oscillator (x' = a v, v' = -b x with a b > 0) maps to a truncated oscillator Hamiltonian",
+    "model": "exponential-decay",
+    "substrate": "quantum"
+  },
+  "started_utc": "2026-11-06T18:46:03Z",
+  "state": "done",
+  "step": "compile-exponential-decay-quantum",
+  "tool_versions": {}
+}

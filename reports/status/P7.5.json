@@ -1,0 +1,7 @@
+{
+  "packet": "P7.5",
+  "state": "wired_unproven",
+  "evidence": [],
+  "summary": "Code complete; acceptance not run in the completion round. step_binutils in repsynth/lanes/isb.py generates binutils ports for both machines and assembles the P7.3 sources to compare images. Acceptance: repsynth isb binutils.",
+  "blocked_by": []
+}

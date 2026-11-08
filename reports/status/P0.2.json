@@ -1,0 +1,9 @@
+{
+  "packet": "P0.2",
+  "state": "done",
+  "evidence": [
+    "records/20261106T034406Z_P0.2_acceptance.json"
+  ],
+  "summary": "Every asset of MRD 7.1 is cloned shallow at a recorded commit or listed as not found with every place searched; every clone's tree hash is unchanged after the run; no proposed name collides.",
+  "blocked_by": []
+}

@@ -1,0 +1,20 @@
+# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
+# SPDX-License-Identifier: GPL-3.0-or-later
+# V1: verification baseline after the stop of 4 November. Reruns each packet's acceptance with the lane's own
+# step, under the measured runner (PRF-01), cheapest first, one heavy build at a time (GLB-02).
+repsynth-base | python3 -m repsynth.acceptance P0.6 P0.5 P0.4
+repsynth-base | python3 -m repsynth.acceptance P0.2
+repsynth-base | python3 -m repsynth.acceptance P1.5 P1.6 P1.7 P1.8
+repsynth-cross | python3 -m repsynth.acceptance P4.1 P4.3 P4.4 P4.12
+repsynth-gnu | python3 -m repsynth.acceptance P4.5
+repsynth-cross | python3 -m repsynth.acceptance P4.13
+repsynth-hdl | python3 -m repsynth hdl lint
+repsynth-hdl | python3 -m repsynth hdl mutate
+repsynth-isb | python3 -m repsynth isb spec
+repsynth-isb | python3 -m repsynth isb asm
+repsynth-isb | python3 -m repsynth isb selftest
+repsynth-base | python3 -m repsynth.acceptance P0.3
+repsynth-qemu | python3 -m repsynth.acceptance P4.2
+repsynth-os | python3 -m repsynth.acceptance P4.7
+repsynth-base | python3 -m repsynth.acceptance P3.5
+repsynth-os | python3 -m repsynth.acceptance P4.6

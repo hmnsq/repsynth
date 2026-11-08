@@ -84,6 +84,8 @@ def _lane(name: str):
         m = load_lane(name)
         if m is None:
             return 2
+        # Lanes read their arguments as args.rest or as args.argv; give both the same list.
+        args.argv = list(getattr(args, "rest", None) or [])
         return m.run(args)
     return f
 
@@ -152,5 +154,13 @@ def main(argv=None) -> int:
         lp.add_argument("rest", nargs=argparse.REMAINDER)
         lp.set_defaults(func=_lane(name))
 
+    # A lane takes every argument after its name, options included (for example `repsynth baseline --check`):
+    # argparse's REMAINDER refuses an option-like first token, so lanes are dispatched before parsing.
+    import sys as _sys
+    raw = list(_sys.argv[1:] if argv is None else argv)
+    lane_names = {n for n in LANES if not n.startswith(("graph-", "selftest-", "conform-"))}
+    if raw and raw[0] in lane_names:
+        ns = argparse.Namespace(cmd=raw[0], rest=raw[1:])
+        return _lane(raw[0])(ns)
     args = ap.parse_args(argv)
     return args.func(args)

@@ -1,0 +1,20 @@
+{
+  "command": "repsynth tiera qemu",
+  "exit_code": 0,
+  "finished_utc": "2026-11-06T03:53:51Z",
+  "image_digests": {},
+  "inputs": {},
+  "notes": "",
+  "outputs": {},
+  "packet": "P4.2",
+  "results": {
+    "tiera qemu": {
+      "exit": 0,
+      "tail": " pinned tree has moved, so nothing was written\n{\n \"generated_written\": [],\n \"patch_exit\": 0,\n \"patch_log_tail\": \"present target/riscv/cpu_cfg_fields.h.inc: BOOL_FIELD(ext_xayepd)\\npresent target/riscv/cpu_cfg.h: MATERIALISE_EXT_PREDICATE(xayepd)\\npresent target/riscv/cpu.c: MULTI_EXT_CFG_BOOL(\\\"x-xayepd\\\", ext_xayepd, false),\\npresent target/riscv/helper.h: #include \\\"xaye/packed_decimal/helper_xayepd.h\\\"\\npresent target/riscv/translate.c: #include \\\"decode-xayepd.c.inc\\\" | #include \\\"xaye/packed_decimal/trans_xayepd.c.inc\\\"\\npresent target/riscv/translate.c: { has_xayepd_p, decode_xayepd },\",\n \"reapply_changes_nothing\": true,\n \"build\": {\n  \"exit\": 0,\n  \"started_utc\": \"2026-11-06T03:53:47Z\",\n  \"elapsed\": \"0:00.70\",\n  \"peak_rss_kb\": 62528,\n  \"log\": \".cache/logs/qemu_patched_make.log\",\n  \"parallelism\": \"-j3 (4 processors, 15 GB; contract limit)\"\n },\n \"moved_anchor\": {\n  \"exit\": 4,\n  \"stderr\": \"ANCHOR MOVED: target/riscv/translate.c: anchor '#include \\\"insn_trans/trans_xventanacondops.c.inc\\\"' found 0 times (expected exactly once); the pinned tree has moved, so nothing was written\",\n  \"tree_unchanged\": true\n }\n}\nrecord /home/user/build/repsynth/records/20261106T035351Z_P4.2_qemu.json\n"
+    }
+  },
+  "started_utc": "2026-11-06T03:53:46Z",
+  "state": "done",
+  "step": "acceptance",
+  "tool_versions": {}
+}

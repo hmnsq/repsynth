@@ -1,0 +1,204 @@
+{
+  "_notice": "\u00a9 1993\u20132026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC0-1.0",
+  "generator": "repsynth.lanes.xsc 0.3.1",
+  "bound": 0.0001,
+  "rule": "MRD 9.12: a class is assigned only from a run's record; simulated is not built (XSC-04)",
+  "cells": [
+    {
+      "model": "exponential-decay",
+      "substrate": "mechanical",
+      "program": "program.yaml",
+      "scale_factors": {
+        "x": {
+          "coefficient": -0.5,
+          "teeth": [
+            8,
+            16
+          ],
+          "realised": -0.5,
+          "ratio_error": 0.0
+        }
+      },
+      "error": 1.9240165016753963e-12,
+      "trace_sha256": "04f943467bd7fe73715a1792fdc5f088511d81ea6c8dbaee83568d41b195ed30",
+      "class": "Supported",
+      "record": "records/20261106T184603Z_P12.1_compile-exponential-decay-mechanical.json"
+    },
+    {
+      "model": "exponential-decay",
+      "substrate": "analogue",
+      "program": "patch.yaml",
+      "scale_factors": {
+        "x": {
+          "coefficient": -0.5,
+          "max": 1.25
+        },
+        "T": 0.0001
+      },
+      "overloads": [],
+      "error": 1.9239054793729338e-12,
+      "class": "Supported with restrictions",
+      "record": "records/20261106T184603Z_P12.1_compile-exponential-decay-analogue.json"
+    },
+    {
+      "model": "exponential-decay",
+      "substrate": "digital",
+      "program": "program.c",
+      "scale_factors": {
+        "format": "Q31.32",
+        "step": 0.01,
+        "steps": 1000,
+        "coefficients": {
+          "x": -0.5
+        }
+      },
+      "error": 3.037645845971326e-08,
+      "elf_sha256": "70f96dbaa1d17cd786674297308a7fd61c92a01a9e72ab08d1dd76970173f7e0",
+      "class": "Supported with restrictions",
+      "record": "records/20261106T184603Z_P12.1_compile-exponential-decay-digital.json"
+    },
+    {
+      "model": "exponential-decay",
+      "substrate": "quantum",
+      "class": "Not realisable under stated constraints",
+      "constraint": "only a harmonic oscillator (x' = a v, v' = -b x with a b > 0) maps to a truncated oscillator Hamiltonian",
+      "record": "records/20261106T184603Z_P12.1_compile-exponential-decay-quantum.json"
+    },
+    {
+      "model": "harmonic-oscillator",
+      "substrate": "mechanical",
+      "program": "program.yaml",
+      "scale_factors": {
+        "x": {
+          "coefficient": 1.0,
+          "teeth": [
+            8,
+            8
+          ],
+          "realised": 1.0,
+          "ratio_error": 0.0
+        },
+        "v": {
+          "coefficient": -4.0,
+          "teeth": [
+            32,
+            8
+          ],
+          "realised": -4.0,
+          "ratio_error": 0.0
+        }
+      },
+      "error": 5.022164736418234e-08,
+      "trace_sha256": "dba3001cb7424fff687c8291f6469682d4385225373d3277f872aafb9b2dae56",
+      "class": "Supported",
+      "record": "records/20261106T184603Z_P12.1_compile-harmonic-oscillator-mechanical.json"
+    },
+    {
+      "model": "harmonic-oscillator",
+      "substrate": "analogue",
+      "program": "patch.yaml",
+      "scale_factors": {
+        "x": {
+          "coefficient": 1.0,
+          "max": 1.25
+        },
+        "v": {
+          "coefficient": -4.0,
+          "max": 2.5
+        },
+        "T": 0.001
+      },
+      "overloads": [],
+      "error": 5.022164507432499e-08,
+      "class": "Supported with restrictions",
+      "record": "records/20261106T184603Z_P12.1_compile-harmonic-oscillator-analogue.json"
+    },
+    {
+      "model": "harmonic-oscillator",
+      "substrate": "digital",
+      "program": "program.c",
+      "scale_factors": {
+        "format": "Q31.32",
+        "step": 0.01,
+        "steps": 2000,
+        "coefficients": {
+          "x": 1.0,
+          "v": -4.0
+        }
+      },
+      "error": 4.396987086179164e-06,
+      "elf_sha256": "c7033c015d992750a5367273d8c61b1c6e679dc89ee38130d94870e8d4e9b594",
+      "class": "Supported with restrictions",
+      "record": "records/20261106T184603Z_P12.1_compile-harmonic-oscillator-digital.json"
+    },
+    {
+      "model": "harmonic-oscillator",
+      "substrate": "quantum",
+      "program": "Hamiltonian omega a^dag a, coherent initial state",
+      "scale_factors": {
+        "levels": 40,
+        "omega": 2.0
+      },
+      "error": 4.2722228754676905e-07,
+      "tool": "qutip 5.3.1",
+      "class": "Approximate",
+      "record": "records/20261106T184605Z_P12.1_compile-harmonic-oscillator-quantum.json"
+    },
+    {
+      "model": "damped-driven-oscillator",
+      "substrate": "mechanical",
+      "class": "Not realisable under stated constraints",
+      "constraint": "der(v) = -2*zeta*omega*v - omega^2*x + F*cos(omega_d*t): a sum or a constant term needs a differential or a reference source, outside this compiler's first class",
+      "record": "records/20261106T184605Z_P12.1_compile-damped-driven-oscillator-mechanical.json"
+    },
+    {
+      "model": "damped-driven-oscillator",
+      "substrate": "analogue",
+      "class": "Not realisable under stated constraints",
+      "constraint": "der(v) = -2*zeta*omega*v - omega^2*x + F*cos(omega_d*t): a sum or a constant term needs a differential or a reference source, outside this compiler's first class",
+      "record": "records/20261106T184605Z_P12.1_compile-damped-driven-oscillator-analogue.json"
+    },
+    {
+      "model": "damped-driven-oscillator",
+      "substrate": "digital",
+      "class": "Not realisable under stated constraints",
+      "constraint": "der(v) = -2*zeta*omega*v - omega^2*x + F*cos(omega_d*t): a sum or a constant term needs a differential or a reference source, outside this compiler's first class",
+      "record": "records/20261106T184605Z_P12.1_compile-damped-driven-oscillator-digital.json"
+    },
+    {
+      "model": "damped-driven-oscillator",
+      "substrate": "quantum",
+      "class": "Not realisable under stated constraints",
+      "constraint": "der(v) = -2*zeta*omega*v - omega^2*x + F*cos(omega_d*t): a sum or a constant term needs a differential or a reference source, outside this compiler's first class",
+      "record": "records/20261106T184605Z_P12.1_compile-damped-driven-oscillator-quantum.json"
+    },
+    {
+      "model": "lorenz",
+      "substrate": "mechanical",
+      "class": "Not realisable under stated constraints",
+      "constraint": "der(x) = sigma*(y - x): a sum or a constant term needs a differential or a reference source, outside this compiler's first class",
+      "record": "records/20261106T184605Z_P12.1_compile-lorenz-mechanical.json"
+    },
+    {
+      "model": "lorenz",
+      "substrate": "analogue",
+      "class": "Not realisable under stated constraints",
+      "constraint": "der(x) = sigma*(y - x): a sum or a constant term needs a differential or a reference source, outside this compiler's first class",
+      "record": "records/20261106T184605Z_P12.1_compile-lorenz-analogue.json"
+    },
+    {
+      "model": "lorenz",
+      "substrate": "digital",
+      "class": "Not realisable under stated constraints",
+      "constraint": "der(x) = sigma*(y - x): a sum or a constant term needs a differential or a reference source, outside this compiler's first class",
+      "record": "records/20261106T184605Z_P12.1_compile-lorenz-digital.json"
+    },
+    {
+      "model": "lorenz",
+      "substrate": "quantum",
+      "class": "Not realisable under stated constraints",
+      "constraint": "der(x) = sigma*(y - x): a sum or a constant term needs a differential or a reference source, outside this compiler's first class",
+      "record": "records/20261106T184605Z_P12.1_compile-lorenz-quantum.json"
+    }
+  ]
+}

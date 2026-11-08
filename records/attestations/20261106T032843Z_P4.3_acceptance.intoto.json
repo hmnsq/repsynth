@@ -1,0 +1,24 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "repsynth tiera user",
+    "exit_code": 0,
+    "finished_utc": "2026-11-06T03:28:43Z",
+    "image_digests": {},
+    "inputs": {},
+    "packet": "P4.3",
+    "started_utc": "2026-11-06T03:28:37Z",
+    "state": "done",
+    "step": "acceptance",
+    "tool_versions": {}
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "dcadaea52b41451fb9ceab645becaeb8cef5a8e386a3b2dbe2d2bd45bdb83834"
+      },
+      "name": "records/20261106T032843Z_P4.3_acceptance.json"
+    }
+  ]
+}

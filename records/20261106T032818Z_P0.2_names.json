@@ -1,0 +1,25 @@
+{
+  "command": "python3 -m repsynth intake names",
+  "exit_code": 1,
+  "finished_utc": "2026-11-06T03:28:18Z",
+  "image_digests": {},
+  "inputs": {},
+  "notes": "",
+  "outputs": {
+    "reports/asset_register.json": "9bdc901e642881900fd89dd8525f53863f8794a315700add0dc633d2a2b4bbb2"
+  },
+  "packet": "P0.2",
+  "results": {
+    "checks": 55,
+    "collisions": [
+      "hmnsq/repsynth",
+      "hmnsq/subcore",
+      "hmnsq/mechsim",
+      "hmnsq/anasim"
+    ]
+  },
+  "started_utc": "2026-11-06T03:28:00Z",
+  "state": "wired_unproven",
+  "step": "names",
+  "tool_versions": {}
+}

@@ -1,0 +1,20 @@
+{
+  "command": "repsynth tiera binutils",
+  "exit_code": 0,
+  "finished_utc": "2026-11-06T03:29:49Z",
+  "image_digests": {},
+  "inputs": {},
+  "notes": "",
+  "outputs": {},
+  "packet": "P4.5",
+  "results": {
+    "tiera binutils": {
+      "exit": 0,
+      "tail": "b\": 3,\n    \"aye.pd.mul\": 3,\n    \"aye.pd.cmp\": 3,\n    \"aye.pd.fromint\": 3,\n    \"aye.pd.toint\": 3\n   },\n   \"ok\": true\n  },\n  \"xayepd/rv32i/without_extension\": {\n   \"as_exit\": 1,\n   \"first_error\": [\n    \"/home/user/build/repsynth/gen/binutils/out/packed_decimal/gas/xayepd.s:9: Error: unrecognized opcode `aye.pd.neg a0,a1', extension `xayepd' required\"\n   ]\n  },\n  \"xayepd/rv64i\": {\n   \"as_exit\": 0,\n   \"objdump_exit\": 0,\n   \"disassembled\": {\n    \"aye.pd.neg\": 3,\n    \"aye.pd.add\": 3,\n    \"aye.pd.sub\": 3,\n    \"aye.pd.mul\": 3,\n    \"aye.pd.cmp\": 3,\n    \"aye.pd.fromint\": 3,\n    \"aye.pd.toint\": 3\n   },\n   \"ok\": true\n  },\n  \"xayepd/rv64i/without_extension\": {\n   \"as_exit\": 1,\n   \"first_error\": [\n    \"/home/user/build/repsynth/gen/binutils/out/packed_decimal/gas/xayepd.s:9: Error: unrecognized opcode `aye.pd.neg a0,a1', extension `xayepd' required\"\n   ]\n  }\n },\n \"gas_check\": {\n  \"exit\": 0,\n  \"summary\": \"# of expected passes\\t\\t362\",\n  \"tier_a_tests\": [\n   \"PASS: gas/riscv/x-xayebt\",\n   \"PASS: gas/riscv/x-xayepd\"\n  ]\n },\n \"planted_wrong_word\": {\n  \"exit\": 2,\n  \"line\": [\n   \"FAIL: gas/riscv/x-mutant-wrong-word\"\n  ]\n }\n}\nrecord /home/user/build/repsynth/records/20261106T032949Z_P4.5_binutils.json\n"
+    }
+  },
+  "started_utc": "2026-11-06T03:29:33Z",
+  "state": "done",
+  "step": "acceptance",
+  "tool_versions": {}
+}

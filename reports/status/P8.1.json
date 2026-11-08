@@ -1,0 +1,9 @@
+{
+  "packet": "P8.1",
+  "state": "done",
+  "evidence": [
+    "records/20261106T034626Z_P8.1_apps.json"
+  ],
+  "summary": "The application specification interface (spec/schema/application.schema.json) reads an application's representations, value range, profiles, latency and kernel; the harness proposes each representation that covers the values and measures it as a whole program in QEMU, binary baseline beside it. sensor-fusion: 6 choices measured and verified; within budget: binary_integer binary on RV32IMAC (9.77), balanced_ternary ext on RV32IMAC (22.03)",
+  "blocked_by": []
+}

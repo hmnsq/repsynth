@@ -1,0 +1,9 @@
+{
+  "packet": "P1.8",
+  "state": "done",
+  "evidence": [
+    "records/20261106T032832Z_P1.8_acceptance.json"
+  ],
+  "summary": "Forward and reverse runs through the shaili drivers are recorded, and the descriptor names each transform with its driver.",
+  "blocked_by": []
+}

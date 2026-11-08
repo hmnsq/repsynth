@@ -1,0 +1,9 @@
+{
+  "packet": "P4.3",
+  "state": "done",
+  "evidence": [
+    "records/20261106T032843Z_P4.3_acceptance.json"
+  ],
+  "summary": "With the property on, results equal the vectors in qemu-riscv64 and qemu-riscv32; with it off each new instruction raises SIGILL.",
+  "blocked_by": []
+}

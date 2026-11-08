@@ -1,0 +1,36 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "repsynth compile harmonic-oscillator --substrate mechanical",
+    "exit_code": 0,
+    "finished_utc": "2026-11-06T18:46:06Z",
+    "image_digests": {},
+    "inputs": {},
+    "packet": "P12.1",
+    "started_utc": "2026-11-06T18:46:06Z",
+    "state": "done",
+    "step": "compile-harmonic-oscillator-mechanical",
+    "tool_versions": {}
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "8f480f3f96ecfd2f20ef19c30c14cc2664807382d06d05aed38f3eecc36ddae5"
+      },
+      "name": "gen/xsc/out/harmonic-oscillator/mechanical/program.yaml"
+    },
+    {
+      "digest": {
+        "sha256": "80a0cce55df31bafb1f3c2d7a16717656fb06370ade803c633da05f85088e2c4"
+      },
+      "name": "gen/xsc/out/harmonic-oscillator/mechanical/result.json"
+    },
+    {
+      "digest": {
+        "sha256": "965ea1c926ba2a15c721ba2a95c348d58926f154554a622eeedfe40310df1076"
+      },
+      "name": "records/20261106T184606Z_P12.1_compile-harmonic-oscillator-mechanical.json"
+    }
+  ]
+}

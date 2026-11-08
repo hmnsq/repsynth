@@ -1,0 +1,6 @@
+# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: MIT
+# G4: settings applied by lanes/wmos.py over xv6's Makefile for a word machine <m>.
+TOOLPREFIX = $(WM)-elf-
+CFLAGS := $(filter-out -march=% -mcmodel=% -mno-relax,$(CFLAGS)) -ffreestanding -fno-common -nostdlib
+LDFLAGS = -z max-page-size=4096 -T kernel/kernel.ld
+OBJS += $K/timer.o

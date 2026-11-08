@@ -1,0 +1,20 @@
+{
+  "command": "python3 -m repsynth toolchain gcc build --spec balanced_ternary",
+  "exit_code": 1,
+  "finished_utc": "2026-11-07T00:07:13Z",
+  "image_digests": {},
+  "inputs": {},
+  "notes": "",
+  "outputs": {},
+  "packet": "P4.10",
+  "results": {
+    "exit_code": 2,
+    "failed": "make -j3 all-gcc",
+    "log": "/home/user/build/repsynth/.cache/toolchain/gcc-build.log",
+    "ok": false
+  },
+  "started_utc": "2026-11-06T23:56:54Z",
+  "state": "failed",
+  "step": "gcc-build",
+  "tool_versions": {}
+}

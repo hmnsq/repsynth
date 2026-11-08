@@ -1,0 +1,9 @@
+{
+  "packet": "P4.10",
+  "state": "done",
+  "evidence": [
+    "records/20261108T021626Z_P4.10_gcc-check.json"
+  ],
+  "summary": "gcc acceptance passed for balanced_ternary; see the record.",
+  "blocked_by": []
+}

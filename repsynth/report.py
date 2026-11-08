@@ -103,7 +103,7 @@ pre{{overflow-x:auto;font-size:13px}}small{{color:var(--mut)}}
 
 def report(root: Path = ROOT) -> int:
     (root / "RESUME.md").write_text(resume_text(root), encoding="utf-8")
-    (root / "docs").mkdir(exist_ok=True)
-    (root / "docs" / "index.html").write_text(status_page(root), encoding="utf-8")
-    print("wrote RESUME.md and docs/index.html")
+    from .site import build_site
+    pages = build_site(root)
+    print(f"wrote RESUME.md and the site: {len(pages)} files in docs/")
     return 0

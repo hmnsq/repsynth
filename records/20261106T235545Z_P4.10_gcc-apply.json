@@ -1,0 +1,17 @@
+{
+  "command": "python3 -m repsynth toolchain gcc apply --spec balanced_ternary",
+  "exit_code": 1,
+  "finished_utc": "2026-11-06T23:55:45Z",
+  "image_digests": {},
+  "inputs": {},
+  "notes": "",
+  "outputs": {},
+  "packet": "P4.10",
+  "results": {
+    "error": "TypeError: string indices must be integers, not 'str'"
+  },
+  "started_utc": "2026-11-06T23:55:29Z",
+  "state": "failed",
+  "step": "gcc-apply",
+  "tool_versions": {}
+}

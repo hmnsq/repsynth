@@ -1,0 +1,21 @@
+{
+  "command": "repsynth impact c|d --confirm (in a clone)",
+  "exit_code": 1,
+  "finished_utc": "2026-11-06T03:54:31Z",
+  "image_digests": {},
+  "inputs": {},
+  "notes": "",
+  "outputs": {
+    "reports/impact/dep05c_new_operation.json": "0f64927a62d23e7da537d3033b6dd30533e41127e5732ea05b810378dbfcab60",
+    "reports/impact/dep05d_trit_encoding.json": "ece964fe90032b525ee177c11929db61002b4339ebcbee872c9d9342653a1781"
+  },
+  "packet": "P3.5",
+  "results": {
+    "c": 1,
+    "d": 1
+  },
+  "started_utc": "2026-11-06T03:53:55Z",
+  "state": "failed",
+  "step": "acceptance",
+  "tool_versions": {}
+}

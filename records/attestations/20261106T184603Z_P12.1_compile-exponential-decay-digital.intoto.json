@@ -1,0 +1,42 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "repsynth compile exponential-decay --substrate digital",
+    "exit_code": 0,
+    "finished_utc": "2026-11-06T18:46:03Z",
+    "image_digests": {},
+    "inputs": {},
+    "packet": "P12.1",
+    "started_utc": "2026-11-06T18:46:03Z",
+    "state": "done",
+    "step": "compile-exponential-decay-digital",
+    "tool_versions": {}
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "3579e1ad2997a0636ac8fc146ef3c972ea3377ce005b3074bd55e10b49a0697a"
+      },
+      "name": "gen/xsc/out/exponential-decay/digital/program.c"
+    },
+    {
+      "digest": {
+        "sha256": "70f96dbaa1d17cd786674297308a7fd61c92a01a9e72ab08d1dd76970173f7e0"
+      },
+      "name": "gen/xsc/out/exponential-decay/digital/program.elf"
+    },
+    {
+      "digest": {
+        "sha256": "9f6e8b316a3fe8b9b8f80b9052ca32632da87b5908e82f5f6b3164195009dff8"
+      },
+      "name": "gen/xsc/out/exponential-decay/digital/result.json"
+    },
+    {
+      "digest": {
+        "sha256": "921b049c8446f6e02b42c6640e419f226812a4a258ff6611a117dbcff2ac0650"
+      },
+      "name": "records/20261106T184603Z_P12.1_compile-exponential-decay-digital.json"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "repsynth compile exponential-decay --substrate analogue",
+    "exit_code": 0,
+    "finished_utc": "2026-11-06T18:46:03Z",
+    "image_digests": {},
+    "inputs": {},
+    "packet": "P12.1",
+    "started_utc": "2026-11-06T18:46:03Z",
+    "state": "done",
+    "step": "compile-exponential-decay-analogue",
+    "tool_versions": {}
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "6a9aa2ac14cb49de6b1896e31ecb06df8e5b3dce01ce937bca3f97bcf203df8f"
+      },
+      "name": "gen/xsc/out/exponential-decay/analogue/patch.yaml"
+    },
+    {
+      "digest": {
+        "sha256": "fd8c6037d9b22bf1adfa6e260633ee2002f5141519d12eb26d8cc224f88a4181"
+      },
+      "name": "gen/xsc/out/exponential-decay/analogue/result.json"
+    },
+    {
+      "digest": {
+        "sha256": "bfcb7433113a91629d51cf2790a19ae930c923c7507ad607b13e042cb7063be4"
+      },
+      "name": "records/20261106T184603Z_P12.1_compile-exponential-decay-analogue.json"
+    }
+  ]
+}

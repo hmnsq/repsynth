@@ -1,0 +1,142 @@
+{
+  "app": {
+    "id": "sensor-fusion",
+    "version": "0.1.0",
+    "title": "Low-latency sensor fusion",
+    "description": "Weighted fusion of three integer sensor readings with a threshold decision, one sample per unit of work."
+  },
+  "spec_path": "apps/sensor-fusion.yaml",
+  "spec_sha256": "78b49cbbeb6f5c0190606fbc437869c2d68c9c4d0f92a80181644914383be549",
+  "units": 256,
+  "passes": 4,
+  "value_range_seen": [
+    -8659,
+    8898
+  ],
+  "operations_used": [
+    "add",
+    "cmp",
+    "mul"
+  ],
+  "latency_budget": {
+    "max_instructions_per_unit": 200,
+    "profiles": [
+      "RV32IMAC"
+    ],
+    "unit": "one sample"
+  },
+  "choices": [
+    {
+      "profile": "RV32IMAC",
+      "representation": "binary_integer",
+      "mode": "binary",
+      "covers": true,
+      "built": true,
+      "verified": true,
+      "output": "OK",
+      "rerun_equal": true,
+      "per_unit": 9.77,
+      "k0": 29,
+      "k": 10038,
+      "elf_sha256": "a946284e82e652d2226eb34ed74357dcbfb25fa8c0cd8f5d3e595fdb2eb54d5f",
+      "instructions_used": "base ISA",
+      "within_latency": true,
+      "ratio_to_binary": 1.0
+    },
+    {
+      "profile": "RV32IMAC",
+      "representation": "balanced_ternary",
+      "mode": "base",
+      "covers": true,
+      "built": true,
+      "verified": true,
+      "output": "OK",
+      "rerun_equal": true,
+      "per_unit": 28649.45,
+      "k0": 7301,
+      "k": 29344335,
+      "elf_sha256": "0da626efb6ff95f7e6e34578a34c77a6cfeacdc9748e7b621ba4b9be88ddf414",
+      "instructions_used": "base ISA",
+      "within_latency": false,
+      "ratio_to_binary": 2932.39
+    },
+    {
+      "profile": "RV32IMAC",
+      "representation": "balanced_ternary",
+      "mode": "ext",
+      "covers": true,
+      "built": true,
+      "verified": true,
+      "output": "OK",
+      "rerun_equal": true,
+      "per_unit": 22.03,
+      "k0": 38,
+      "k": 22598,
+      "elf_sha256": "6bf4f32c65fdfcf5b86dd58141c25fa8119e94af225dca121517082dd4c3c5d5",
+      "instructions_used": [
+        "xayebt_add",
+        "xayebt_cmp",
+        "xayebt_from_int",
+        "xayebt_mul",
+        "xayebt_to_int"
+      ],
+      "within_latency": true,
+      "ratio_to_binary": 2.25
+    },
+    {
+      "profile": "RV64GC",
+      "representation": "binary_integer",
+      "mode": "binary",
+      "covers": true,
+      "built": true,
+      "verified": true,
+      "output": "OK",
+      "rerun_equal": true,
+      "per_unit": 8.77,
+      "k0": 29,
+      "k": 9014,
+      "elf_sha256": "e0f090e38ea488f33371db1e76c340436e1b65f6e5d62613a7d0f7d2fb19b7b4",
+      "instructions_used": "base ISA",
+      "ratio_to_binary": 1.0
+    },
+    {
+      "profile": "RV64GC",
+      "representation": "balanced_ternary",
+      "mode": "base",
+      "covers": true,
+      "built": true,
+      "verified": true,
+      "output": "OK",
+      "rerun_equal": true,
+      "per_unit": 16470.23,
+      "k0": 3211,
+      "k": 16868725,
+      "elf_sha256": "ba89922df4d317d077e5eb74d38702125c94b4f4729f1844ffd0293a21b2f59f",
+      "instructions_used": "base ISA",
+      "ratio_to_binary": 1878.02
+    },
+    {
+      "profile": "RV64GC",
+      "representation": "balanced_ternary",
+      "mode": "ext",
+      "covers": true,
+      "built": true,
+      "verified": true,
+      "output": "OK",
+      "rerun_equal": true,
+      "per_unit": 21.03,
+      "k0": 38,
+      "k": 21576,
+      "elf_sha256": "e9a21f9ea583273c3800d1a2885af4b252d2fa68d5e94544c40047e15291e8e6",
+      "instructions_used": [
+        "xayebt_add",
+        "xayebt_cmp",
+        "xayebt_from_int",
+        "xayebt_mul",
+        "xayebt_to_int"
+      ],
+      "ratio_to_binary": 2.4
+    }
+  ],
+  "metric": "dynamic instructions per unit of work in QEMU user mode (instruction-count plugin); emulator counts, not hardware speed"
+}

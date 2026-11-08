@@ -1,0 +1,51 @@
+_notice: '© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC0-1.0'
+# RC2 WM-PRIV: privileged extension of the word-machine family. Adopted conditionally by the author on 8 November 2026
+# (first built by AI; not final; for demonstration). It adds what an operating system of xv6's kind needs: modes, traps, a timer and
+# paging. Every existing instruction and encoding of the family is unchanged (the extension only takes free opcodes).
+identity:
+  id: wm_priv
+  version: 0.1.0-draft
+  family: machine_extension
+  extends: word_machine_family
+  title: Privileged extension (modes, traps, timer, paging) for the word-machine family
+  status: adopted-conditional
+  adoption: "Adopted by Abhishek on 8 November 2026, conditionally: accepted as first built by AI; not a final architecture; the author's architecture, for demonstration. Later changes are expected."
+modes:
+  - {name: M, value: 3, description: machine mode; reset mode; full access}
+  - {name: U, value: 0, description: user mode; paging applies; CSR access traps}
+csrs:
+  - {name: status, number: 0x300, fields: {MIE: 3, MPIE: 7, MPP: [12, 11]}}
+  - {name: ie, number: 0x304, fields: {MTIE: 7, MEIE: 11}}
+  - {name: tvec, number: 0x305, note: trap vector, 4-byte aligned, direct mode}
+  - {name: scratch, number: 0x340}
+  - {name: epc, number: 0x341}
+  - {name: cause, number: 0x342, note: bit 63 set for interrupts}
+  - {name: tval, number: 0x343}
+  - {name: ip, number: 0x344, fields: {MTIP: 7, MEIP: 11}}
+  - {name: satp, number: 0x180, fields: {MODE: [63, 60], PPN: [43, 0]}}
+  - {name: time, number: 0xC01, access: read-only, note: memory-mapped mtime mirrored}
+devices:
+  clint: {base: 0x02000000, mtimecmp: 0x4000, mtime: 0xBFF8, note: as QEMU's sifive_clint, one hart}
+instructions:
+  - {name: csrrw, format: I, syntax: "csrrw rd, ra, csr", semantics: "t = csr[imm]; csr[imm] = ra; rd = t"}
+  - {name: csrrs, format: I, syntax: "csrrs rd, ra, csr", semantics: "t = csr[imm]; csr[imm] = t | ra; rd = t"}
+  - {name: csrrc, format: I, syntax: "csrrc rd, ra, csr", semantics: "t = csr[imm]; csr[imm] = t & ~ra; rd = t"}
+  - {name: ecall, format: U, syntax: "ecall", semantics: "trap with cause 8 (from U) or 11 (from M)"}
+  - {name: ebreak, format: U, syntax: "ebreak", semantics: "trap with cause 3"}
+  - {name: mret, format: U, syntax: "mret", semantics: "pc = epc; mode = status.MPP; status.MIE = status.MPIE"}
+  - {name: wfi, format: U, syntax: "wfi", semantics: "wait for an interrupt (may be a no-op)"}
+  - {name: sfence, format: U, syntax: "sfence", semantics: "order page-table writes before later translations"}
+  - {name: cas, format: R, syntax: "cas rd, ra, rb", semantics: "t = mem64[ra]; if (t == rd) mem64[ra] = rb; rd = t (one indivisible instruction; any mode; added 8 Nov 2026 for C library atomics)"}
+traps:
+  exceptions: {illegal_instruction: 2, breakpoint: 3, load_fault: 5, store_fault: 7, ecall_u: 8, ecall_m: 11,
+               fetch_page_fault: 12, load_page_fault: 13, store_page_fault: 15}
+  interrupts: {timer: 7, external: 11}
+  entry: "epc = pc; cause = code; tval = faulting address or word; status.MPIE = status.MIE; status.MIE = 0; status.MPP = mode; mode = M; pc = tvec"
+paging:
+  mode_value: 8
+  levels: 3
+  page_bytes: 4096
+  va_bits: 39
+  pte: {V: 0, R: 1, W: 2, X: 3, U: 4, A: 6, D: 7, PPN: [53, 10]}
+  applies: in every mode when satp.MODE is the mode value (M as well as U, as a supervisor mode would); U-mode accesses need the U bit, M-mode accesses may touch U pages. Changed 8 Nov 2026 so a Linux kernel can use virtual memory.
+  note: The data word of a ternary instance holds trits, but addresses are binary host integers (family spec); page tables hold binary host words.

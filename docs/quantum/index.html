@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum lane · repsynth</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>.bar{display:flex;align-items:center;gap:.5rem;font-size:.85rem}.bar span.b{display:inline-block;height:.7rem;background:var(--accent);border-radius:3px}pre{max-height:16rem}</style>
+</head>
+<body>
+<!-- © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: GPL-3.0-or-later -->
+<header><h1>rep<span>synth</span></h1><nav aria-label="Pages"><a href="../index.html">Overview</a><a href="../status.html">Status</a><a href="../substrates.html">Substrates</a><a href="./" class="active" aria-current="page">Quantum</a></nav></header>
+<main>
+<div class="hero"><h2>The quantum lane</h2>
+<p>A fixed set of circuits, generated once and exchanged as OpenQASM 3, run by existing tools: the exact state from Qiskit, sampled measurements from Qiskit Aer at 100,000 shots, and Panini Q's own driver where its interface covers the circuit. No quantum simulator is written here (QNT-01).</p></div>
+<details open><summary><strong>How to read this page</strong></summary>
+<p>Each card is one circuit. The bars compare two kinds of answer: the exact probability of each outcome (computed from the state vector) and the fraction of 100,000 sampled shots that gave it. Sampling always wanders a little; the <em>total variation distance</em> sums those wanderings, and the Test Plan accepts up to 0.02. Bit strings print qubit 0 on the right (Qiskit's convention, checked by a mapping test before any comparison). The quantum walk is the one circuit Panini Q's interface takes: its state vector is compared with Qiskit's, amplitude by amplitude, after aligning the global phase.</p>
+<p>These are results recorded by <code>repsynth quantum</code> and shown here as data: the page itself computes nothing. Simulated is not built.</p></details>
+<div class="grid" id="cards"></div>
+<div class="notices"><p>© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. Software GPL-3.0-or-later; documents CC-BY-SA-4.0; schemas and data CC0-1.0.</p></div>
+</main>
+<script src="data.js"></script>
+<script>
+"use strict";
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const Q = window.QUANTUM || {};
+document.getElementById("cards").innerHTML = Object.entries(Q).map(([name, c]) => {
+  const keys = [...new Set([...Object.keys(c.exact), ...Object.keys(c.aer_counts)])].sort();
+  const bars = keys.map((k) => { const e = c.exact[k] || 0, s = (c.aer_counts[k] || 0) / 100000;
+    return `<div class="bar"><code>${esc(k)}</code><span class="b" style="width:${(e * 160).toFixed(1)}px" title="exact ${e.toFixed(4)}"></span><span>${e.toFixed(4)} exact, ${s.toFixed(4)} sampled</span></div>`; }).join("");
+  const pq = c.paniniq ? `<p>Panini Q: ${c.paniniq.state === "run" ? `largest amplitude difference ${c.paniniq.max_amplitude_difference} (bound 1e-10): ${c.paniniq.pass ? "agrees" : "DISAGREES"}` : esc(c.paniniq.reason || c.paniniq.state)}</p>` : "";
+  return `<div class="card"><h3>${esc(name)}</h3>${bars}<p class="muted">Total variation distance ${c.tvd_aer_vs_exact.toFixed(4)} (bound 0.02): ${c.tvd_pass ? "within" : "NOT within"}</p>${pq}<details><summary>OpenQASM 3</summary><pre>${esc(c.qasm_text)}</pre></details></div>`;
+}).join("");
+</script>
+</body>
+</html>

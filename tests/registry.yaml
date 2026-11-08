@@ -1,0 +1,17 @@
+_notice: '© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC0-1.0'
+# RC8: every test still to run, its command, needs and expected result, and the proposed verifier (never the author).
+# States: posted, received, run, passed, failed. Author of all entries: Darkknight.
+protocol: Brigade Working Protocol v0.3 (Doc 1jx_xqd130-VmFqwg4-8ANrV_Ue2QyEq-qi85vR8V7v4)
+tests:
+  - {id: rc1-decode, component: RC1, command: "python3 -m unittest tests.isb.test_wmcore.Decode -v", requirements: [python3, pyyaml], expected: "OK", verifier: Baron, state: posted}
+  - {id: rc1-trace, component: RC1, command: "python3 -m unittest tests.isb.test_wmcore.Trace -v", requirements: [verilator, word-machine QEMU targets (.cache/isb/qemu-build)], expected: "OK; planted swap caught", verifier: Rambo, state: posted}
+  - {id: rc2-priv, component: RC2, command: "python3 -m unittest tests/isb/test_priv.py -v", requirements: [python3, pyyaml], expected: "OK", verifier: Baron, state: posted}
+  - {id: rc3-tools, component: RC3, command: "python3 lanes/wmtools.py bwm all && python3 lanes/wmtools.py twm all && python3 -m unittest tests/isb/test_wmtools.py -v", requirements: [6 GB disk, 2 hours, autoconf 2.69, gcc, the ISB QEMU targets], expected: "OK; findings F1 and F2 resolved first", verifier: "author's machine", state: posted}
+  - {id: rc4-translate, component: RC4, command: "python3 -m unittest tests.isb.test_wmos.Translate -v", requirements: [python3], expected: "OK", verifier: Chamkila, state: posted}
+  - {id: rc4-boot, component: RC4, command: "python3 lanes/wmos.py bwm all && python3 -m unittest tests.isb.test_wmos.Boot -v", requirements: [RC2 adopted and implemented, RC3 toolchain], expected: "xv6 shell prompt; echo hi", verifier: "after RC2 adoption", state: posted}
+  - {id: rc5-fw, component: RC5, command: "python3 lanes/hdl/core_sim.py && python3 -m unittest tests/hdl/test_fw_apcisr.py -v", requirements: [riscv64-unknown-elf-gcc with picolibc, verilator, chintamani clone], expected: "rows equal the native probe", verifier: Rambo, state: posted}
+  - {id: rc6-gdb-cpp, component: RC6, command: "python3 -m unittest tests/debug/test_gdb_cpp.py -v", requirements: [g++, gdb, Romenagri build], expected: "OK", verifier: Chamkila, state: posted}
+  - {id: rc7-boundary, component: RC7, command: "python3 -m unittest tests.test_ingest.Boundary -v", requirements: [python3], expected: "OK (refuses while closed)", verifier: Baron, state: posted}
+  - {id: rc8-registry, component: RC8, command: "python3 -m unittest tests/test_registry.py -v", requirements: [python3, pyyaml], expected: "OK", verifier: Baron, state: posted}
+  - {id: a3-a6-e2e, component: A3/A6, command: "python3 lanes/text_e2e.py", requirements: [glibc 2.39 build (1 hour), BusyBox, qemu-system-riscv64, expect], expected: "boot to login; bytes 42 41 41 42 20 62 61 61 62", verifier: "author's machine", state: posted}
+  - {id: c3c4-port, component: WP-C3/C4, command: "covered by rc3-tools", requirements: [], expected: "monitor runs", verifier: "with rc3-tools", state: posted}

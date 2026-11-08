@@ -1,0 +1,46 @@
+{
+  "command": "python3 -m repsynth intake names",
+  "exit_code": 0,
+  "finished_utc": "2026-11-06T03:43:56Z",
+  "image_digests": {},
+  "inputs": {},
+  "notes": "",
+  "outputs": {
+    "reports/asset_register.json": "c71629d4e8104dd751ea8378c6b4482584d243e3f645de00b7ac247da2f55d36"
+  },
+  "packet": "P0.2",
+  "results": {
+    "checks": 55,
+    "collisions": [],
+    "own_seeds": [
+      {
+        "artifact": "files/repsynth_FINAL_20261104T2339Z.zip",
+        "commit": "d7749279e04325d9f065588bac4d2ce3d03b997d",
+        "repo": "hmnsq/repsynth",
+        "seed_name": "repsynth"
+      },
+      {
+        "artifact": "files/subcore_FINAL_20261104T2339Z.zip",
+        "commit": "db22fd898bdd2226a6ae374f735b0b44dd6825f5",
+        "repo": "hmnsq/subcore",
+        "seed_name": "subcore"
+      },
+      {
+        "artifact": "files/mechsim_FINAL_20261104T2339Z.zip",
+        "commit": "7a0db7388135e425de74cdb5dcae3864890c086d",
+        "repo": "hmnsq/mechsim",
+        "seed_name": "mechsim"
+      },
+      {
+        "artifact": "files/anasim_FINAL_20261104T2339Z.zip",
+        "commit": "7faa5be0c538cd7df3ed92e95af168a0b6c381db",
+        "repo": "hmnsq/anasim",
+        "seed_name": "anasim"
+      }
+    ]
+  },
+  "started_utc": "2026-11-06T03:43:36Z",
+  "state": "wired_unproven",
+  "step": "names",
+  "tool_versions": {}
+}

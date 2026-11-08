@@ -1,0 +1,45 @@
+{
+  "command": "repsynth compile harmonic-oscillator --substrate mechanical",
+  "exit_code": 0,
+  "finished_utc": "2026-11-06T18:46:06Z",
+  "image_digests": {},
+  "inputs": {},
+  "notes": "",
+  "outputs": {
+    "gen/xsc/out/harmonic-oscillator/mechanical/program.yaml": "8f480f3f96ecfd2f20ef19c30c14cc2664807382d06d05aed38f3eecc36ddae5",
+    "gen/xsc/out/harmonic-oscillator/mechanical/result.json": "80a0cce55df31bafb1f3c2d7a16717656fb06370ade803c633da05f85088e2c4"
+  },
+  "packet": "P12.1",
+  "results": {
+    "class": "Not realisable under stated constraints",
+    "error": 0.7287860496953162,
+    "model": "harmonic-oscillator",
+    "program": "program.yaml",
+    "scale_factors": {
+      "v": {
+        "coefficient": -4.08,
+        "ratio_error": 0.0,
+        "realised": -4.08,
+        "teeth": [
+          102,
+          25
+        ]
+      },
+      "x": {
+        "coefficient": 1.02,
+        "ratio_error": 0.0,
+        "realised": 1.02,
+        "teeth": [
+          51,
+          50
+        ]
+      }
+    },
+    "substrate": "mechanical",
+    "trace_sha256": "ab4eb13fc121a27827edfbc52120e5e4b85b8a9c07ed8420e75e5fb6e6c1a745"
+  },
+  "started_utc": "2026-11-06T18:46:06Z",
+  "state": "done",
+  "step": "compile-harmonic-oscillator-mechanical",
+  "tool_versions": {}
+}

@@ -1,0 +1,24 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "repsynth compile lorenz --substrate mechanical",
+    "exit_code": 0,
+    "finished_utc": "2026-11-06T18:46:05Z",
+    "image_digests": {},
+    "inputs": {},
+    "packet": "P12.1",
+    "started_utc": "2026-11-06T18:46:05Z",
+    "state": "done",
+    "step": "compile-lorenz-mechanical",
+    "tool_versions": {}
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "6bf0af6f05d6ab8df635d0cfaf917a79bef73341f0e49081007030fa7b639f44"
+      },
+      "name": "records/20261106T184605Z_P12.1_compile-lorenz-mechanical.json"
+    }
+  ]
+}

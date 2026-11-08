@@ -1,0 +1,43 @@
+{
+  "command": "bash -c 'python3 -m repsynth hdl mutate'",
+  "exit_code": 0,
+  "finished_utc": "2026-11-06T03:31:45Z",
+  "image_digests": {},
+  "inputs": {},
+  "notes": "",
+  "outputs": {
+    "records/logs/V1_008.log": "630fafee5027a535b19003677f8516f98d00a113fa08df65214236e7c855474a"
+  },
+  "packet": "run-V1",
+  "resources": {
+    "disk_delta_mb": 0.0,
+    "disk_free_after_mb": 7903.3,
+    "disk_free_before_mb": 7903.3,
+    "memory_scope": "process tree",
+    "method": "memory: sum of resident set sizes of the step's process tree sampled from /proc every 0.5 s, and the largest child's ru_maxrss; disk: peak growth of used space on the file system holding the repository (statvfs), which includes any other writer on that file system",
+    "peak_disk_mb": 0.0,
+    "peak_memory_mb": 646.8,
+    "samples": 216,
+    "wall_time_s": 107.9
+  },
+  "results": {
+    "budget": {
+      "basis": "estimate (first run, not measured)",
+      "budget_mb": 8192.0,
+      "fits": true,
+      "free_mb": 7903.3,
+      "need_mb": 512.0,
+      "reserve_mb": 1024.0,
+      "step_key": "V1:1b283d2fc9e6eb8c",
+      "why": ""
+    },
+    "container": "repsynth-hdl",
+    "heavy": true,
+    "native": true,
+    "step_key": "V1:1b283d2fc9e6eb8c"
+  },
+  "started_utc": "2026-11-06T03:29:57Z",
+  "state": "done",
+  "step": "step008",
+  "tool_versions": {}
+}

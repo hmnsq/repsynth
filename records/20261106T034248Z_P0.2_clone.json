@@ -1,0 +1,54 @@
+{
+  "command": "python3 -m repsynth intake clone",
+  "exit_code": 0,
+  "finished_utc": "2026-11-06T03:42:48Z",
+  "image_digests": {},
+  "inputs": {},
+  "notes": "Clones and their tree states before any other step.",
+  "outputs": {
+    "reports/asset_register.json": "bf3aac01818af4431fba9e1e608ecc048572075bce82b531b782c3dae8d4b57f"
+  },
+  "packet": "P0.2",
+  "results": {
+    "clone_failures": 0,
+    "found": [
+      "Hindawi 2026.10",
+      "chintamani (Romenagri and APCISR folders)",
+      "Romenagri 2026.10",
+      "Romenagri (project-ilm/romenagri, named in the estate list)",
+      "AyeHandSum",
+      "paras",
+      "Parashakti",
+      "BURP",
+      "chandah",
+      "tajziya",
+      "ILM registry",
+      "zamin",
+      "jugaad28",
+      "dhancha",
+      "PANINI family and PANIR",
+      "Tok DOI",
+      "misty-doi",
+      "satsneha",
+      "AyeVDI",
+      "Panini Q",
+      "PEDLER (qedler)",
+      "NI2A2",
+      "SHAKTI sources (for P5.6)"
+    ],
+    "not_found": [
+      "Machine-stack explainer",
+      "APCISR WebAssembly trace",
+      "zops",
+      "Candor",
+      "MSRR"
+    ]
+  },
+  "started_utc": "2026-11-06T03:40:48Z",
+  "state": "wired_unproven",
+  "step": "clone",
+  "tool_versions": {
+    "gh": "gh version 2.89.0 (2026-03-26)",
+    "git": "git version 2.43.0"
+  }
+}

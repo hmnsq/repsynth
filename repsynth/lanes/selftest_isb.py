@@ -128,7 +128,7 @@ def spec_mutants() -> dict:
     old = "- name: li\n        opcode: 32"
     assert t.count(old) == 1, "spec-drift anchor"
     f.write_text(t.replace(old, "- name: li\n        opcode: 38"))
-    p = subprocess.run([py, "conformance/runners/isb/properties.py", "--root", str(mr), "bwm"], cwd=ROOT, capture_output=True, text=True)
+    p = subprocess.run([py, "conformance/runners/isb/properties.py", "--root", str(mr), "bwm"], cwd=ROOT, capture_output=True, text=True, errors="replace")
     out["spec-drift"] = {"caught": p.returncode != 0 and "instance_derivation: FAIL" in p.stdout,
                          "refusal": next((l for l in p.stdout.splitlines() if "FAIL" in l), p.stdout[-200:])[:300]}
     # ref-swapped
@@ -138,7 +138,7 @@ def spec_mutants() -> dict:
     old = "{ return bt_sub32(a, b); }"
     assert t.count(old) == 1
     f.write_text(t.replace(old, "{ return bt_sub32(b, a); }"))
-    p = subprocess.run([py, "conformance/runners/isb/properties.py", "--root", str(mr), "twm"], cwd=ROOT, capture_output=True, text=True)
+    p = subprocess.run([py, "conformance/runners/isb/properties.py", "--root", str(mr), "twm"], cwd=ROOT, capture_output=True, text=True, errors="replace")
     out["ref-swapped"] = {"caught": p.returncode != 0 and "homomorphism: FAIL" in p.stdout,
                           "refusal": next((l for l in p.stdout.splitlines() if "homomorphism: FAIL" in l), p.stdout[-200:])[:300]}
     # asm-opcode
@@ -148,7 +148,7 @@ def spec_mutants() -> dict:
     old = "    add {rd: reg}, {ra: reg}, {rb: reg} => $le(2`6"
     assert t.count(old) == 1
     f.write_text(t.replace(old, "    add {rd: reg}, {ra: reg}, {rb: reg} => $le(3`6"))
-    p = subprocess.run([py, "conformance/runners/isb/asm_roundtrip.py", "--root", str(mr), "bwm"], cwd=ROOT, capture_output=True, text=True)
+    p = subprocess.run([py, "conformance/runners/isb/asm_roundtrip.py", "--root", str(mr), "bwm"], cwd=ROOT, capture_output=True, text=True, errors="replace")
     out["asm-opcode"] = {"caught": p.returncode != 0, "refusal": next((l for l in p.stdout.splitlines() if "FAIL" in l), p.stdout[-200:])[:300]}
     shutil.rmtree(ROOT / ".cache/isb/mutroot")
     return out

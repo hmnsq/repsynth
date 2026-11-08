@@ -1,0 +1,53 @@
+{
+  "command": "python3 -m repsynth toolchain gcc apply --spec balanced_ternary",
+  "exit_code": 0,
+  "finished_utc": "2026-11-06T23:56:31Z",
+  "image_digests": {},
+  "inputs": {},
+  "notes": "",
+  "outputs": {},
+  "packet": "P4.10",
+  "results": {
+    "copied": [
+      "gcc/config/riscv/xayebt.md",
+      "gcc/config/riscv/xayebt.def"
+    ],
+    "inserted": [
+      {
+        "after_line": 3831,
+        "file": "gcc/config/riscv/riscv.md",
+        "line": "(include \"xayebt.md\")"
+      },
+      {
+        "after_line": 135,
+        "file": "gcc/config/riscv/riscv-builtins.cc",
+        "line": "AVAIL (xayebt, TARGET_XAYEBT && TARGET_64BIT)"
+      },
+      {
+        "after_line": 215,
+        "file": "gcc/config/riscv/riscv-builtins.cc",
+        "line": "#include \"xayebt.def\""
+      },
+      {
+        "after_line": 456,
+        "file": "gcc/config/riscv/riscv.opt",
+        "line": "TargetVariable\nint riscv_xaye_subext\n\nMask(XAYEBT) Var(riscv_xaye_subext)"
+      },
+      {
+        "after_line": 365,
+        "file": "gcc/common/config/riscv/riscv-common.cc",
+        "line": "{\"xayebt\", ISA_SPEC_CLASS_NONE, 0, 3},"
+      },
+      {
+        "after_line": 1642,
+        "file": "gcc/common/config/riscv/riscv-common.cc",
+        "line": "{\"xayebt\", &gcc_options::x_riscv_xaye_subext, MASK_XAYEBT},"
+      }
+    ],
+    "manual": []
+  },
+  "started_utc": "2026-11-06T23:56:00Z",
+  "state": "wired_unproven",
+  "step": "gcc-apply",
+  "tool_versions": {}
+}

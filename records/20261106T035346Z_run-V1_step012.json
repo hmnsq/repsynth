@@ -1,0 +1,43 @@
+{
+  "command": "bash -c 'python3 -m repsynth.acceptance P0.3'",
+  "exit_code": 1,
+  "finished_utc": "2026-11-06T03:53:46Z",
+  "image_digests": {},
+  "inputs": {},
+  "notes": "",
+  "outputs": {
+    "records/logs/V1_012.log": "5acdc18cacc4811a171f5e96a90fb343a08cbb4bd0da53e6e6bde1c80a545597"
+  },
+  "packet": "run-V1",
+  "resources": {
+    "disk_delta_mb": 39.2,
+    "disk_free_after_mb": 7709.0,
+    "disk_free_before_mb": 7748.2,
+    "memory_scope": "process tree",
+    "method": "memory: sum of resident set sizes of the step's process tree sampled from /proc every 0.5 s, and the largest child's ru_maxrss; disk: peak growth of used space on the file system holding the repository (statvfs), which includes any other writer on that file system",
+    "peak_disk_mb": 64.4,
+    "peak_memory_mb": 542.3,
+    "samples": 1090,
+    "wall_time_s": 546.69
+  },
+  "results": {
+    "budget": {
+      "basis": "estimate (first run, not measured)",
+      "budget_mb": 8192.0,
+      "fits": true,
+      "free_mb": 7748.2,
+      "need_mb": 512.0,
+      "reserve_mb": 1024.0,
+      "step_key": "V1:8118c0ca076c8812",
+      "why": ""
+    },
+    "container": "repsynth-base",
+    "heavy": false,
+    "native": true,
+    "step_key": "V1:8118c0ca076c8812"
+  },
+  "started_utc": "2026-11-06T03:44:39Z",
+  "state": "failed",
+  "step": "step012",
+  "tool_versions": {}
+}

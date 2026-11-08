@@ -28,7 +28,7 @@ CUSTOMASM = ROOT / ".cache/isb/customasm/bin/customasm"
 
 def assemble(src: Path, out: Path) -> subprocess.CompletedProcess:
     return subprocess.run([str(CUSTOMASM), "-q", "--color=off", src.name, "-f", "binary", "-o", str(out)],
-                          cwd=src.parent, capture_output=True, text=True)
+                          cwd=src.parent, capture_output=True, text=True, errors="replace")
 
 
 def check(name: str, root: Path, work: Path) -> dict:

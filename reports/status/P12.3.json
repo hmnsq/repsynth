@@ -1,0 +1,9 @@
+{
+  "packet": "P12.3",
+  "state": "done",
+  "evidence": [
+    "reports/readings/paniniq_interface.md"
+  ],
+  "summary": "reports/readings/paniniq_interface.md records Panini Q's interface from its source with files and lines, and lists the operations it does not cover; the adapter (paniniq_walk in repsynth/lanes/quantum.py) runs the walk through Panini Q's own driver.",
+  "blocked_by": []
+}

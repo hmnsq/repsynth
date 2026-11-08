@@ -1,0 +1,36 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "repsynth compile harmonic-oscillator --substrate analogue",
+    "exit_code": 1,
+    "finished_utc": "2026-11-06T18:51:54Z",
+    "image_digests": {},
+    "inputs": {},
+    "packet": "P12.1",
+    "started_utc": "2026-11-06T18:51:54Z",
+    "state": "failed",
+    "step": "compile-harmonic-oscillator-analogue",
+    "tool_versions": {}
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "6cdbe836654ef03436e48e4dd221c998ce425a43eee2faf80091c5c7dfe9ed0a"
+      },
+      "name": "gen/xsc/out/harmonic-oscillator/analogue/patch.yaml"
+    },
+    {
+      "digest": {
+        "sha256": "5f508b2b96f1b43ae6f80ff96af345a2ba0051edf728d4511185d8f75d547b65"
+      },
+      "name": "gen/xsc/out/harmonic-oscillator/analogue/result.json"
+    },
+    {
+      "digest": {
+        "sha256": "bfa9b98449701c348b41966cd8085437992dbcfa9d24b49509e1a8e166cbb4d1"
+      },
+      "name": "records/20261106T185154Z_P12.1_compile-harmonic-oscillator-analogue.json"
+    }
+  ]
+}

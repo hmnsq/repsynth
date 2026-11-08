@@ -1,0 +1,24 @@
+{
+  "command": "python3 -m repsynth apps /home/user/build/repsynth/apps/sensor-fusion.yaml",
+  "exit_code": 0,
+  "finished_utc": "2026-11-06T03:46:26Z",
+  "image_digests": {},
+  "inputs": {
+    "apps/sensor-fusion.yaml": "78b49cbbeb6f5c0190606fbc437869c2d68c9c4d0f92a80181644914383be549"
+  },
+  "notes": "",
+  "outputs": {
+    "reports/apps/sensor-fusion.json": "a3b668808f517bc43836a1bef72709ab0555a46da0eb208a868fedac649a903f",
+    "reports/apps/sensor-fusion.md": "d1c837c610ce7e11977100b5652ad63a420a7d1750ff07b3a53aca2f5e9e4877"
+  },
+  "packet": "P8.1",
+  "results": {
+    "summaries": [
+      "sensor-fusion: 6 choices measured and verified; within budget: binary_integer binary on RV32IMAC (9.77), balanced_ternary ext on RV32IMAC (22.03)"
+    ]
+  },
+  "started_utc": "2026-11-06T03:46:25Z",
+  "state": "done",
+  "step": "apps",
+  "tool_versions": {}
+}

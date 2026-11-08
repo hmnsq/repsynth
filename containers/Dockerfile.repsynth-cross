@@ -1,0 +1,16 @@
+# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
+# SPDX-License-Identifier: GPL-3.0-or-later
+# repsynth-cross (MRD 9.7): distribution packages of the RISC-V GNU cross toolchains and of QEMU's user and
+# system emulators: the zero-patch lane (ISA-07) and the binary baseline (P4.13). Upstream: ubuntu:24.04.
+# Versions recorded by the lanes: riscv64-unknown-elf-gcc 13.2.0 with picolibc 1.8.6, riscv64-linux-gnu-gcc 13.3.0.
+ARG BASE=mirror.gcr.io/library/ubuntu:24.04
+FROM ${BASE}
+ENV DEBIAN_FRONTEND=noninteractive PIP_BREAK_SYSTEM_PACKAGES=1
+COPY extra-ca/ /usr/local/share/ca-certificates/extra/
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      python3 python3-pip git make ca-certificates \
+      gcc-riscv64-unknown-elf binutils-riscv64-unknown-elf picolibc-riscv64-unknown-elf \
+      gcc-riscv64-linux-gnu g++-riscv64-linux-gnu qemu-user qemu-system-misc \
+    && rm -rf /var/lib/apt/lists/* && rm -f /usr/local/share/ca-certificates/extra/README.md && update-ca-certificates
+RUN pip3 install --no-cache-dir --cert /etc/ssl/certs/ca-certificates.crt jsonschema==4.23.0 pyyaml==6.0.2 cffi==1.17.1
+WORKDIR /work

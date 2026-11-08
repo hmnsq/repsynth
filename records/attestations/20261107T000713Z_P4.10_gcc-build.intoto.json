@@ -1,0 +1,24 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "python3 -m repsynth toolchain gcc build --spec balanced_ternary",
+    "exit_code": 1,
+    "finished_utc": "2026-11-07T00:07:13Z",
+    "image_digests": {},
+    "inputs": {},
+    "packet": "P4.10",
+    "started_utc": "2026-11-06T23:56:54Z",
+    "state": "failed",
+    "step": "gcc-build",
+    "tool_versions": {}
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "aebb3bba58557e8c97c3df3c4c6e97f8f6d1c016510f7382148344d9521918c2"
+      },
+      "name": "records/20261107T000713Z_P4.10_gcc-build.json"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "bwm": {
+    "instance_derivation": {
+      "ok": true,
+      "detail": "equal spec/reps/machine/bwm.yaml"
+    },
+    "encoding_round_trip": {
+      "ok": true,
+      "cases": 48160,
+      "random_legal_words": 37513,
+      "failures": []
+    },
+    "homomorphism": {
+      "ok": true,
+      "cases": 97878,
+      "failures": []
+    }
+  },
+  "twm": {
+    "instance_derivation": {
+      "ok": true,
+      "detail": "equal spec/reps/machine/twm.yaml"
+    },
+    "encoding_round_trip": {
+      "ok": true,
+      "cases": 48672,
+      "random_legal_words": 37513,
+      "failures": []
+    },
+    "homomorphism": {
+      "ok": true,
+      "cases": 107460,
+      "failures": []
+    }
+  }
+}

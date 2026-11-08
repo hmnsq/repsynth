@@ -1,0 +1,45 @@
+# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
+# SPDX-License-Identifier: GPL-3.0-or-later
+# repsynth-indic 0.3.3: the sovereign Indic stack in one image. It holds:
+#   - repsynth with its lanes and tests;
+#   - cross and native toolchains, QEMU, Verilator, Yosys, gdb-multiarch;
+#   - a RISC-V Linux that boots to a login with the author's text encoding: the glibc gconv module and locale, and
+#     BusyBox (lane A3/A6, lanes/text_e2e.py);
+#   - BURP and paras from PyPI (pass their PyPI names as build arguments).
+# Build from the repository root:
+#   docker build -f containers/Dockerfile.repsynth-indic -t repsynth-indic:0.3.3 --build-arg BURP_PIP=<name> --build-arg PARAS_PIP=<name> .
+# Run:  docker run --rm -it repsynth-indic:0.3.3 boot   (or: tests, shell, help)
+ARG BASE=ubuntu:24.04
+FROM ${BASE}
+ENV DEBIAN_FRONTEND=noninteractive PIP_BREAK_SYSTEM_PACKAGES=1 LANG=C.UTF-8
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      python3 python3-pip python3-dev build-essential ninja-build git ca-certificates curl wget xz-utils bzip2 \
+      bc bison flex gawk libssl-dev libelf-dev cpio expect rsync file unzip zip \
+      gcc-riscv64-linux-gnu g++-riscv64-linux-gnu binutils-riscv64-linux-gnu \
+      qemu-system-misc qemu-user gdb-multiarch verilator yosys nodejs npm \
+      locales fonts-noto-core kbd \
+    && rm -rf /var/lib/apt/lists/*
+RUN pip3 install --no-cache-dir jsonschema==4.23.0 pyyaml==6.0.2 hypothesis==6.112.1 z3-solver==4.13.0.0 \
+      mpmath==1.3.0 cffi==1.17.1 pytest==8.3.3
+ARG BURP_PIP=""
+ARG PARAS_PIP=""
+RUN if [ -n "$BURP_PIP" ]; then pip3 install --no-cache-dir "$BURP_PIP"; else echo "BURP_PIP not given: BURP not installed"; fi \
+ && if [ -n "$PARAS_PIP" ]; then pip3 install --no-cache-dir "$PARAS_PIP"; else echo "PARAS_PIP not given: paras not installed"; fi
+WORKDIR /opt/repsynth
+COPY . /opt/repsynth
+# RISC-V Linux kernel (reused as is: upstream defconfig), at the path lanes/text_e2e.py expects
+ARG LINUX_TAG=v6.6.58
+RUN mkdir -p .cache && git clone -q --depth 1 --branch ${LINUX_TAG} https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git .cache/linux-src \
+ && make -C .cache/linux-src O=/opt/repsynth/.cache/linux-build ARCH=riscv CROSS_COMPILE=riscv64-linux-gnu- defconfig \
+ && make -C .cache/linux-src O=/opt/repsynth/.cache/linux-build ARCH=riscv CROSS_COMPILE=riscv64-linux-gnu- -j"$(nproc)" Image \
+ && rm -rf .cache/linux-src
+# Lane A3/A6: glibc with the gconv module of the encoding, BusyBox, the initramfs with locale, font and keymap
+ARG ENCODING=spec/reps/text/swap_ab.yaml
+RUN python3 lanes/text_e2e.py --spec ${ENCODING} --step glibc \
+ && python3 lanes/text_e2e.py --spec ${ENCODING} --step busybox \
+ && python3 lanes/text_e2e.py --spec ${ENCODING} --step image \
+ && rm -rf .cache/text_e2e/glibc-src .cache/text_e2e/glibc-build
+COPY containers/indic/entry.sh /usr/local/bin/indic
+RUN chmod +x /usr/local/bin/indic
+ENTRYPOINT ["/usr/local/bin/indic"]
+CMD ["help"]

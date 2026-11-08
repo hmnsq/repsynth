@@ -1,0 +1,1 @@
+{"register_zero":"Writes to r0 are discarded.","rule":"The opcode field selects the instruction. A word whose opcode is unassigned, or whose zero field is not zero, is illegal. An illegal instruction, a misaligned jump target or an access outside the memory map stops the machine with exit code 99 (the fault rule)."}

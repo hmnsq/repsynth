@@ -1,0 +1,19 @@
+{
+  "command": "python3 -m repsynth compat",
+  "exit_code": 0,
+  "finished_utc": "2026-11-06T18:43:08Z",
+  "image_digests": {},
+  "inputs": {},
+  "notes": "",
+  "outputs": {
+    "reports/compatibility.json": "fdb2f9082d492d1041566ac5c49c8faf080ddb40df2483ec8d822196cdbbc524"
+  },
+  "packet": "P4.8",
+  "results": {
+    "rows": 2
+  },
+  "started_utc": "2026-11-06T18:43:08Z",
+  "state": "done",
+  "step": "compat",
+  "tool_versions": {}
+}

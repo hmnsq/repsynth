@@ -1,0 +1,30 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "bash -c 'python3 -m repsynth hdl mutate'",
+    "exit_code": 0,
+    "finished_utc": "2026-11-06T03:31:45Z",
+    "image_digests": {},
+    "inputs": {},
+    "packet": "run-V1",
+    "started_utc": "2026-11-06T03:29:57Z",
+    "state": "done",
+    "step": "step008",
+    "tool_versions": {}
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "630fafee5027a535b19003677f8516f98d00a113fa08df65214236e7c855474a"
+      },
+      "name": "records/logs/V1_008.log"
+    },
+    {
+      "digest": {
+        "sha256": "d86da93ead82f366303f6c69f471dbe3898f64df8e1320011907ecd9b03c40b1"
+      },
+      "name": "records/20261106T033145Z_run-V1_step008.json"
+    }
+  ]
+}

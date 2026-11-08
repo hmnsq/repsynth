@@ -1,0 +1,39 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "python3 -m repsynth intake host --role not-reference-unit",
+    "exit_code": 0,
+    "finished_utc": "2026-11-06T03:24:33Z",
+    "image_digests": {},
+    "inputs": {},
+    "packet": "P0.6",
+    "started_utc": "2026-11-06T03:24:32Z",
+    "state": "wired_unproven",
+    "step": "host_not-reference-unit",
+    "tool_versions": {
+      "docker": "unavailable",
+      "python": "3.13.18"
+    }
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "837fb02ee24969031f9fc56e3f83cef5673293b404f671d0f27ced601fbe2f6c"
+      },
+      "name": "reports/host.md"
+    },
+    {
+      "digest": {
+        "sha256": "8c05fb16c72317d4442ba45e4876f0b3b61445358cfada698edf24560aed9134"
+      },
+      "name": "reports/host.not-reference-unit.json"
+    },
+    {
+      "digest": {
+        "sha256": "8af5cd3580b545c6f71a33651f4abb032981deb760820b2099dcc712f966bf99"
+      },
+      "name": "records/20261106T032433Z_P0.6_host_not-reference-unit.json"
+    }
+  ]
+}

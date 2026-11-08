@@ -1,0 +1,34 @@
+{
+  "command": "python3 -m repsynth capability --selftest",
+  "exit_code": 0,
+  "finished_utc": "2026-11-06T18:51:55Z",
+  "image_digests": {},
+  "inputs": {},
+  "notes": "",
+  "outputs": {
+    "reports/xsc/selftest.json": "3b6d644274e3047b196df814317fe29b72d5802e94a70a4a2fc8ce4a2580d1da"
+  },
+  "packet": "P12.6",
+  "results": {
+    "reversed qubit order (quantum)": {
+      "caught": true,
+      "refusal": "error 0.790794862546903 against clean 4.2722228754676905e-07"
+    },
+    "wrong scale factor (analogue)": {
+      "caught": true,
+      "refusal": "refused at compile time: SEMANTIC at elements[1]: integrator I_x: d/dt(x) = 1.9999962161884728 but its inputs give 2.039996140512242 at t = 11.78 (deviation 1.569e-2 of its scale > 0.000001)\n    at compilePatch (file:///home/user/build/anasim/docs/src/an"
+    },
+    "wrong scale factor (digital)": {
+      "caught": true,
+      "refusal": "error 0.7287821486047639 against clean 4.396987086179164e-06"
+    },
+    "wrong scale factor (mechanical)": {
+      "caught": true,
+      "refusal": "error 0.7287860496953162 against clean 5.022164736418234e-08"
+    }
+  },
+  "started_utc": "2026-11-06T18:51:53Z",
+  "state": "done",
+  "step": "selftest",
+  "tool_versions": {}
+}

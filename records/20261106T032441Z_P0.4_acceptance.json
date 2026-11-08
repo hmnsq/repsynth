@@ -1,0 +1,20 @@
+{
+  "command": "repsynth intake licences",
+  "exit_code": 0,
+  "finished_utc": "2026-11-06T03:24:41Z",
+  "image_digests": {},
+  "inputs": {},
+  "notes": "",
+  "outputs": {},
+  "packet": "P0.4",
+  "results": {
+    "intake licences": {
+      "exit": 0,
+      "tail": "-or-later, GPL-3.0-or-later, LGPL-3.0-or-later\nMPFR: LGPL-3.0-or-later\nlibdecnumber: GCC-exception-3.1, GPL-3.0-or-later\nHypothesis: MPL-2.0\nZ3: MIT\nNinja: Apache-2.0\nwasi-sdk: Apache-2.0 WITH LLVM-exception\nEmscripten: MIT, NCSA\ncffi: MIT-0\nDocker: Apache-2.0\nin-toto: Apache-2.0\nOpenTimestamps: LGPL-3.0 (version from the text; -only or -or-later not established from this file), LGPL-3.0-or-later\nmath.js: Apache-2.0\njs-yaml: MIT\nthree.js: MIT\nJSCAD: MIT\nplanck.js: MIT\nuPlot: MIT\nquantum-circuit: MIT\nQuirk: Apache-2.0\nOpenModelica: BSD-3-Clause, LicenseRef-OSMC-PL\nModelica Standard Library: BSD-3-Clause\nngspice: BSD-3-Clause, CC-BY-SA-4.0, MIT\nXyce: GPL-3.0 (version from the text; -only or -or-later not established from this file)\nProject Chrono: BSD-3-Clause\nQiskit: Apache-2.0\nQiskit Aer: Apache-2.0\nQuTiP: BSD-3-Clause\nOpenQASM 3: Apache-2.0\nPerceval: MIT\nStrawberry Fields: Apache-2.0\nmpmath: BSD-3-Clause\nEmbench-IoT: GPL-3.0 (version from the text; -only or -or-later not established from this file), GPL-3.0-or-later\nNode.js: Apache-2.0, Artistic-2.0, BSD-3-Clause, ISC, MIT, Unicode-3.0\nPlaywright: Apache-2.0\nCandor: not established\nTok DOI: CC-BY-SA-4.0, CC0-1.0, GPL-3.0-or-later\n"
+    }
+  },
+  "started_utc": "2026-11-06T03:24:33Z",
+  "state": "done",
+  "step": "acceptance",
+  "tool_versions": {}
+}

@@ -1,0 +1,31 @@
+{
+ "yosys_exit": 0,
+ "part": "xc3s700a-4-fg484",
+ "luts": 10676,
+ "flip_flops": 723,
+ "bram": 10,
+ "cells": {
+  "BUFG": 1,
+  "FDRE": 715,
+  "FDSE": 8,
+  "IBUF": 2,
+  "INV": 288,
+  "LUT1": 1585,
+  "LUT2": 1569,
+  "LUT3": 2664,
+  "LUT4": 4858,
+  "MUXCY": 870,
+  "MUXF5": 5364,
+  "MUXF6": 2376,
+  "MUXF7": 1046,
+  "MUXF8": 434,
+  "OBUF": 9,
+  "RAMB16_S36_S36": 2,
+  "RAMB16_S4": 8,
+  "XORCY": 870
+ },
+ "fits_luts": true,
+ "lut_capacity": 11776,
+ "stderr_tail": "from 64 bits to 4 bits.\nWarning: Resizing cell port fpga_top.ram.0.4.DI from 64 bits to 4 bits.\nWarning: Resizing cell port fpga_top.ram.0.4.DO from 64 bits to 4 bits.\nWarning: Resizing cell port fpga_top.ram.0.5.DI from 64 bits to 4 bits.\nWarning: Resizing cell port fpga_top.ram.0.5.DO from 64 bits to 4 bits.\nWarning: Resizing cell port fpga_top.ram.0.6.DI from 64 bits to 4 bits.\nWarning: Resizing cell port fpga_top.ram.0.6.DO from 64 bits to 4 bits.\nWarning: Resizing cell port fpga_top.ram.0.7.DI from 64 bits to 4 bits.\nWarning: Resizing cell port fpga_top.ram.0.7.DO from 64 bits to 4 bits.\n",
+ "ise": "not installed here (run project.tcl with ISE 14.7 on the author's machine)"
+}

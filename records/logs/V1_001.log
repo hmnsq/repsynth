@@ -1,0 +1,114 @@
+=== acceptance P0.6
++ /usr/local/bin/python3 -m repsynth intake host
+{
+  "host_profile": "/home/user/build/repsynth/reports/host.not-reference-unit.json",
+  "record": "/home/user/build/repsynth/records/20261106T032433Z_P0.6_host_not-reference-unit.json",
+  "rd4": {
+    "state": "awaiting the author's run on the reference unit",
+    "measured_here_gib": 15.71,
+    "machine": "not-reference-unit",
+    "note": "This figure is the machine the run happened on, not the reference unit; it does not settle RD4."
+  }
+}
+
+=== acceptance P0.5
++ /usr/local/bin/python3 -m repsynth intake received
+{
+  "record": "/home/user/build/repsynth/records/20261106T032433Z_P0.5_received.json",
+  "results": {
+    "r_documents_in_package": "none: R1, R2 and R3 are not in the package",
+    "package_files_searched": 24,
+    "package_test": {
+      "documents": 16,
+      "all_byte_identical": true,
+      "manifest_mismatches": [],
+      "not_in_manifest": [
+        "00_Sovereignty_Architecture_v0.3.0.md",
+        "01_MRD_repsynth_v0.3.0.md",
+        "02_Implementation_Guidelines_v0.3.0.md",
+        "03_Repository_Map_v0.3.0.md",
+        "04_Build_Plan_v0.3.0.md",
+        "05_Test_Plan_v0.3.0.md"
+      ],
+      "invisible_total": 0,
+      "remaining_after_clean": 0
+    }
+  }
+}
+
+=== acceptance P0.4
++ /usr/local/bin/python3 -m repsynth intake licences
+{
+  "record": "/home/user/build/repsynth/records/20261106T032441Z_P0.4_licences.json",
+  "tools": 68,
+  "established": 67
+}
+QEMU: BSD-2-Clause, GPL-2.0 (version from the text; -only or -or-later not established from this file), LGPL-2.1 (version from the text; -only or -or-later not established from this file), MIT, QEMU as a whole is released under the GNU General Public License version 2.
+GNU binutils: GPL-3.0-or-later
+GCC: BSD-3-Clause, GCC-exception-3.1, GPL-2.0 (version from the text; -only or -or-later not established from this file), GPL-3.0 (version from the text; -only or -or-later not established from this file), LGPL-2.1 (version from the text; -only or -or-later not established from this file), LGPL-3.0 (version from the text; -only or -or-later not established from this file), MIT, Unicode-DFS-2016
+LLVM: Apache-2.0 WITH LLVM-exception, MIT, NCSA
+riscv-opcodes: BSD-3-Clause
+RISC-V unified database: BSD-3-Clause, BSD-3-Clause-Clear, MIT
+Sail RISC-V model: BSD-2-Clause
+xv6-riscv: MIT
+Linux: GPL-2.0 WITH Linux-syscall-note, Linux-syscall-note
+BusyBox: GPL-2.0 (version from the text; -only or -or-later not established from this file)
+OpenSBI: BSD-2-Clause
+customasm: Apache-2.0
+Verilator: Artistic-2.0 or LGPL-3.0-only, LGPL-3.0 (version from the text; -only or -or-later not established from this file)
+GHDL: Apache-2.0, BSD-3-Clause, CERN-OHL-W-2.0, GPL-2.0 (version from the text; -only or -or-later not established from this file), GPL-2.0-or-later, LGPL-2.1-or-later, MIT, MPL-2.0
+cocotb: BSD-3-Clause
+Yosys: BSD-2-Clause, BSD-3-Clause, GPL-2.0-or-later, GPL-3.0-or-later, ISC, MIT, MIT-Modern-Variant
+SymbiYosys: ISC
+nextpnr: Apache-2.0, BSD-3-Clause, ISC, MIT, OFL-1.1
+PandA Bambu: Apache-2.0 WITH LLVM-exception
+OpenHW CV-X-IF: Apache-2.0, SHL-2.1
+CV32E40X: Apache-2.0, SHL-0.51
+CVA6: Apache-2.0, BSD-3-Clause, SHL-0.51
+OpenROAD: BSD-3-Clause
+Unicode Character Database: Unicode-DFS-2016
+CLDR: Unicode-3.0
+ICU: BSD-3-Clause, MIT, Unicode-3.0
+HarfBuzz: MIT-Modern-Variant
+FreeType: FTL, GPL-2.0 (version from the text; -only or -or-later not established from this file)
+Noto fonts: OFL-1.1
+SoftFloat: BSD-3-Clause
+TestFloat: BSD-3-Clause
+GMP: GPL-2.0-or-later, GPL-2.0-or-later or LGPL-3.0-or-later, GPL-3.0-or-later, LGPL-3.0-or-later
+MPFR: LGPL-3.0-or-later
+libdecnumber: GCC-exception-3.1, GPL-3.0-or-later
+Hypothesis: MPL-2.0
+Z3: MIT
+Ninja: Apache-2.0
+wasi-sdk: Apache-2.0 WITH LLVM-exception
+Emscripten: MIT, NCSA
+cffi: MIT-0
+Docker: Apache-2.0
+in-toto: Apache-2.0
+OpenTimestamps: LGPL-3.0 (version from the text; -only or -or-later not established from this file), LGPL-3.0-or-later
+math.js: Apache-2.0
+js-yaml: MIT
+three.js: MIT
+JSCAD: MIT
+planck.js: MIT
+uPlot: MIT
+quantum-circuit: MIT
+Quirk: Apache-2.0
+OpenModelica: BSD-3-Clause, LicenseRef-OSMC-PL
+Modelica Standard Library: BSD-3-Clause
+ngspice: BSD-3-Clause, CC-BY-SA-4.0, MIT
+Xyce: GPL-3.0 (version from the text; -only or -or-later not established from this file)
+Project Chrono: BSD-3-Clause
+Qiskit: Apache-2.0
+Qiskit Aer: Apache-2.0
+QuTiP: BSD-3-Clause
+OpenQASM 3: Apache-2.0
+Perceval: MIT
+Strawberry Fields: Apache-2.0
+mpmath: BSD-3-Clause
+Embench-IoT: GPL-3.0 (version from the text; -only or -or-later not established from this file), GPL-3.0-or-later
+Node.js: Apache-2.0, Artistic-2.0, BSD-3-Clause, ISC, MIT, Unicode-3.0
+Playwright: Apache-2.0
+Candor: not established
+Tok DOI: CC-BY-SA-4.0, CC0-1.0, GPL-3.0-or-later
+

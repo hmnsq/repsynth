@@ -1,0 +1,7 @@
+{
+  "packet": "P7.3",
+  "state": "done",
+  "evidence": [],
+  "summary": "customasm v0.14.2 definitions and test images for both machines; assembling and decoding round-trip against each specification's encodings (repsynth isb asm).",
+  "blocked_by": []
+}

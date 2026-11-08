@@ -1,0 +1,7 @@
+{
+  "packet": "P5.5",
+  "state": "wired_unproven",
+  "evidence": [],
+  "summary": "Code complete; acceptance not run in the completion round. cosim() in repsynth/lanes/hdl.py: the CV-X-IF wrapper and a Verilated open core running the compiled test program, compared with QEMU. Acceptance: repsynth hdl cosim.",
+  "blocked_by": []
+}

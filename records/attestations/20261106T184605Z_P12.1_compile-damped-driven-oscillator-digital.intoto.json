@@ -1,0 +1,24 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "repsynth compile damped-driven-oscillator --substrate digital",
+    "exit_code": 0,
+    "finished_utc": "2026-11-06T18:46:05Z",
+    "image_digests": {},
+    "inputs": {},
+    "packet": "P12.1",
+    "started_utc": "2026-11-06T18:46:05Z",
+    "state": "done",
+    "step": "compile-damped-driven-oscillator-digital",
+    "tool_versions": {}
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "698290cdb6e2976e0662577cb279b49a2a89ca48ca022a76b4e79e4757b3f96d"
+      },
+      "name": "records/20261106T184605Z_P12.1_compile-damped-driven-oscillator-digital.json"
+    }
+  ]
+}

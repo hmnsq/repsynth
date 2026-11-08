@@ -1,0 +1,7 @@
+{
+  "packet": "P8.2",
+  "state": "wired_unproven",
+  "evidence": [],
+  "summary": "Code complete; acceptance not run in the completion round. lab/run.sh runs three exercises from one command each: change an encoding, add an operation, add an instruction (with the QEMU rebuild). Acceptance: lab/run.sh change-encoding, add-operation, add-instruction.",
+  "blocked_by": []
+}

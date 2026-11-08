@@ -1,0 +1,7 @@
+{
+  "packet": "P5.9",
+  "state": "wired_unproven",
+  "evidence": [],
+  "summary": "Code complete; acceptance not run in the completion round. repsynth.acceptance P5.9 reruns the DEP-05 changes in a clone with the Tier A, hardware and Tier B generators registered in the graph. Acceptance: python3 -m repsynth.acceptance P5.9.",
+  "blocked_by": []
+}

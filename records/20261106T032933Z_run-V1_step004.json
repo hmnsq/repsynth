@@ -1,0 +1,43 @@
+{
+  "command": "bash -c 'python3 -m repsynth.acceptance P4.1 P4.3 P4.4 P4.12'",
+  "exit_code": 0,
+  "finished_utc": "2026-11-06T03:29:33Z",
+  "image_digests": {},
+  "inputs": {},
+  "notes": "",
+  "outputs": {
+    "records/logs/V1_004.log": "e0aab6fec200ce554f2328478d78b0acf2d4f7619b9f0e8173aa9e0d95278342"
+  },
+  "packet": "run-V1",
+  "resources": {
+    "disk_delta_mb": 11.6,
+    "disk_free_after_mb": 7903.5,
+    "disk_free_before_mb": 7915.1,
+    "memory_scope": "process tree",
+    "method": "memory: sum of resident set sizes of the step's process tree sampled from /proc every 0.5 s, and the largest child's ru_maxrss; disk: peak growth of used space on the file system holding the repository (statvfs), which includes any other writer on that file system",
+    "peak_disk_mb": 20.6,
+    "peak_memory_mb": 579.9,
+    "samples": 123,
+    "wall_time_s": 60.89
+  },
+  "results": {
+    "budget": {
+      "basis": "estimate (first run, not measured)",
+      "budget_mb": 8192.0,
+      "fits": true,
+      "free_mb": 7915.1,
+      "need_mb": 512.0,
+      "reserve_mb": 1024.0,
+      "step_key": "V1:eda055f3a4d6b262",
+      "why": ""
+    },
+    "container": "repsynth-cross",
+    "heavy": false,
+    "native": true,
+    "step_key": "V1:eda055f3a4d6b262"
+  },
+  "started_utc": "2026-11-06T03:28:32Z",
+  "state": "done",
+  "step": "step004",
+  "tool_versions": {}
+}

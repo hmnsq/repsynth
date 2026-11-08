@@ -1,0 +1,9 @@
+{
+  "packet": "P12.2",
+  "state": "done",
+  "evidence": [
+    "records/20261106T184605Z_P12.2_capability.json"
+  ],
+  "summary": "reports/capability.{json,md}: 16 cells, each with its class from a run record or not established, never asserted.",
+  "blocked_by": []
+}

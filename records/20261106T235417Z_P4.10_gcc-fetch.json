@@ -1,0 +1,19 @@
+{
+  "command": "python3 -m repsynth toolchain gcc fetch --spec balanced_ternary",
+  "exit_code": 0,
+  "finished_utc": "2026-11-06T23:54:17Z",
+  "image_digests": {},
+  "inputs": {},
+  "notes": "",
+  "outputs": {},
+  "packet": "P4.10",
+  "results": {
+    "commit": "04696df09633baf97cdbbdd6e9929b9d472161d3",
+    "tag": "releases/gcc-14.2.0",
+    "url": "https://github.com/gcc-mirror/gcc.git"
+  },
+  "started_utc": "2026-11-06T23:53:44Z",
+  "state": "wired_unproven",
+  "step": "gcc-fetch",
+  "tool_versions": {}
+}

@@ -1,0 +1,24 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "repsynth intake clone; repsynth intake locate; repsynth intake names; repsynth intake verify",
+    "exit_code": 0,
+    "finished_utc": "2026-11-06T03:44:06Z",
+    "image_digests": {},
+    "inputs": {},
+    "packet": "P0.2",
+    "started_utc": "2026-11-06T03:40:48Z",
+    "state": "done",
+    "step": "acceptance",
+    "tool_versions": {}
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "9e9e427f56e343de9f435d10f4d3496347e83a0a1a91c9b89483cfa56c73fdcf"
+      },
+      "name": "records/20261106T034406Z_P0.2_acceptance.json"
+    }
+  ]
+}

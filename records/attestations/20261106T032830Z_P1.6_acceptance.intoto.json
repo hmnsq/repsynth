@@ -1,0 +1,24 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "repsynth oracles check apcisr",
+    "exit_code": 0,
+    "finished_utc": "2026-11-06T03:28:30Z",
+    "image_digests": {},
+    "inputs": {},
+    "packet": "P1.6",
+    "started_utc": "2026-11-06T03:28:29Z",
+    "state": "done",
+    "step": "acceptance",
+    "tool_versions": {}
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "e9099b8ecea085a99972eeefea6475aadac1f38ddd9194a5fc223de8caa452ad"
+      },
+      "name": "records/20261106T032830Z_P1.6_acceptance.json"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "packet": "P5.4",
+  "state": "wired_unproven",
+  "evidence": [],
+  "summary": "Code complete; acceptance not run in the completion round. synth() in repsynth/lanes/hdl.py runs Yosys and nextpnr-ice40 per unit and records resources and timing with tool versions. Acceptance: repsynth hdl synth.",
+  "blocked_by": []
+}

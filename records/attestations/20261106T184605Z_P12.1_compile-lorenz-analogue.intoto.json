@@ -1,0 +1,24 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "repsynth compile lorenz --substrate analogue",
+    "exit_code": 0,
+    "finished_utc": "2026-11-06T18:46:05Z",
+    "image_digests": {},
+    "inputs": {},
+    "packet": "P12.1",
+    "started_utc": "2026-11-06T18:46:05Z",
+    "state": "done",
+    "step": "compile-lorenz-analogue",
+    "tool_versions": {}
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "978b6e117a8cf5786a60698cf4ee75cf9c36a64fa466e0e4bc674e91eb177776"
+      },
+      "name": "records/20261106T184605Z_P12.1_compile-lorenz-analogue.json"
+    }
+  ]
+}

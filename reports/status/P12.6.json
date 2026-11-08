@@ -1,0 +1,9 @@
+{
+  "packet": "P12.6",
+  "state": "done",
+  "evidence": [
+    "records/20261106T185155Z_P12.6_selftest.json"
+  ],
+  "summary": "A wrong scale factor on the mechanical, analogue and digital substrates and a reversed basis order on the quantum substrate are each caught.",
+  "blocked_by": []
+}

@@ -1,0 +1,7 @@
+{
+  "packet": "P5.2",
+  "state": "wired_unproven",
+  "evidence": [],
+  "summary": "Code complete; acceptance not run in the completion round. hls() in repsynth/lanes/hdl.py runs one unit through an open HLS tool and writes the architecture decision record with both routes' figures. Acceptance: repsynth hdl hls.",
+  "blocked_by": []
+}

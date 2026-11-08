@@ -8,7 +8,10 @@ one set of vectors.
 
 © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. GPL-3.0-or-later; documents CC-BY-SA-4.0;
 schemas and data CC0-1.0. AyeAI®, AyeCNSe® and AyeAM® are registered trademarks of Abhishek Choudhary.
-Software DOI: 10.5281/zenodo.23966369
+Software DOI: __REPSYNTH_DOI__
+Earlier version: 0.3.0, seeded 5 November 2026, DOI 10.5281/zenodo.23966369.
+This version, 0.3.3: the Indic stack at Docker level (containers/Dockerfile.repsynth-indic), a Colab notebook that boots it from a phone (notebooks/indic_linux_boot.ipynb), and the word-machine code released to be tested (RELEASE_NOTES.md).
+Site: https://hmnsq.github.io/repsynth/ (generated from the run records by `repsynth report`; also opens from `docs/` on disk).
 
 ## One command
 
@@ -28,6 +31,38 @@ resumes without repeating completed steps. RESUME.md and docs/index.html are reg
     python3 -m repsynth conform --lane software
     python3 -m repsynth selftest
     python3 -m repsynth report
+
+## Lane commands
+
+Each lane writes run records (records/), packet status (reports/status/) and its reports. A lane that fails to load
+stops itself and is reported; the others carry on.
+
+| Command | Packets | What it does |
+|---|---|---|
+| `python3 -m repsynth intake clone` | P0.2 | Read-only clones of the legacy and author repositories, commit and tree recorded |
+| `python3 -m repsynth oracles run all` | P0.3 | Each oracle built and run from an export; clones checked unchanged |
+| `python3 -m repsynth legacy` | P2.2 | Legacy APCISR and Romenagri builds; AyeHandSum codecs (C, WebAssembly, Python, JavaScript) against the oracle's corpus |
+| `python3 -m repsynth impact a\|b\|c\|d --confirm` | P3.4, P3.5 | The four DEP-05 changes: predicted, observed and expected sets |
+| `python3 -m repsynth divergence` | P3.6 | Derived legacy builds against their expected-divergence sets (spec/divergence/), with a negative control |
+| `python3 -m repsynth tiera ...` | P4.1 to P4.7 | Tier A: ledger, .insn intrinsics, QEMU and binutils patches, operating systems |
+| `python3 -m repsynth hindawi` | P4.9 | The vector test program written in a Hindawi language, lowered by Hindawi's front end, run in QEMU |
+| `python3 -m repsynth toolchain gcc\|llvm\|sail fetch\|apply\|build\|check` | P4.10, P4.11 | GCC builtins and patterns; Sail clauses; LLVM TableGen (long builds) |
+| `python3 -m repsynth compat` | P4.8 | The compatibility report |
+| `python3 -m repsynth hdl ...`, `isb ...` | M5 | Hardware units and Tier B machines |
+| `python3 -m repsynth script refs\|reading\|build\|conform\|registry\|review\|findings\|all` | P6.1 to P6.7 | The script lane: APCISR's 9-grid model across scripts, measured against HarfBuzz and ICU |
+| `python3 -m repsynth apps` | M8 | Application specifications on the new instructions |
+| `python3 -m repsynth compile <model> --substrate <s>` | P12.1 | A CMS model compiled to mechsim, anasim, RV64 fixed point or a Hamiltonian, run and classed |
+| `python3 -m repsynth capability [--selftest]` | P12.2, P12.5, P12.6 | The capability matrix (MRD 9.12 classes) and its planted-defect self-test |
+| `python3 -m repsynth quantum` | P12.3, P12.4 | Circuits in OpenQASM 3 run by Qiskit, Qiskit Aer and Panini Q (D11) |
+
+Ingestion (BURP, paras) stays at its boundary in this release: the code that calls it is present and documented,
+and its packets are not run.
+
+## Pages
+
+docs/ is the GitHub Pages site: overview, status (from reports/status), numbers (the reference functions in
+WebAssembly), the ISA, substrates, quantum and scripts, each with explainer text. `python3 -m repsynth report`
+regenerates it.
 
 ## Layout
 

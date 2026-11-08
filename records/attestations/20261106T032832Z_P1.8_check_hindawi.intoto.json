@@ -1,0 +1,26 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "python3 -m repsynth oracles check hindawi",
+    "exit_code": 0,
+    "finished_utc": "2026-11-06T03:28:32Z",
+    "image_digests": {},
+    "inputs": {
+      "spec/reps/pipeline/hindawi_shaili_pipeline.yaml": "cfec2aa8ed7747e59a7d26bb73a54570d756a78c71852e54bca9d6caa7c9d981"
+    },
+    "packet": "P1.8",
+    "started_utc": "2026-11-06T03:28:31Z",
+    "state": "done",
+    "step": "check_hindawi",
+    "tool_versions": {}
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "6246546180086d6ab68ddb8532fb8d877e5b46401111e431e981aec9b28ea0b8"
+      },
+      "name": "records/20261106T032832Z_P1.8_check_hindawi.json"
+    }
+  ]
+}

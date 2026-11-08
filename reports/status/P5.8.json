@@ -1,9 +1,9 @@
 {
   "packet": "P5.8",
-  "state": "failed",
+  "state": "done",
   "evidence": [
-    "records/20261104T232413Z_P5.8_mutate.json"
+    "records/20261106T033145Z_P5.8_mutate.json"
   ],
-  "summary": "Hardware mutation self-test: planted 14 (flipped bits and swapped ports, in SystemVerilog and VHDL), caught 0.",
+  "summary": "Hardware mutation self-test: planted 14 (flipped bits and swapped ports, in SystemVerilog and VHDL), caught 14.",
   "blocked_by": []
 }

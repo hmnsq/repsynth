@@ -1,0 +1,19 @@
+{
+  "command": "python3 -m repsynth capability",
+  "exit_code": 0,
+  "finished_utc": "2026-11-06T18:46:05Z",
+  "image_digests": {},
+  "inputs": {},
+  "notes": "",
+  "outputs": {
+    "reports/capability.json": "8439c59a8342942e6b98813d68cb18ac80b71371d7f396eed2b11c294a8f8245"
+  },
+  "packet": "P12.2",
+  "results": {
+    "cells": 16
+  },
+  "started_utc": "2026-11-06T18:46:03Z",
+  "state": "done",
+  "step": "capability",
+  "tool_versions": {}
+}

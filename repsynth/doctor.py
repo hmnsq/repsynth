@@ -45,6 +45,16 @@ def doctor(build: bool = False, root: Path = ROOT) -> int:
         missing.append("docker")
     if build:
         _extra_ca(root)
+        # PRF-05: before any image is built, report each kept image's size and the total against free disk
+        from .resources import disk_free_bytes
+        sizes = {}
+        if docker:
+            for name, _ in containers(root):
+                r = subprocess.run(["docker", "image", "inspect", name, "--format", "{{.Size}}"], capture_output=True, text=True)
+                sizes[name] = int(r.stdout.strip()) if r.returncode == 0 and r.stdout.strip().isdigit() else None
+        total = sum(v for v in sizes.values() if v)
+        print(f"images kept: " + ", ".join(f"{k} {v / 2**20:.0f} MB" if v else f"{k} not built" for k, v in sizes.items()))
+        print(f"total {total / 2**30:.2f} GB of images; {disk_free_bytes(root) / 2**30:.2f} GB free on this file system")
     for name, df in containers(root):
         row = {"container": name, "dockerfile": str(df.relative_to(root))}
         if docker:

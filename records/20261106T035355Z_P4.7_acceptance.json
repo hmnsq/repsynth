@@ -1,0 +1,20 @@
+{
+  "command": "repsynth tiera linux",
+  "exit_code": 0,
+  "finished_utc": "2026-11-06T03:53:55Z",
+  "image_digests": {},
+  "inputs": {},
+  "notes": "",
+  "outputs": {},
+  "packet": "P4.7",
+  "results": {
+    "tiera linux": {
+      "exit": 0,
+      "tail": "xayebt/on 0 True INIT EXIT 0\nxayepd/on 0 True INIT EXIT 0\nxayebt/off 0 True Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000004\nxayepd/off 0 True Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000004\nrecord /home/user/build/repsynth/records/20261106T035355Z_P4.7_linux.json\n"
+    }
+  },
+  "started_utc": "2026-11-06T03:53:52Z",
+  "state": "done",
+  "step": "acceptance",
+  "tool_versions": {}
+}

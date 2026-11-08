@@ -1,0 +1,21 @@
+{
+  "command": "python3 -m repsynth isb selftest",
+  "exit_code": 0,
+  "finished_utc": "2026-11-06T03:47:04Z",
+  "image_digests": {},
+  "inputs": {},
+  "notes": "",
+  "outputs": {
+    "reports/mutation/selftest_isb.json": "8783d13e738ede7fabafb8f6efbf16e49967eaf002a45f0fbeea0fa9e586a2f9"
+  },
+  "packet": "P7.4",
+  "results": {
+    "caught": 11,
+    "clean_after_restore": true,
+    "planted": 11
+  },
+  "started_utc": "2026-11-06T03:46:47Z",
+  "state": "done",
+  "step": "selftest",
+  "tool_versions": {}
+}

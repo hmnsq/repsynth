@@ -1,0 +1,36 @@
+{
+  "command": "repsynth compile harmonic-oscillator --substrate analogue",
+  "exit_code": 0,
+  "finished_utc": "2026-11-06T18:46:03Z",
+  "image_digests": {},
+  "inputs": {},
+  "notes": "",
+  "outputs": {
+    "gen/xsc/out/harmonic-oscillator/analogue/patch.yaml": "bd66da586e46a14c506880d5126c4014277ac455675d36e59f98b2298d40cca3",
+    "gen/xsc/out/harmonic-oscillator/analogue/result.json": "5f508b2b96f1b43ae6f80ff96af345a2ba0051edf728d4511185d8f75d547b65"
+  },
+  "packet": "P12.1",
+  "results": {
+    "class": "Supported with restrictions",
+    "error": 5.022164507432499e-08,
+    "model": "harmonic-oscillator",
+    "overloads": [],
+    "program": "patch.yaml",
+    "scale_factors": {
+      "T": 0.001,
+      "v": {
+        "coefficient": -4.0,
+        "max": 2.5
+      },
+      "x": {
+        "coefficient": 1.0,
+        "max": 1.25
+      }
+    },
+    "substrate": "analogue"
+  },
+  "started_utc": "2026-11-06T18:46:03Z",
+  "state": "done",
+  "step": "compile-harmonic-oscillator-analogue",
+  "tool_versions": {}
+}

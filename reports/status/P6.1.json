@@ -1,0 +1,11 @@
+{
+  "packet": "P6.1",
+  "state": "wired_unproven",
+  "evidence": [
+    "reports/readings/apcisr_9grid.md"
+  ],
+  "summary": "The reading record of the 9-grid model is written from APCISR's source with file and line; acceptance is the author's confirmation (needs:human).",
+  "blocked_by": [
+    "author confirmation"
+  ]
+}

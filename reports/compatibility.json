@@ -1,0 +1,119 @@
+{
+  "_notice": "\u00a9 1993\u20132026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC0-1.0",
+  "generator": "repsynth.lanes.compat 0.3.1",
+  "columns": [
+    {
+      "id": "qemu-user",
+      "packet": "P4.3",
+      "meaning": "QEMU user mode, RV64 and RV32, property on"
+    },
+    {
+      "id": "illegal",
+      "packet": "P4.3",
+      "meaning": "property off raises SIGILL"
+    },
+    {
+      "id": "binutils",
+      "packet": "P4.5",
+      "meaning": "gas and objdump of the pinned binutils"
+    },
+    {
+      "id": "xv6",
+      "packet": "P4.6",
+      "meaning": "xv6-riscv under the patched qemu-system-riscv64"
+    },
+    {
+      "id": "linux",
+      "packet": "P4.7",
+      "meaning": "Linux 6.12 with a static initramfs"
+    },
+    {
+      "id": "hindawi",
+      "packet": "P4.9",
+      "meaning": "a Hindawi-language program through Hindawi's front end"
+    },
+    {
+      "id": "hardware",
+      "packet": "P5.3",
+      "meaning": "generated units on Verilator and GHDL"
+    }
+  ],
+  "rows": [
+    {
+      "extension": "xayebt",
+      "cells": {
+        "qemu-user": {
+          "state": "executed",
+          "record": "records/20261106T032843Z_P4.3_user.json",
+          "finished_utc": "2026-11-06T03:28:43Z"
+        },
+        "illegal": {
+          "state": "executed",
+          "record": "records/20261106T032843Z_P4.3_user.json",
+          "finished_utc": "2026-11-06T03:28:43Z"
+        },
+        "binutils": {
+          "state": "executed",
+          "record": "records/20261106T032949Z_P4.5_binutils.json",
+          "finished_utc": "2026-11-06T03:29:49Z"
+        },
+        "xv6": {
+          "state": "not established",
+          "record": null
+        },
+        "linux": {
+          "state": "executed",
+          "record": "records/20261106T035355Z_P4.7_linux.json",
+          "finished_utc": "2026-11-06T03:53:55Z"
+        },
+        "hindawi": {
+          "state": "not established",
+          "record": null
+        },
+        "hardware": {
+          "state": "executed",
+          "record": "records/20261104T233642Z_P5.3_sim.json",
+          "finished_utc": "2026-11-04T23:36:42Z"
+        }
+      }
+    },
+    {
+      "extension": "xayepd",
+      "cells": {
+        "qemu-user": {
+          "state": "executed",
+          "record": "records/20261106T032843Z_P4.3_user.json",
+          "finished_utc": "2026-11-06T03:28:43Z"
+        },
+        "illegal": {
+          "state": "executed",
+          "record": "records/20261106T032843Z_P4.3_user.json",
+          "finished_utc": "2026-11-06T03:28:43Z"
+        },
+        "binutils": {
+          "state": "executed",
+          "record": "records/20261106T032949Z_P4.5_binutils.json",
+          "finished_utc": "2026-11-06T03:29:49Z"
+        },
+        "xv6": {
+          "state": "not established",
+          "record": null
+        },
+        "linux": {
+          "state": "executed",
+          "record": "records/20261106T035355Z_P4.7_linux.json",
+          "finished_utc": "2026-11-06T03:53:55Z"
+        },
+        "hindawi": {
+          "state": "not established",
+          "record": null
+        },
+        "hardware": {
+          "state": "executed",
+          "record": "records/20261104T233642Z_P5.3_sim.json",
+          "finished_utc": "2026-11-04T23:36:42Z"
+        }
+      }
+    }
+  ]
+}

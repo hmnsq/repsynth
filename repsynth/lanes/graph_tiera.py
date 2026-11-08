@@ -31,9 +31,10 @@ LANE_FILE = "repsynth/lanes/graph_tiera.py"
 LEDGER_FILE = "ledger/allocate.py"
 EXTENSIONS = "ledger/extensions.yaml"
 GEN_FILES = {"ledger": LEDGER_FILE, "insn": "gen/insn/gen_insn.py", "qemu": "gen/qemu/gen_qemu.py",
-             "gas": "gen/binutils/gen_binutils.py", "hindawi": "gen/hindawi/gen_constructs.py"}
+             "gas": "gen/binutils/gen_binutils.py", "hindawi": "gen/hindawi/gen_constructs.py",
+             "gcc": "gen/gcc/gen_gcc.py", "sail": "gen/sail/gen_sail.py", "tablegen": "gen/llvm/gen_tablegen.py"}
 PER_OP = ("ledger", "insn", "qemu", "gas")
-PER_SPEC = ("insn", "qemu", "gas", "hindawi")
+PER_SPEC = ("insn", "qemu", "gas", "hindawi", "gcc", "sail", "tablegen")
 NOTICE = "© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI."
 
 
@@ -107,6 +108,16 @@ def spec_outputs(kind: str, sid: str, root: Path = ROOT) -> list[str]:
         return [f"{b}/{ext}-opc.h", f"{b}/{ext}-opc.c", f"{b}/patches.json", f"{b}/gas/{ext}.s", f"{b}/gas/{ext}.d"]
     if kind == "hindawi":
         return [f"gen/hindawi/out/{sid}/{ext}.constructs.json"]
+    if kind == "gcc":
+        b = f"gen/gcc/out/{sid}"
+        return [f"{b}/{ext}.md", f"{b}/{ext}.def", f"{b}/test_{ext}_builtins.c", f"{b}/patches.json"]
+    if kind == "sail":
+        b = f"gen/sail/out/{sid}"
+        return [f"{b}/riscv_insts_{ext}.sail", f"{b}/{ext}_ref.c", f"{b}/patches.json"]
+    if kind == "tablegen":
+        b = f"gen/llvm/out/{sid}"
+        E = ext[0].upper() + ext[1:].upper()
+        return [f"{b}/RISCVInstrInfo{E}.td", f"{b}/{ext}.s", f"{b}/{ext}.expect", f"{b}/patches.json"]
     raise KeyError(kind)
 
 

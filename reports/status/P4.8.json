@@ -1,0 +1,9 @@
+{
+  "packet": "P4.8",
+  "state": "done",
+  "evidence": [
+    "records/20261106T184308Z_P4.8_compat.json"
+  ],
+  "summary": "reports/compatibility.{md,json} is generated from run records only: every cell is executed or failed with its record, or not established.",
+  "blocked_by": []
+}

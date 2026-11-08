@@ -1,0 +1,24 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "repsynth tiera qemu",
+    "exit_code": 0,
+    "finished_utc": "2026-11-06T03:53:51Z",
+    "image_digests": {},
+    "inputs": {},
+    "packet": "P4.2",
+    "started_utc": "2026-11-06T03:53:46Z",
+    "state": "done",
+    "step": "acceptance",
+    "tool_versions": {}
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "b4e5b18b615c86bba6e084b3c4f9f38ce641423931384b0fbaee09e8c722bf75"
+      },
+      "name": "records/20261106T035351Z_P4.2_acceptance.json"
+    }
+  ]
+}

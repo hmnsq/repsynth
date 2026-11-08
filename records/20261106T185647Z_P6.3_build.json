@@ -1,0 +1,44 @@
+{
+  "command": "python3 -m repsynth script build",
+  "exit_code": 0,
+  "finished_utc": "2026-11-06T18:56:47Z",
+  "image_digests": {},
+  "inputs": {},
+  "notes": "",
+  "outputs": {
+    "reports/scripts/builds.json": "5dca3d5e43d219fbdbb349fff0dc9483aaa07cc7cc33afd571038a490b3e520b"
+  },
+  "packet": "P6.3",
+  "results": {
+    "Deva": {
+      "dump_sha256": {
+        "apcisr": "29b7039c05833b6b5955b1c7e211ae8e9948ea981cac514372349a358c507d3d",
+        "generated": "29b7039c05833b6b5955b1c7e211ae8e9948ea981cac514372349a358c507d3d"
+      },
+      "native": {
+        "clone_unchanged": true,
+        "ok": true,
+        "outputs": {
+          "acii2csr": "/home/user/build/repsynth/.cache/script/derived/apcisr_devanagari/native/APCISR/acii2csr",
+          "acii2csr.o": "/home/user/build/repsynth/.cache/script/derived/apcisr_devanagari/native/APCISR/acii2csr.o",
+          "apcisr_probe": "/home/user/build/repsynth/.cache/script/derived/apcisr_devanagari/native/apcisr_probe",
+          "libapcisr.a": "/home/user/build/repsynth/.cache/script/derived/apcisr_devanagari/native/APCISR/libapcisr.a"
+        }
+      },
+      "ok": true,
+      "reproduces_apcisr_tables": true,
+      "script": "Deva",
+      "spec": "apcisr_devanagari",
+      "wasm": {
+        "ok": true,
+        "outputs": {
+          "acii2csr.wasm": "/home/user/build/repsynth/.cache/script/derived/apcisr_devanagari/wasm/APCISR/acii2csr.wasm"
+        }
+      }
+    }
+  },
+  "started_utc": "2026-11-06T18:56:45Z",
+  "state": "done",
+  "step": "build",
+  "tool_versions": {}
+}

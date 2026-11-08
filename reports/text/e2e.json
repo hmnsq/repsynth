@@ -1,0 +1,8 @@
+{
+ "glibc": {
+  "ok": false,
+  "step": "make -j3",
+  "exit": 2,
+  "log": "/home/user/build/repsynth/.cache/text_e2e/glibc.log"
+ }
+}

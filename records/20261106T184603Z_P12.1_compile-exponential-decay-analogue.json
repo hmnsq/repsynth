@@ -1,0 +1,32 @@
+{
+  "command": "repsynth compile exponential-decay --substrate analogue",
+  "exit_code": 0,
+  "finished_utc": "2026-11-06T18:46:03Z",
+  "image_digests": {},
+  "inputs": {},
+  "notes": "",
+  "outputs": {
+    "gen/xsc/out/exponential-decay/analogue/patch.yaml": "6a9aa2ac14cb49de6b1896e31ecb06df8e5b3dce01ce937bca3f97bcf203df8f",
+    "gen/xsc/out/exponential-decay/analogue/result.json": "fd8c6037d9b22bf1adfa6e260633ee2002f5141519d12eb26d8cc224f88a4181"
+  },
+  "packet": "P12.1",
+  "results": {
+    "class": "Supported with restrictions",
+    "error": 1.9239054793729338e-12,
+    "model": "exponential-decay",
+    "overloads": [],
+    "program": "patch.yaml",
+    "scale_factors": {
+      "T": 0.0001,
+      "x": {
+        "coefficient": -0.5,
+        "max": 1.25
+      }
+    },
+    "substrate": "analogue"
+  },
+  "started_utc": "2026-11-06T18:46:03Z",
+  "state": "done",
+  "step": "compile-exponential-decay-analogue",
+  "tool_versions": {}
+}

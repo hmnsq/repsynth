@@ -1,0 +1,26 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "python3 -m repsynth oracles check apcisr",
+    "exit_code": 0,
+    "finished_utc": "2026-11-06T03:28:30Z",
+    "image_digests": {},
+    "inputs": {
+      "spec/reps/script/apcisr_devanagari.yaml": "403872a4470214598de73585cbc96a78019003b2d0d6f7a0177df1397849cedd"
+    },
+    "packet": "P1.6",
+    "started_utc": "2026-11-06T03:28:29Z",
+    "state": "done",
+    "step": "check_apcisr",
+    "tool_versions": {}
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "971737e992059f73b3736cf353c24e7f91fe484ced8663ef287175ac7278f87e"
+      },
+      "name": "records/20261106T032830Z_P1.6_check_apcisr.json"
+    }
+  ]
+}

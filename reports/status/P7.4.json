@@ -1,0 +1,7 @@
+{
+  "packet": "P7.4",
+  "state": "wired_unproven",
+  "evidence": [],
+  "summary": "The mutation self-test catches 11 of 11 planted defects and clean images pass after restore (repsynth isb selftest, 6 November); the full boot of both targets with every vector (repsynth isb boot) has not been rerun since. Acceptance: repsynth isb boot and repsynth isb selftest.",
+  "blocked_by": []
+}

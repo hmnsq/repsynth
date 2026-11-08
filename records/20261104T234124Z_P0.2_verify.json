@@ -1,0 +1,21 @@
+{
+  "command": "python3 -m repsynth intake verify",
+  "exit_code": 0,
+  "finished_utc": "2026-11-04T23:41:24Z",
+  "image_digests": {},
+  "inputs": {},
+  "notes": "Tree states after the run compared with those at clone time.",
+  "outputs": {
+    "reports/asset_register.json": "398686f5a88cfc48f654b6400a20aa01c33a001af0e6566eb0b2eb56cba43e76",
+    "reports/asset_register.md": "647c9bd95433b09da64e8eae0fe0e29b3417b790ea2a9859b845da3a24a463f6"
+  },
+  "packet": "P0.2",
+  "results": {
+    "changed": [],
+    "checked": 27
+  },
+  "started_utc": "2026-11-04T23:41:14Z",
+  "state": "wired_unproven",
+  "step": "verify",
+  "tool_versions": {}
+}

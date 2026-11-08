@@ -1,0 +1,30 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "bash -c 'python3 -m repsynth hdl lint'",
+    "exit_code": 0,
+    "finished_utc": "2026-11-06T03:29:57Z",
+    "image_digests": {},
+    "inputs": {},
+    "packet": "run-V1",
+    "started_utc": "2026-11-06T03:29:49Z",
+    "state": "done",
+    "step": "step007",
+    "tool_versions": {}
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "23029f70b0b6c305c3fc2887c81d752ad1b2f11efb887d015d74045da81b8ef0"
+      },
+      "name": "records/logs/V1_007.log"
+    },
+    {
+      "digest": {
+        "sha256": "7104bb308d70d0ff0d9fb00d18d37df212caef64bd8eae3bb70808661ed9eaf7"
+      },
+      "name": "records/20261106T032957Z_run-V1_step007.json"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "packet": "P4.2",
+  "state": "done",
+  "evidence": [
+    "records/20261106T035351Z_P4.2_acceptance.json"
+  ],
+  "summary": "Decodetree, translation, helpers, CPU property and build entries are generated and applied by exact-anchor patches; QEMU builds; a moved anchor stops the patcher, naming it.",
+  "blocked_by": []
+}

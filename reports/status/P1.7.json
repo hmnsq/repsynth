@@ -1,0 +1,9 @@
+{
+  "packet": "P1.7",
+  "state": "done",
+  "evidence": [
+    "records/20261106T032831Z_P1.7_acceptance.json"
+  ],
+  "summary": "Executing AyeHandSum on its corpus reproduces every extracted rule.",
+  "blocked_by": []
+}

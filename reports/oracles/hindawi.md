@@ -116,7 +116,7 @@ Standard error, last lines:
 
 ## test
 
-`python3 bin/hindawi test`, exit code 1. Full log .cache/oracles/hindawi/logs/test.log (sha256 c88db4824239f42ee1f29bc9dc6480b4943efa296908f970f37efce799fc0f24, 763 lines).
+`python3 bin/hindawi test`, exit code 1. Full log .cache/oracles/hindawi/logs/test.log (sha256 f10ae97203a3758b685fc49946b36133672fef14b1992532fff93ec3d1dbb2d1, 763 lines).
 
 Standard output, last lines:
 
@@ -185,7 +185,7 @@ test_extract_deduplicates_and_sorts_longest_first (test_observed_form_bootstrap.
 test_full_corpus_run_is_repeatable_and_keeps_all_records (test_observed_form_bootstrap.ObservedFormBootstrapTests.test_full_corpus_run_is_repeatable_and_keeps_all_records) ... ok
 
 ----------------------------------------------------------------------
-Ran 26 tests in 3.503s
+Ran 26 tests in 2.616s
 
 OK (skipped=1)
 + /usr/local/bin/python3 /home/user/build/repsynth/.cache/oracles/hindawi/work/tests/check_standards_register.py
@@ -219,7 +219,7 @@ Standard error, last lines:
 
 ## shaili_round_trip
 
-`bash "$ORACLE_RUNNERS/hindawi/shaili_round_trip.sh"`, exit code 0. Full log .cache/oracles/hindawi/logs/shaili_round_trip.log (sha256 6a17a04219e37e30a8e69edece07b48b0f1a6fcfade614444aff59441e12c340, 120 lines).
+`bash "$ORACLE_RUNNERS/hindawi/shaili_round_trip.sh"`, exit code 0. Full log .cache/oracles/hindawi/logs/shaili_round_trip.log (sha256 4a929f7d8962077f4de638e9a7f3103e2d83dd95a6ce11c8f5cd81d2a5bec1c5, 120 lines).
 
 Standard output, last lines:
 
@@ -243,12 +243,12 @@ flat assembler  version 1.67.7  (16384 kilobytes memory)
 संकलन के परिणाम
 ============
 qb2c: translating  tempfil0123.tmphin.bas  -->  tempfil0123.tmphin.c
-Translation done in 0.02 sec.
+Translation done in 0.01 sec.
 ## HindiBASICgraphics
 संकलन के परिणाम
 ============
 qb2c: translating  tempfil0123.tmphin.bas  -->  tempfil0123.tmphin.c
-Translation done in 0.05 sec.
+Translation done in 0.01 sec.
 ## HindiC++
 संकलन के परिणाम
 ============

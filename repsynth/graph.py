@@ -306,8 +306,16 @@ def predict(nodes, changed_spec: dict, root: Path = ROOT) -> tuple[set, set]:
     Returns (predicted artefacts, conformance cells)."""
     sid = changed_spec["identity"]["id"]
     direct = set()
+    try:
+        spec_file = str(spec_path(sid, root).relative_to(root))
+    except Exception:
+        spec_file = None
     for n in nodes:
         if n.spec != sid:
+            # a node of another specification that takes this specification's file whole as an input (Tier B
+            # instantiates its machine specifications from the numeric one) is downstream of any change to it
+            if spec_file and spec_file in n.inputs:
+                direct.add(n.id)
             continue
         for p in n.reads:
             f = slice_file(sid, p, root)

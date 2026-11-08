@@ -1,0 +1,30 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "python3 -m repsynth script build",
+    "exit_code": 0,
+    "finished_utc": "2026-11-06T18:56:47Z",
+    "image_digests": {},
+    "inputs": {},
+    "packet": "P6.3",
+    "started_utc": "2026-11-06T18:56:45Z",
+    "state": "done",
+    "step": "build",
+    "tool_versions": {}
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "5dca3d5e43d219fbdbb349fff0dc9483aaa07cc7cc33afd571038a490b3e520b"
+      },
+      "name": "reports/scripts/builds.json"
+    },
+    {
+      "digest": {
+        "sha256": "5eb8eaa9362247261cfa8a1975916ec325a6ff15329c1f7fd0c6f84a863b1815"
+      },
+      "name": "records/20261106T185647Z_P6.3_build.json"
+    }
+  ]
+}

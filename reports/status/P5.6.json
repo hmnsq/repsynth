@@ -1,0 +1,7 @@
+{
+  "packet": "P5.6",
+  "state": "wired_unproven",
+  "evidence": [],
+  "summary": "reports/readings/shakti_extension.md reads the SHAKTI C-class core's decoder and cites files and lines: no custom-opcode class and no coprocessor interface at the commit read, so an extension needs a derived build of the core; the E-class core is not yet read. Acceptance: the record's review.",
+  "blocked_by": []
+}

@@ -16,7 +16,7 @@ Clones unchanged after the run: ayehandsum/ayehandsum: True, ayevdi/ayevdi: True
 
 ## activate_and_test
 
-`bash "$ORACLE_RUNNERS/ayehandsum/run_in_ayevdi.sh" test`, exit code 0. Full log .cache/oracles/ayehandsum/logs/activate_and_test.log (sha256 01654ace7e62155ac1873eee09589f47b3ce3c754a407148d2439779dfc206f2, 378 lines).
+`bash "$ORACLE_RUNNERS/ayehandsum/run_in_ayevdi.sh" test`, exit code 0. Full log .cache/oracles/ayehandsum/logs/activate_and_test.log (sha256 6eb80e5617f4aa99e97b8043e1e309ec2f199bbdc1084f7212a4d018d3c0a1eb, 378 lines).
 
 Standard output, last lines:
 
@@ -66,28 +66,28 @@ AYETOYSUM:TEST:SUCCESS:t1=t2=66b8f13a39a73cd6288696e7cbba2599774f63f748870b1973f
 Standard error, last lines:
 
 ```
-WARNING: tempfile is deprecated; consider using mktemp instead.
 awk: cmd. line:3: warning: regexp escape sequence `\#' is not a known regexp operator
 WARNING: tempfile is deprecated; consider using mktemp instead.
 WARNING: tempfile is deprecated; consider using mktemp instead.
 WARNING: tempfile is deprecated; consider using mktemp instead.
-WARNING: tempfile is deprecated; consider using mktemp instead.
-awk: cmd. line:3: warning: regexp escape sequence `\#' is not a known regexp operator
 WARNING: tempfile is deprecated; consider using mktemp instead.
 WARNING: tempfile is deprecated; consider using mktemp instead.
 WARNING: tempfile is deprecated; consider using mktemp instead.
 WARNING: tempfile is deprecated; consider using mktemp instead.
 awk: cmd. line:3: warning: regexp escape sequence `\#' is not a known regexp operator
 WARNING: tempfile is deprecated; consider using mktemp instead.
+awk: cmd. line:3: warning: regexp escape sequence `\#' is not a known regexp operator
+WARNING: tempfile is deprecated; consider using mktemp instead.
+WARNING: tempfile is deprecated; consider using mktemp instead.
+WARNING: tempfile is deprecated; consider using mktemp instead.
 WARNING: tempfile is deprecated; consider using mktemp instead.
 WARNING: tempfile is deprecated; consider using mktemp instead.
 WARNING: tempfile is deprecated; consider using mktemp instead.
 awk: cmd. line:3: warning: regexp escape sequence `\#' is not a known regexp operator
 WARNING: tempfile is deprecated; consider using mktemp instead.
 WARNING: tempfile is deprecated; consider using mktemp instead.
-WARNING: tempfile is deprecated; consider using mktemp instead.
-WARNING: tempfile is deprecated; consider using mktemp instead.
 awk: cmd. line:3: warning: regexp escape sequence `\#' is not a known regexp operator
+WARNING: tempfile is deprecated; consider using mktemp instead.
 WARNING: tempfile is deprecated; consider using mktemp instead.
 WARNING: tempfile is deprecated; consider using mktemp instead.
 WARNING: tempfile is deprecated; consider using mktemp instead.
@@ -95,7 +95,7 @@ WARNING: tempfile is deprecated; consider using mktemp instead.
 
 ## encode_decode_samples
 
-`bash "$ORACLE_RUNNERS/ayehandsum/run_in_ayevdi.sh" samples`, exit code 0. Full log .cache/oracles/ayehandsum/logs/encode_decode_samples.log (sha256 d26d498548ea13042b5f991426fd03d52b7728dadd2cbef3010302fde24f361c, 2013 lines).
+`bash "$ORACLE_RUNNERS/ayehandsum/run_in_ayevdi.sh" samples`, exit code 0. Full log .cache/oracles/ayehandsum/logs/encode_decode_samples.log (sha256 4c0d32480adfa8e872358711273f9bccc9ddb423428ab633fa5bcb8f51796f86, 2007 lines).
 
 Standard output, last lines:
 
@@ -174,7 +174,7 @@ WARNING: tempfile is deprecated; consider using mktemp instead.
 
 ## test_all
 
-`bash "$ORACLE_RUNNERS/ayehandsum/run_in_ayevdi.sh" test-all`, exit code 0. Full log .cache/oracles/ayehandsum/logs/test_all.log (sha256 b5b87de2b07b8acbca9230b521a023dee896420878b352c77dd79519d1c73d38, 3009 lines).
+`bash "$ORACLE_RUNNERS/ayehandsum/run_in_ayevdi.sh" test-all`, exit code 0. Full log .cache/oracles/ayehandsum/logs/test_all.log (sha256 28d584876a87875da7ed520686258fbd2322f5c4efb4c8cae641bd715a8bd7b2, 3009 lines).
 
 Standard output, last lines:
 
@@ -228,25 +228,25 @@ WARNING: tempfile is deprecated; consider using mktemp instead.
 WARNING: tempfile is deprecated; consider using mktemp instead.
 WARNING: tempfile is deprecated; consider using mktemp instead.
 WARNING: tempfile is deprecated; consider using mktemp instead.
+WARNING: tempfile is deprecated; consider using mktemp instead.
+awk: cmd. line:3: warning: regexp escape sequence `\#' is not a known regexp operator
+awk: cmd. line:3: warning: regexp escape sequence `\#' is not a known regexp operator
+WARNING: tempfile is deprecated; consider using mktemp instead.
+WARNING: tempfile is deprecated; consider using mktemp instead.
+WARNING: tempfile is deprecated; consider using mktemp instead.
+WARNING: tempfile is deprecated; consider using mktemp instead.
+WARNING: tempfile is deprecated; consider using mktemp instead.
+WARNING: tempfile is deprecated; consider using mktemp instead.
+WARNING: tempfile is deprecated; consider using mktemp instead.
 awk: cmd. line:3: warning: regexp escape sequence `\#' is not a known regexp operator
 WARNING: tempfile is deprecated; consider using mktemp instead.
 awk: cmd. line:3: warning: regexp escape sequence `\#' is not a known regexp operator
 WARNING: tempfile is deprecated; consider using mktemp instead.
-WARNING: tempfile is deprecated; consider using mktemp instead.
-WARNING: tempfile is deprecated; consider using mktemp instead.
-WARNING: tempfile is deprecated; consider using mktemp instead.
-WARNING: tempfile is deprecated; consider using mktemp instead.
-awk: WARNING: tempfile is deprecated; consider using mktemp instead.
-cmd. line:3: warning: regexp escape sequence `\#' is not a known regexp operator
-WARNING: tempfile is deprecated; consider using mktemp instead.
-WARNING: tempfile is deprecated; consider using mktemp instead.
-WARNING: tempfile is deprecated; consider using mktemp instead.
-awk: cmd. line:3: warning: regexp escape sequence `\#' is not a known regexp operator
 WARNING: tempfile is deprecated; consider using mktemp instead.
 WARNING: tempfile is deprecated; consider using mktemp instead.
 WARNING: tempfile is deprecated; consider using mktemp instead.
 
-real	0m3.116s
-user	0m0.342s
-sys	0m0.102s
+real	0m1.839s
+user	0m0.351s
+sys	0m0.151s
 ```

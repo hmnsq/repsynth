@@ -1,0 +1,9 @@
+{
+  "packet": "P3.6",
+  "state": "done",
+  "evidence": [
+    "records/20261106T190145Z_P3.6_divergence.json"
+  ],
+  "summary": "Each derived build's observed differences equal its expected-divergence set, and a planted undeclared change is refused.",
+  "blocked_by": []
+}

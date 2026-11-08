@@ -1,0 +1,9 @@
+{
+  "packet": "P4.7",
+  "state": "done",
+  "evidence": [
+    "records/20261106T035355Z_P4.7_acceptance.json"
+  ],
+  "summary": "The test binary's output on the booted kernel equals the vectors; the firmware used is recorded.",
+  "blocked_by": []
+}

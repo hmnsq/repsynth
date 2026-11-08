@@ -1,0 +1,1 @@
+{"bwm":{"digits":64,"numeric":"binary_integer","register_bits":64,"title":"Binary word machine: 64-bit two's complement words"},"twm":{"digits":32,"numeric":"balanced_ternary","register_bits":64,"title":"Balanced ternary word machine: 32 trits in a 64-bit host word"}}

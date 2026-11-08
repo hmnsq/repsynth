@@ -1,0 +1,8 @@
+=== acceptance P4.7
++ /usr/local/bin/python3 -m repsynth tiera linux
+xayebt/on 0 True INIT EXIT 0
+xayepd/on 0 True INIT EXIT 0
+xayebt/off 0 True Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000004
+xayepd/off 0 True Kernel panic - not syncing: Attempted to kill init! exitcode=0x00000004
+record /home/user/build/repsynth/records/20261106T035355Z_P4.7_linux.json
+

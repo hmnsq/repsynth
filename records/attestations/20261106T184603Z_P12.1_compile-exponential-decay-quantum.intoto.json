@@ -1,0 +1,24 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "repsynth compile exponential-decay --substrate quantum",
+    "exit_code": 0,
+    "finished_utc": "2026-11-06T18:46:03Z",
+    "image_digests": {},
+    "inputs": {},
+    "packet": "P12.1",
+    "started_utc": "2026-11-06T18:46:03Z",
+    "state": "done",
+    "step": "compile-exponential-decay-quantum",
+    "tool_versions": {}
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "6eca1baa139acb417581874e43f916d5397ea622764b2a46dd401d9706f934d9"
+      },
+      "name": "records/20261106T184603Z_P12.1_compile-exponential-decay-quantum.json"
+    }
+  ]
+}

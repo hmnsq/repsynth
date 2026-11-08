@@ -1,0 +1,15 @@
+# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
+# SPDX-License-Identifier: GPL-3.0-or-later
+# repsynth-isb: the Tier B lane (M7): the QEMU build tools of repsynth-qemu for the two generated targets, and
+# customasm v0.14.2 (the retargetable assembler of ISB-02), installed from crates.io at that exact version.
+ARG BASE=mirror.gcr.io/library/ubuntu:24.04
+FROM ${BASE}
+ENV DEBIAN_FRONTEND=noninteractive PIP_BREAK_SYSTEM_PACKAGES=1
+COPY extra-ca/ /usr/local/share/ca-certificates/extra/
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      python3 python3-pip python3-venv git make ninja-build pkg-config ca-certificates build-essential \
+      libglib2.0-dev libpixman-1-dev libslirp-dev libfdt-dev zlib1g-dev flex bison cargo \
+    && rm -rf /var/lib/apt/lists/* && rm -f /usr/local/share/ca-certificates/extra/README.md && update-ca-certificates
+RUN cargo install --locked --root /usr/local customasm --version 0.14.2
+RUN pip3 install --no-cache-dir --cert /etc/ssl/certs/ca-certificates.crt jsonschema==4.23.0 pyyaml==6.0.2 cffi==1.17.1
+WORKDIR /work

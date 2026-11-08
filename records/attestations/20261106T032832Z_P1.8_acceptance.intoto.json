@@ -1,0 +1,24 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "repsynth oracles check hindawi",
+    "exit_code": 0,
+    "finished_utc": "2026-11-06T03:28:32Z",
+    "image_digests": {},
+    "inputs": {},
+    "packet": "P1.8",
+    "started_utc": "2026-11-06T03:28:31Z",
+    "state": "done",
+    "step": "acceptance",
+    "tool_versions": {}
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "d3d8d6b3f469f1ced143a77223eef96dc4a5ed28f781ff82e1f374bb263a0a93"
+      },
+      "name": "records/20261106T032832Z_P1.8_acceptance.json"
+    }
+  ]
+}

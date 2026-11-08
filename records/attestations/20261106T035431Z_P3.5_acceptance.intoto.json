@@ -1,0 +1,36 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "repsynth impact c|d --confirm (in a clone)",
+    "exit_code": 1,
+    "finished_utc": "2026-11-06T03:54:31Z",
+    "image_digests": {},
+    "inputs": {},
+    "packet": "P3.5",
+    "started_utc": "2026-11-06T03:53:55Z",
+    "state": "failed",
+    "step": "acceptance",
+    "tool_versions": {}
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "0f64927a62d23e7da537d3033b6dd30533e41127e5732ea05b810378dbfcab60"
+      },
+      "name": "reports/impact/dep05c_new_operation.json"
+    },
+    {
+      "digest": {
+        "sha256": "ece964fe90032b525ee177c11929db61002b4339ebcbee872c9d9342653a1781"
+      },
+      "name": "reports/impact/dep05d_trit_encoding.json"
+    },
+    {
+      "digest": {
+        "sha256": "f555ea210b94ea89be6f166f57fdb8fbac3d9a07dd04327ddf1f16532dc9923c"
+      },
+      "name": "records/20261106T035431Z_P3.5_acceptance.json"
+    }
+  ]
+}

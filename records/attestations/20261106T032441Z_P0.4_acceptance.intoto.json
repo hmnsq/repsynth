@@ -1,0 +1,24 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "repsynth intake licences",
+    "exit_code": 0,
+    "finished_utc": "2026-11-06T03:24:41Z",
+    "image_digests": {},
+    "inputs": {},
+    "packet": "P0.4",
+    "started_utc": "2026-11-06T03:24:33Z",
+    "state": "done",
+    "step": "acceptance",
+    "tool_versions": {}
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "41b2f00c2b73b8a4e14a43aebc8d3060289b383fc40fbc09f2aacc594084e865"
+      },
+      "name": "records/20261106T032441Z_P0.4_acceptance.json"
+    }
+  ]
+}

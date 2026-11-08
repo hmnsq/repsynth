@@ -1,0 +1,30 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "python3 -m repsynth legacy",
+    "exit_code": 0,
+    "finished_utc": "2026-11-06T19:00:57Z",
+    "image_digests": {},
+    "inputs": {},
+    "packet": "P2.2",
+    "started_utc": "2026-11-06T19:00:45Z",
+    "state": "done",
+    "step": "legacy-and-codecs",
+    "tool_versions": {}
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "760a9ef591bedf0d29fb4f4553bf0b3207c9280ed156c6659c92769f1acb89c1"
+      },
+      "name": "reports/software/legacy_and_codecs.json"
+    },
+    {
+      "digest": {
+        "sha256": "e50cd0c20ebd3e36ed72bac881625bdf086077afda06474c10b2120afe700c08"
+      },
+      "name": "records/20261106T190057Z_P2.2_legacy-and-codecs.json"
+    }
+  ]
+}

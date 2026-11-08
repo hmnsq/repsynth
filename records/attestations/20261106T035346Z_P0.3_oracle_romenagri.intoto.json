@@ -1,0 +1,43 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "python3 -m repsynth oracles run romenagri",
+    "exit_code": 0,
+    "finished_utc": "2026-11-06T03:53:46Z",
+    "image_digests": {},
+    "inputs": {},
+    "packet": "P0.3",
+    "started_utc": "2026-11-06T03:53:29Z",
+    "state": "wired_unproven",
+    "step": "oracle_romenagri",
+    "tool_versions": {
+      "awk": "GNU Awk 5.2.1, API 3.2, PMA Avon 8-g1, (GNU MPFR 4.2.1, GNU MP 6.3.0)",
+      "bash": "GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)",
+      "flex": "flex 2.6.4",
+      "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "make": "GNU Make 4.3",
+      "python": "3.13.18"
+    }
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "22d5b389b6da16615d3dc55ee9ee8af35687db4eacccfc2047b01647d4004887"
+      },
+      "name": "reports/oracles/romenagri.json"
+    },
+    {
+      "digest": {
+        "sha256": "6600abb9cad04f202fc48a05887a69c08881533cf17cfd9898f72d8a3adff46a"
+      },
+      "name": "reports/oracles/romenagri.md"
+    },
+    {
+      "digest": {
+        "sha256": "3701bc7a78f17d1dd65e584a4e28b340d8e876e486ed370965ac72e402b76d04"
+      },
+      "name": "records/20261106T035346Z_P0.3_oracle_romenagri.json"
+    }
+  ]
+}

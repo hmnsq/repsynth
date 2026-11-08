@@ -1,0 +1,36 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "repsynth compile exponential-decay --substrate mechanical",
+    "exit_code": 0,
+    "finished_utc": "2026-11-06T18:46:03Z",
+    "image_digests": {},
+    "inputs": {},
+    "packet": "P12.1",
+    "started_utc": "2026-11-06T18:46:03Z",
+    "state": "done",
+    "step": "compile-exponential-decay-mechanical",
+    "tool_versions": {}
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "882c37ea05203fdf9fdd87c3e2bd37a5c271f3cfa5d0a69f1aaebdf26cc215b7"
+      },
+      "name": "gen/xsc/out/exponential-decay/mechanical/program.yaml"
+    },
+    {
+      "digest": {
+        "sha256": "1138dbb3ffbe90c0a7c41c0ad083b91d1108e02622d25626dbb35ea1518b6219"
+      },
+      "name": "gen/xsc/out/exponential-decay/mechanical/result.json"
+    },
+    {
+      "digest": {
+        "sha256": "54b60d503ecdc6ff79bd65272cd9695b3fef3e17709f698d1dc6155b90d7153d"
+      },
+      "name": "records/20261106T184603Z_P12.1_compile-exponential-decay-mechanical.json"
+    }
+  ]
+}

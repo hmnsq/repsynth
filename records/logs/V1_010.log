@@ -1,0 +1,11 @@
+
+
+
+bwm: PASS words=76 refusals={'register r16': True, 'immediate past its field': True, 'misaligned branch': True} failures=[] 
+twm: PASS words=84 refusals={'register r16': True, 'immediate past its field': True, 'misaligned branch': True} failures=[] 
+ROUND TRIP HOLDS
+assemble bwm/vectors: exit 0 
+assemble bwm/cms03_decay: exit 0 
+assemble bwm/cms03_oscillator: exit 0 
+assemble twm/vectors: exit 0 
+record records/20261106T033153Z_P7.3_asm.json

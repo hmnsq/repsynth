@@ -20,3 +20,17 @@ Measured on the cloud build machine used for this iteration. It is NOT the refer
 | Container storage | overlayfs at /var/lib/docker, 2 images | docker info, docker system df |
 | RD4 | awaiting the author's run on the reference unit | settle_rd4 |
 
+## not-reference-unit
+
+Measured on a machine whose processor is not the reference unit's. It does not settle RD4.
+
+| Quantity | Value | Source |
+|---|---|---|
+| Memory (MemTotal) | 16867418112 bytes (15.71 GiB) | /proc/meminfo |
+| Memory available | 16173363200 bytes | /proc/meminfo |
+| Processors | 4 reported, 4 usable | os.cpu_count, sched_getaffinity |
+| Processor model | Intel(R) Xeon(R) Processor @ 2.10GHz | /proc/cpuinfo |
+| Free disk at the work tree | 8340488192 bytes (7.77 GiB) | statvfs |
+| Container storage | not established: docker info failed at ,  images | docker info, docker system df |
+| RD4 | awaiting the author's run on the reference unit | settle_rd4 |
+

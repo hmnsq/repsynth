@@ -596,12 +596,23 @@ def cmd_names(args) -> int:
             lr = ls_remote(f"{o}/{name}")
             out.append({"name": name, "org": o, "command": lr["command"], "exit_code": lr["exit_code"],
                         "exists_publicly": lr["found"], "finding": lr["finding"]})
-    collisions = [f"{x['org']}/{x['name']}" for x in out if x["exists_publicly"]]
+    existing = [f"{x['org']}/{x['name']}" for x in out if x["exists_publicly"]]
     inv = estate_inventory(_load_register())
     in_estate = [r for r in inv["repos"] if r.split("/", 1)[1].lower() in PROPOSED_NAMES]
-    collisions += [r for r in in_estate if r not in collisions]
+    existing += [r for r in in_estate if r not in existing]
+    # A repository that already holds this project's own seed (the author seeded it with zseed, whose seed.json
+    # names the same project and repository) is the project's home, not a collision.
+    own_seeds, collisions = [], []
+    for slug in existing:
+        seed = _remote_seed_manifest(slug)
+        if seed and seed.get("repo") == slug and seed.get("name") == slug.split("/", 1)[1]:
+            own_seeds.append({"repo": slug, "seed_name": seed.get("name"), "artifact": seed.get("artifact"),
+                              "commit": seed.get("_commit")})
+        else:
+            collisions.append(slug)
     res = {"_notice": NOTICE + " SPDX-License-Identifier: CC0-1.0", "generator": f"repsynth.lanes.intake {VERSION}",
            "proposed": PROPOSED_NAMES, "orgs": ALL_ORGS, "checks": out, "collisions": collisions,
+           "own_seeds": own_seeds,
            "estate_list_matches": in_estate, "estate_list_source": inv.get("source"),
            "limit": "git ls-remote answers alike for an absent and a private repository; with a GitHub CLI login "
                     "handed in, private repositories the login can see are also detected."}
@@ -610,9 +621,31 @@ def cmd_names(args) -> int:
     _write_json(REPORTS / "asset_register.json", reg)
     rec = record("P0.2", "names", "python3 -m repsynth intake names", 0 if not collisions else 1,
                        started_utc=started, outputs=[REPORTS / "asset_register.json"],
-                       results={"collisions": collisions, "checks": len(out)}, state="wired_unproven")
-    print(json.dumps({"record": str(rec), "collisions": collisions}, indent=2))
+                       results={"collisions": collisions, "own_seeds": own_seeds, "checks": len(out)}, state="wired_unproven")
+    print(json.dumps({"record": str(rec), "collisions": collisions, "own_seeds": own_seeds}, indent=2))
     return 0 if not collisions else 1
+
+
+def _remote_seed_manifest(slug: str) -> dict | None:
+    """Read seed.json at the head of a public repository with a blob-less shallow clone in .cache (read only)."""
+    d = CACHE / "seedcheck" / slug.replace("/", "__")
+    if d.exists():
+        shutil.rmtree(d)
+    d.parent.mkdir(parents=True, exist_ok=True)
+    c = run_cmd(["git", "clone", "-q", "--depth", "1", "--filter=blob:none", "--no-checkout", f"https://github.com/{slug}", str(d)],
+                timeout=300)
+    if c["exit_code"] != 0:
+        return None
+    show = run_cmd(["git", "-C", str(d), "show", "HEAD:seed.json"], timeout=120)
+    head = run_cmd(["git", "-C", str(d), "rev-parse", "HEAD"], timeout=60)
+    if show["exit_code"] != 0:
+        return None
+    try:
+        m = json.loads(show["stdout"])
+    except ValueError:
+        return None
+    m["_commit"] = head["stdout"].strip()
+    return m
 
 
 def _grep_tree(tree: Path, term: str, limit: int = 40) -> dict:

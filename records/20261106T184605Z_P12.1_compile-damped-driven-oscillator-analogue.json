@@ -1,0 +1,20 @@
+{
+  "command": "repsynth compile damped-driven-oscillator --substrate analogue",
+  "exit_code": 0,
+  "finished_utc": "2026-11-06T18:46:05Z",
+  "image_digests": {},
+  "inputs": {},
+  "notes": "",
+  "outputs": {},
+  "packet": "P12.1",
+  "results": {
+    "class": "Not realisable under stated constraints",
+    "constraint": "der(v) = -2*zeta*omega*v - omega^2*x + F*cos(omega_d*t): a sum or a constant term needs a differential or a reference source, outside this compiler's first class",
+    "model": "damped-driven-oscillator",
+    "substrate": "analogue"
+  },
+  "started_utc": "2026-11-06T18:46:05Z",
+  "state": "done",
+  "step": "compile-damped-driven-oscillator-analogue",
+  "tool_versions": {}
+}

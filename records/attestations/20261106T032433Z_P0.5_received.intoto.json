@@ -1,0 +1,48 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "python3 -m repsynth intake received",
+    "exit_code": 0,
+    "finished_utc": "2026-11-06T03:24:33Z",
+    "image_digests": {},
+    "inputs": {},
+    "packet": "P0.5",
+    "started_utc": "2026-11-06T03:24:33Z",
+    "state": "wired_unproven",
+    "step": "received",
+    "tool_versions": {}
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "ee56343ba7b3f224e7b9e0eabf8fe1be00cb7d2bf0fe57e1c0d29ce13b873e12"
+      },
+      "name": "sources/package_0.3.0_test/SHA256SUMS"
+    },
+    {
+      "digest": {
+        "sha256": "3e4ec95cdecd2638cbe9a137e86db851c8caa46ce05777e471c25e0fa1c2ed5f"
+      },
+      "name": "sources/package_0.3.0_test/invisible_report.json"
+    },
+    {
+      "digest": {
+        "sha256": "d051919de00f6cc68dd1680f182970138594bed7c9a1ae4ee984f8f935dd605f"
+      },
+      "name": "sources/package_0.3.0_test/invisible_report.md"
+    },
+    {
+      "digest": {
+        "sha256": "47c485fad5d72bc0358bdff20b2b037da2b7a49f07f75846fd3fb6386f47de9d"
+      },
+      "name": "sources/received_search.json"
+    },
+    {
+      "digest": {
+        "sha256": "18c05a8d7020eb17cce7f35a137c816d099ac453f9bb0dcd8a278e84a75050b2"
+      },
+      "name": "records/20261106T032433Z_P0.5_received.json"
+    }
+  ]
+}

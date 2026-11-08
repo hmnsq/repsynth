@@ -1,5 +1,8 @@
+# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
 .cache/
 __pycache__/
 *.pyc
 out/
 containers/extra-ca/*.crt
+build/
+*.egg-info/

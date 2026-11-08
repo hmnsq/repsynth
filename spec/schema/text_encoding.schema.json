@@ -1,0 +1,35 @@
+{
+  "_notice": "© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC0-1.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hmnsq.github.io/repsynth/schema/text_encoding.schema.json",
+  "title": "repsynth text encoding specification (family text_encoding, WP-A1)",
+  "description": "A text encoding given as a mapping table supplied by the author: every listed character has one code, every code at most one character. The tools regenerate each text layer (glibc charmap and locale, compiler character sets, console font and keymap, firmware text-mode font) from it.",
+  "type": "object",
+  "required": ["identity", "encoding"],
+  "properties": {
+    "_notice": {"type": "string"},
+    "identity": {
+      "type": "object",
+      "required": ["id", "version", "family", "title"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "version": {"type": "string"},
+        "family": {"const": "text_encoding"},
+        "title": {"type": "string"},
+        "charset_name": {"type": "string", "pattern": "^[A-Z][A-Z0-9_-]*$", "description": "The name glibc and iconv use for the encoding"}
+      }
+    },
+    "encoding": {
+      "type": "object",
+      "required": ["code_width_bits", "mapping"],
+      "properties": {
+        "code_width_bits": {"enum": [7, 8, 16]},
+        "base": {"type": "string", "description": "Optional base table the mapping overrides: identity_ascii, identity_latin1, or none"},
+        "mapping": {"type": "string", "description": "Path (relative to the specification) of a CSV file: code_point,code (hexadecimal, U+XXXX or 0xNN). Rows override the base."},
+        "unmapped": {"enum": ["reject", "substitute"], "default": "reject"},
+        "substitute_code": {"type": "string"}
+      }
+    },
+    "provenance": {"type": "object"}
+  }
+}

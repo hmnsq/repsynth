@@ -1,3 +1,4 @@
+<!-- © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. -->
 # What is still missing
 
 1 languages. Each line says in how many languages it is missing.

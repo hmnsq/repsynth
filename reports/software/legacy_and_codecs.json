@@ -1,0 +1,156 @@
+{
+  "legacy": {
+    "apcisr_native": {
+      "ok": true,
+      "clone_unchanged": true,
+      "before": {
+        "commit": "cf614ff2dd8da9e23f2f98c49686640e2ec2e181",
+        "tree": "c3f5dfa69d513c3f9afa0351a573731fcf41c3af",
+        "status_clean": true
+      },
+      "after": {
+        "commit": "cf614ff2dd8da9e23f2f98c49686640e2ec2e181",
+        "tree": "c3f5dfa69d513c3f9afa0351a573731fcf41c3af",
+        "status_clean": true
+      },
+      "outputs": {
+        "acii2csr": "/home/user/build/repsynth/.cache/script/derived/_legacy_apcisr/native/APCISR/acii2csr",
+        "libapcisr.a": "/home/user/build/repsynth/.cache/script/derived/_legacy_apcisr/native/APCISR/libapcisr.a",
+        "acii2csr.o": "/home/user/build/repsynth/.cache/script/derived/_legacy_apcisr/native/APCISR/acii2csr.o",
+        "apcisr_probe": "/home/user/build/repsynth/.cache/script/derived/_legacy_apcisr/native/apcisr_probe"
+      }
+    },
+    "apcisr_wasm": {
+      "ok": true,
+      "clone_unchanged": true,
+      "before": {
+        "commit": "cf614ff2dd8da9e23f2f98c49686640e2ec2e181",
+        "tree": "c3f5dfa69d513c3f9afa0351a573731fcf41c3af",
+        "status_clean": true
+      },
+      "after": {
+        "commit": "cf614ff2dd8da9e23f2f98c49686640e2ec2e181",
+        "tree": "c3f5dfa69d513c3f9afa0351a573731fcf41c3af",
+        "status_clean": true
+      },
+      "outputs": {
+        "acii2csr.wasm": "/home/user/build/repsynth/.cache/script/derived/_legacy_apcisr/wasm/APCISR/acii2csr.wasm"
+      }
+    },
+    "romenagri": {
+      "ok": true,
+      "clone_unchanged": true,
+      "before": {
+        "commit": "cf614ff2dd8da9e23f2f98c49686640e2ec2e181",
+        "tree": "c3f5dfa69d513c3f9afa0351a573731fcf41c3af",
+        "status_clean": true
+      },
+      "after": {
+        "commit": "cf614ff2dd8da9e23f2f98c49686640e2ec2e181",
+        "tree": "c3f5dfa69d513c3f9afa0351a573731fcf41c3af",
+        "status_clean": true
+      },
+      "outputs": {
+        "uni2acii": "/home/user/build/repsynth/.cache/script/derived/_romenagri/Romenagri/uni2acii"
+      }
+    }
+  },
+  "codecs": {
+    "alfox": {
+      "cases": 3,
+      "python": true,
+      "native": true,
+      "wasm": true,
+      "javascript": true,
+      "ok": true
+    },
+    "anahiero": {
+      "cases": 3,
+      "python": true,
+      "native": true,
+      "wasm": true,
+      "javascript": true,
+      "ok": true
+    },
+    "ayeun": {
+      "cases": 3,
+      "python": true,
+      "native": true,
+      "wasm": true,
+      "javascript": true,
+      "ok": true
+    },
+    "bangla": {
+      "cases": 3,
+      "python": true,
+      "native": true,
+      "wasm": true,
+      "javascript": true,
+      "ok": true
+    },
+    "genes": {
+      "cases": 3,
+      "python": true,
+      "native": true,
+      "wasm": true,
+      "javascript": true,
+      "ok": true
+    },
+    "hands": {
+      "cases": 3,
+      "python": true,
+      "native": true,
+      "wasm": true,
+      "javascript": true,
+      "ok": true
+    },
+    "hiero": {
+      "cases": 3,
+      "python": true,
+      "native": true,
+      "wasm": true,
+      "javascript": true,
+      "ok": true
+    },
+    "indus": {
+      "cases": 3,
+      "python": true,
+      "native": true,
+      "wasm": true,
+      "javascript": true,
+      "ok": true
+    },
+    "saga": {
+      "cases": 3,
+      "python": true,
+      "native": true,
+      "wasm": true,
+      "javascript": true,
+      "ok": true
+    },
+    "sarega": {
+      "cases": 3,
+      "python": true,
+      "native": true,
+      "wasm": true,
+      "javascript": true,
+      "ok": true
+    },
+    "telugu": {
+      "cases": 3,
+      "python": true,
+      "native": true,
+      "wasm": true,
+      "javascript": true,
+      "ok": true
+    },
+    "toy": {
+      "cases": 3,
+      "python": true,
+      "native": true,
+      "wasm": true,
+      "javascript": true,
+      "ok": true
+    }
+  }
+}

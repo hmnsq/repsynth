@@ -51,38 +51,60 @@ def run_iteration(iteration=None, milestone=None, native=False, resume=True, roo
     log = root / "records" / "logs"
     log.mkdir(parents=True, exist_ok=True)
     host_root = os.environ.get("REPSYNTH_HOST_ROOT", str(root))
-    failures = 0
+    from .resources import check_budget, heavy_lock, is_heavy, report_free_disk, run_measured
+    import contextlib
+    print(report_free_disk(root), flush=True)
+    # PRF-02: report every step's need against the free disk up front, before anything runs
+    plan = []
+    for i, (container, cmd) in enumerate(steps, 1):
+        skey = f"{iteration}:{_key(i, container, cmd)}"
+        plan.append(check_budget(skey, root))
+    short = [(i, b) for i, b in enumerate(plan, 1) if not b["fits"]]
+    print(f"budget: {len(steps) - len(short)} of {len(steps)} steps fit now" +
+          ("" if not short else "; " + "; ".join(f"step {i} {b['why']} ({b['basis']})" for i, b in short)), flush=True)
+    failures = skipped = 0
     for i, (container, cmd) in enumerate(steps, 1):
         k = _key(i, container, cmd)
+        skey = f"{iteration}:{k}"
         marker = sdir / f"{i:03d}_{k}.done"
         remaining = len(steps) - i
         if resume and marker.exists():
             print(f"[{i}/{len(steps)}] already done, skipped: {cmd}", flush=True)
             continue
+        b = check_budget(skey, root)   # rechecked: earlier steps change the free disk
+        if not b["fits"]:
+            skipped += 1
+            print(f"[{i}/{len(steps)}] NOT RUN: {b['why']} ({b['basis']}): {cmd}", flush=True)
+            write_record(f"run-{iteration}", f"step{i:03d}", cmd, -1, started_utc=utc_now(),
+                         results={"step_key": skey, "container": container, "native": native, "budget": b},
+                         state="not_built", notes="Not run: the disk budget check of PRF-02 refused it.")
+            continue
         print(f"[{i}/{len(steps)}] running ({remaining} after this) in {'this machine' if native else container}: {cmd}", flush=True)
+        lf = log / f"{iteration}_{i:03d}.log"
+        cidfile = None
         if native:
             full = ["bash", "-c", cmd]
         else:
-            full = ["docker", "run", "--rm", "-v", f"{host_root}:/work", "-w", "/work",
+            cidfile = root / ".cache" / "run" / f"{iteration}_{i:03d}.cid"
+            cidfile.unlink(missing_ok=True)
+            full = ["docker", "run", "--rm", "--cidfile", str(cidfile), "-v", f"{host_root}:/work", "-w", "/work",
                     "-v", "/var/run/docker.sock:/var/run/docker.sock", "-e", f"REPSYNTH_HOST_ROOT={host_root}",
                     container, "bash", "-c", cmd]
-        t0, s0 = utc_now(), time.time()
-        lf = log / f"{iteration}_{i:03d}.log"
-        with open(lf, "w", encoding="utf-8") as fh:
-            p = subprocess.Popen(full, cwd=root, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-            for line in p.stdout:
-                print("    " + line, end="", flush=True)
-                fh.write(line)
-            rc = p.wait()
-        dt = time.time() - s0
+        t0 = utc_now()
+        heavy = is_heavy(container, cmd, root)
+        with (heavy_lock(root) if heavy else contextlib.nullcontext()):
+            rc, res = run_measured(full, root, lf, echo=lambda m: print(m, flush=True), root=root, cidfile=cidfile)
         write_record(f"run-{iteration}", f"step{i:03d}", " ".join(shlex.quote(x) for x in full), rc, started_utc=t0,
-                     outputs=[lf], results={"seconds": round(dt, 1), "container": container, "native": native},
-                     state="done" if rc == 0 else "failed")
-        print(f"[{i}/{len(steps)}] exit {rc} in {dt:.0f} s", flush=True)
+                     outputs=[lf], results={"step_key": skey, "container": container, "native": native, "heavy": heavy,
+                                            "budget": b},
+                     state="done" if rc == 0 else "failed", resources=res)
+        print(f"[{i}/{len(steps)}] exit {rc} in {res['wall_time_s']:.0f} s, peak memory {res['peak_memory_mb']:.0f} MB, "
+              f"peak disk {res['peak_disk_mb']:.0f} MB", flush=True)
         if rc == 0:
             marker.write_text(cmd + "\n")
         else:
             failures += 1   # lanes are independent: a failed step is reported and the run carries on
     subprocess.run([os.sys.executable, "-m", "repsynth", "report"], cwd=root)
-    print(f"iteration {iteration}: {len(steps)} steps, {failures} failed. See RESUME.md and records/.")
-    return 1 if failures else 0
+    print(f"iteration {iteration}: {len(steps)} steps, {failures} failed, {skipped} not run for disk. "
+          "See RESUME.md and records/.")
+    return 1 if failures or skipped else 0

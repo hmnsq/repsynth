@@ -1,0 +1,15 @@
+# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
+# SPDX-License-Identifier: GPL-3.0-or-later
+# repsynth-gnu (MRD 9.7): building binutils 2.47 (and GCC from a pinned release for the patch path, P4.10) with the
+# generated opcode entries, extension registration and gas tests (ISA-08). Sources and build trees stay in the
+# run folder (.cache/binutils-*), never in the image.
+ARG BASE=mirror.gcr.io/library/ubuntu:24.04
+FROM ${BASE}
+ENV DEBIAN_FRONTEND=noninteractive PIP_BREAK_SYSTEM_PACKAGES=1
+COPY extra-ca/ /usr/local/share/ca-certificates/extra/
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      python3 python3-pip git make ca-certificates build-essential texinfo bison flex dejagnu \
+      libgmp-dev libmpfr-dev libmpc-dev libisl-dev zlib1g-dev xz-utils file \
+    && rm -rf /var/lib/apt/lists/* && rm -f /usr/local/share/ca-certificates/extra/README.md && update-ca-certificates
+RUN pip3 install --no-cache-dir --cert /etc/ssl/certs/ca-certificates.crt jsonschema==4.23.0 pyyaml==6.0.2 cffi==1.17.1
+WORKDIR /work

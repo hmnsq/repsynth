@@ -1,0 +1,64 @@
+{
+  "command": "python3 -m repsynth isb asm",
+  "exit_code": 0,
+  "finished_utc": "2026-11-06T03:31:53Z",
+  "image_digests": {},
+  "inputs": {
+    "spec/reps/machine/bwm.yaml": "5307c4d6e4b62981d4f3a53a666dca49ad80725066e038c14ed0ebc0d7915abc",
+    "spec/reps/machine/twm.yaml": "a1813e3c0c51ef9b497b4b10dfefd170971e01f3f3210bb3e6b1fb21b99ce4e6"
+  },
+  "notes": "",
+  "outputs": {
+    ".cache/isb/images/bwm/cms03_decay.bin": "e233c4d0beeafac90b45779a5ff63b43939e29e8869b8df1ffda5d978283da74",
+    ".cache/isb/images/bwm/cms03_oscillator.bin": "68043ed0146421c705ea36d2602a7b25a1d02c3eb37712a9826a513ec95f4bab",
+    ".cache/isb/images/bwm/vectors.asm": "fb3778fb8eacd411b8315dbb49b5dd2228b6cf19c2adc690a5e954f24f108593",
+    ".cache/isb/images/bwm/vectors.bin": "c2438b6001c18421be1f93cc41302efb54882d20f95aca92ca6502a75b2573e5",
+    ".cache/isb/images/twm/vectors.asm": "6aa733754743bd97e19c215568fa41c4f2e581d7f1b2fd30e93fc421a8382a45",
+    ".cache/isb/images/twm/vectors.bin": "3d1c3a79b055096e2f54e91a46ea3d12a32f1c7da3f9d0eb5febfe15cff19642",
+    "gen/isb/targets/bwm/bwm.cpu.asm": "bef971960bf2fa801e8ea82047b1dfb0e5fd2078bf0777eaade98fb5df5140e7",
+    "gen/isb/targets/twm/twm.cpu.asm": "020c95fd1f50655d84cd82de72af46d13d2e18c74ead0f510af144c56925e829"
+  },
+  "packet": "P7.3",
+  "results": {
+    "conformance/runners/isb/asm_roundtrip.py": {
+      "exit_code": 0,
+      "tail": "bwm: PASS words=76 refusals={'register r16': True, 'immediate past its field': True, 'misaligned branch': True} failures=[] \ntwm: PASS words=84 refusals={'register r16': True, 'immediate past its field': True, 'misaligned branch': True} failures=[] \nROUND TRIP HOLDS\n"
+    },
+    "gen/isb/gen_asm.py": {
+      "exit_code": 0,
+      "tail": ""
+    },
+    "gen/isb/gen_image.py": {
+      "exit_code": 0,
+      "tail": ""
+    },
+    "gen/isb/gen_workloads.py": {
+      "exit_code": 0,
+      "tail": ""
+    },
+    "images": {
+      "bwm/cms03_decay": {
+        "exit_code": 0,
+        "out": ""
+      },
+      "bwm/cms03_oscillator": {
+        "exit_code": 0,
+        "out": ""
+      },
+      "bwm/vectors": {
+        "exit_code": 0,
+        "out": ""
+      },
+      "twm/vectors": {
+        "exit_code": 0,
+        "out": ""
+      }
+    }
+  },
+  "started_utc": "2026-11-06T03:31:51Z",
+  "state": "done",
+  "step": "asm",
+  "tool_versions": {
+    "customasm": "customasm v0.14.2 (x86_64-unknown-linux-gnu)"
+  }
+}

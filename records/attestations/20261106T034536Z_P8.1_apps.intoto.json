@@ -1,0 +1,38 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "python3 -m repsynth apps /home/user/build/repsynth/apps/sensor-fusion.yaml",
+    "exit_code": 1,
+    "finished_utc": "2026-11-06T03:45:36Z",
+    "image_digests": {},
+    "inputs": {
+      "apps/sensor-fusion.yaml": "78b49cbbeb6f5c0190606fbc437869c2d68c9c4d0f92a80181644914383be549"
+    },
+    "packet": "P8.1",
+    "started_utc": "2026-11-06T03:45:35Z",
+    "state": "failed",
+    "step": "apps",
+    "tool_versions": {}
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "fcf6e3c174a9241bac7205580e3de35759b5bb335d7a7ff8f269106bf7c4e779"
+      },
+      "name": "reports/apps/sensor-fusion.json"
+    },
+    {
+      "digest": {
+        "sha256": "6dc9cb4cb7a8c5e31c8dd3a6f943e1f464a28e201d7062766d851f894d8a11db"
+      },
+      "name": "reports/apps/sensor-fusion.md"
+    },
+    {
+      "digest": {
+        "sha256": "a7173dc314512b6ad5fcbdcd2f5b5cdf8bf156ba7e23ed2627cbab9795f5b7bc"
+      },
+      "name": "records/20261106T034536Z_P8.1_apps.json"
+    }
+  ]
+}

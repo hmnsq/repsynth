@@ -1,0 +1,36 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "python3 -m repsynth intake verify",
+    "exit_code": 0,
+    "finished_utc": "2026-11-06T03:44:06Z",
+    "image_digests": {},
+    "inputs": {},
+    "packet": "P0.2",
+    "started_utc": "2026-11-06T03:43:56Z",
+    "state": "wired_unproven",
+    "step": "verify",
+    "tool_versions": {}
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "6fd15c37f590978b1e43e14b4330bfa2cf95dd226247cd9753cf029d2d3f34bd"
+      },
+      "name": "reports/asset_register.json"
+    },
+    {
+      "digest": {
+        "sha256": "b4ab8c85413f03afa02aee0624c7154e04139b180fb8556701806adc7d5aa500"
+      },
+      "name": "reports/asset_register.md"
+    },
+    {
+      "digest": {
+        "sha256": "102825f8f9cd92c10ddcff0529c855c3f4c9773a4faa9322b52c2488cadb8e8a"
+      },
+      "name": "records/20261106T034406Z_P0.2_verify.json"
+    }
+  ]
+}

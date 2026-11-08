@@ -4,6 +4,8 @@
 
 Dynamic instructions per operation in QEMU user mode (patched v10.2.4, insn plugin). Emulator counts, not hardware speed. The binary column is the binary_integer reference function on the base ISA (the performance baseline, NUM-06); balanced ternary and packed decimal are shown beside it.
 
+Each figure is the dynamic instruction count of one loop iteration (operand loads, the operation, accumulate and compare), so the extension column includes that fixed loop body.
+
 Promotion rule (working value): base/extension ratio >= 2.0 on both profiles, every count verified against the vectors and reproduced on rerun.
 
 | Operation | Profile | Binary baseline (ref, base ISA) | Base ISA, reference function | Extension | Ratio |

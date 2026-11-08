@@ -1,0 +1,7 @@
+{
+  "packet": "P0.1",
+  "state": "wired_unproven",
+  "evidence": [],
+  "summary": "Code complete; acceptance not run in the completion round. containers/Dockerfile.repsynth-{base,cross,qemu,gnu,os,hdl,isb} cover MRD 9.7 (repsynth-script is the script lane's); repsynth doctor times itself, lists every container with its image digest and reports sizes against free disk before building (PRF-05). repsynth-base was built on 4 November. Acceptance: repsynth doctor --build.",
+  "blocked_by": []
+}

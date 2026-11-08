@@ -1,0 +1,43 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "python3 -m repsynth oracles run apcisr",
+    "exit_code": 0,
+    "finished_utc": "2026-11-06T03:44:40Z",
+    "image_digests": {},
+    "inputs": {},
+    "packet": "P0.3",
+    "started_utc": "2026-11-06T03:44:39Z",
+    "state": "wired_unproven",
+    "step": "oracle_apcisr",
+    "tool_versions": {
+      "awk": "GNU Awk 5.2.1, API 3.2, PMA Avon 8-g1, (GNU MPFR 4.2.1, GNU MP 6.3.0)",
+      "bash": "GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)",
+      "flex": "flex 2.6.4",
+      "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "make": "GNU Make 4.3",
+      "python": "3.13.18"
+    }
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "f73eda8ad1114bd1503e8807213fc7f50ba56c614a38eef7ef986f6e09d08849"
+      },
+      "name": "reports/oracles/apcisr.json"
+    },
+    {
+      "digest": {
+        "sha256": "d57238bb2d9c8baac4af7291cde5b5dae54aa07c8b93c6b9845d8f44ecf4bcb8"
+      },
+      "name": "reports/oracles/apcisr.md"
+    },
+    {
+      "digest": {
+        "sha256": "b5ab1211a677cf92d4dc0afaa86657ec11365b402cd7d7b3a2d3f3785fabcfd4"
+      },
+      "name": "records/20261106T034440Z_P0.3_oracle_apcisr.json"
+    }
+  ]
+}

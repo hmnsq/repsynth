@@ -1,0 +1,43 @@
+{
+  "command": "bash -c 'python3 -m repsynth isb selftest'",
+  "exit_code": 1,
+  "finished_utc": "2026-11-06T03:44:39Z",
+  "image_digests": {},
+  "inputs": {},
+  "notes": "",
+  "outputs": {
+    "records/logs/V1_011.log": "c4e09dac723f06c171216866b527f9f41e49f9a9c6bf3b32dce85a8559c6aa35"
+  },
+  "packet": "run-V1",
+  "resources": {
+    "disk_delta_mb": 0.0,
+    "disk_free_after_mb": 7748.2,
+    "disk_free_before_mb": 7748.2,
+    "memory_scope": "process tree",
+    "method": "memory: sum of resident set sizes of the step's process tree sampled from /proc every 0.5 s, and the largest child's ru_maxrss; disk: peak growth of used space on the file system holding the repository (statvfs), which includes any other writer on that file system",
+    "peak_disk_mb": 0.8,
+    "peak_memory_mb": 250.1,
+    "samples": 36,
+    "wall_time_s": 17.38
+  },
+  "results": {
+    "budget": {
+      "basis": "recorded peak",
+      "budget_mb": 8192.0,
+      "fits": true,
+      "free_mb": 7748.2,
+      "need_mb": 0.8,
+      "reserve_mb": 1024.0,
+      "step_key": "V1:49b58dd63c53ec37",
+      "why": ""
+    },
+    "container": "repsynth-isb",
+    "heavy": true,
+    "native": true,
+    "step_key": "V1:49b58dd63c53ec37"
+  },
+  "started_utc": "2026-11-06T03:44:22Z",
+  "state": "failed",
+  "step": "step011",
+  "tool_versions": {}
+}

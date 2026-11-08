@@ -1,0 +1,30 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "bash -c 'python3 -m repsynth isb spec'",
+    "exit_code": 0,
+    "finished_utc": "2026-11-06T03:31:50Z",
+    "image_digests": {},
+    "inputs": {},
+    "packet": "run-V1",
+    "started_utc": "2026-11-06T03:31:45Z",
+    "state": "done",
+    "step": "step009",
+    "tool_versions": {}
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "34c55c12dd800616425255643704d834f57132b7694b26323a279c5366a0454e"
+      },
+      "name": "records/logs/V1_009.log"
+    },
+    {
+      "digest": {
+        "sha256": "aaa6c71fc318615f9e0199c4ead1b6e68015dd20fb4f4f1a916815f37e6d8950"
+      },
+      "name": "records/20261106T033150Z_run-V1_step009.json"
+    }
+  ]
+}

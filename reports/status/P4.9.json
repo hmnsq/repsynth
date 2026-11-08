@@ -1,0 +1,9 @@
+{
+  "packet": "P4.9",
+  "state": "wired_unproven",
+  "evidence": [
+    "repsynth/lanes/hindawi.py"
+  ],
+  "summary": "Code complete; acceptance not run in the completion round. Acceptance: python3 -m repsynth hindawi.",
+  "blocked_by": []
+}

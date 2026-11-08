@@ -21,6 +21,7 @@ SPECS = {
     "packed_decimal": {"path": "spec/reps/numeric/packed_decimal.yaml", "oracle": PD},
 }
 VECTOR_FORMAT = 1
+VECTORS_GENERATOR = "repsynth.vectors 0.3.0"   # the generator's own version (GEN-03); changes only when it does
 
 
 def spec_of(sid: str, root: Path = ROOT) -> dict:
@@ -154,7 +155,7 @@ def vector_lines(sid: str, spec: dict, op: dict, digits: int, ref) -> list[str]:
         f"# op: {op['name']}",
         f"# width: {digits} ({rb}-bit register)",
         f"# fields: {fields}",
-        f"# generator: repsynth.vectors {__version__}",
+        f"# generator: {VECTORS_GENERATOR}",
         f"# cases: {len(rows)}",
     ]
     return head + rows

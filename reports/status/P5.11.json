@@ -1,0 +1,7 @@
+{
+  "packet": "P5.11",
+  "state": "wired_unproven",
+  "evidence": [],
+  "summary": "Code complete; acceptance not run in the completion round. baseline() in repsynth/lanes/hdl.py: the binary workloads on the Verilated open core with cycle counts, and synthesis figures. Acceptance: repsynth hdl baseline.",
+  "blocked_by": []
+}

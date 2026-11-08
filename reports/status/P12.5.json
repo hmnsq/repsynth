@@ -1,0 +1,12 @@
+{
+  "packet": "P12.5",
+  "state": "done",
+  "evidence": [
+    "records/20261106T184603Z_P12.1_compile-harmonic-oscillator-mechanical.json",
+    "records/20261106T184603Z_P12.1_compile-harmonic-oscillator-analogue.json",
+    "records/20261106T184603Z_P12.1_compile-harmonic-oscillator-digital.json",
+    "records/20261106T184605Z_P12.1_compile-harmonic-oscillator-quantum.json"
+  ],
+  "summary": "D10: the harmonic oscillator runs on the mechanical, analogue, digital and quantum substrates, each with its class: mechanical Supported; analogue Supported with restrictions; digital Supported with restrictions; quantum Approximate",
+  "blocked_by": []
+}

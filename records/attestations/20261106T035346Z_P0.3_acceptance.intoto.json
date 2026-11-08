@@ -1,0 +1,24 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "repsynth oracles run all",
+    "exit_code": 1,
+    "finished_utc": "2026-11-06T03:53:46Z",
+    "image_digests": {},
+    "inputs": {},
+    "packet": "P0.3",
+    "started_utc": "2026-11-06T03:44:39Z",
+    "state": "failed",
+    "step": "acceptance",
+    "tool_versions": {}
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "ed24dfeb9c7835d36ae8659769e25db934b858285177f11cf7e1a2574de45e9d"
+      },
+      "name": "records/20261106T035346Z_P0.3_acceptance.json"
+    }
+  ]
+}

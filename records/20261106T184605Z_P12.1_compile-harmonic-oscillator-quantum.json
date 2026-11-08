@@ -1,0 +1,28 @@
+{
+  "command": "repsynth compile harmonic-oscillator --substrate quantum",
+  "exit_code": 0,
+  "finished_utc": "2026-11-06T18:46:05Z",
+  "image_digests": {},
+  "inputs": {},
+  "notes": "",
+  "outputs": {
+    "gen/xsc/out/harmonic-oscillator/quantum/result.json": "41088defc618ec3156751419a0d1c94d52f51d629f648fdd357cc1007a89eccf"
+  },
+  "packet": "P12.1",
+  "results": {
+    "class": "Approximate",
+    "error": 4.2722228754676905e-07,
+    "model": "harmonic-oscillator",
+    "program": "Hamiltonian omega a^dag a, coherent initial state",
+    "scale_factors": {
+      "levels": 40,
+      "omega": 2.0
+    },
+    "substrate": "quantum",
+    "tool": "qutip 5.3.1"
+  },
+  "started_utc": "2026-11-06T18:46:03Z",
+  "state": "done",
+  "step": "compile-harmonic-oscillator-quantum",
+  "tool_versions": {}
+}

@@ -1,0 +1,30 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "bash -c 'python3 -m repsynth.acceptance P4.13'",
+    "exit_code": 1,
+    "finished_utc": "2026-11-06T03:29:49Z",
+    "image_digests": {},
+    "inputs": {},
+    "packet": "run-V1",
+    "started_utc": "2026-11-06T03:29:49Z",
+    "state": "failed",
+    "step": "step006",
+    "tool_versions": {}
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "154ac0c43f47c673f7254446398d716343dff3eff9995c6457c80533d051c2e5"
+      },
+      "name": "records/logs/V1_006.log"
+    },
+    {
+      "digest": {
+        "sha256": "ab5f9a9e0d36deed8f4a467ad0fb4473ead96ebe77b9951eaa094e3eb0decdae"
+      },
+      "name": "records/20261106T032949Z_run-V1_step006.json"
+    }
+  ]
+}

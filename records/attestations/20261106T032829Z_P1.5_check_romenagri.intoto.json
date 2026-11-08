@@ -1,0 +1,26 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "python3 -m repsynth oracles check romenagri",
+    "exit_code": 0,
+    "finished_utc": "2026-11-06T03:28:29Z",
+    "image_digests": {},
+    "inputs": {
+      "spec/reps/transliteration/romenagri_devanagari.yaml": "e0b75b131bf41b6af51f67cccbf02b8b43144891395652578099d0c93cf28493"
+    },
+    "packet": "P1.5",
+    "started_utc": "2026-11-06T03:28:28Z",
+    "state": "done",
+    "step": "check_romenagri",
+    "tool_versions": {}
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "a3cc935c93458b65a74daf1ef4eddb6741546a8d43fb27dae45788de8fd7f509"
+      },
+      "name": "records/20261106T032829Z_P1.5_check_romenagri.json"
+    }
+  ]
+}

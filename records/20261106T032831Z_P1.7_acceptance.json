@@ -1,0 +1,20 @@
+{
+  "command": "repsynth oracles check ayehandsum",
+  "exit_code": 0,
+  "finished_utc": "2026-11-06T03:28:31Z",
+  "image_digests": {},
+  "inputs": {},
+  "notes": "",
+  "outputs": {},
+  "packet": "P1.7",
+  "results": {
+    "oracles check ayehandsum": {
+      "exit": 0,
+      "tail": "{\n  \"record\": \"/home/user/build/repsynth/records/20261106T032831Z_P1.7_check_ayehandsum.json\",\n  \"ok\": true,\n  \"checked\": 36,\n  \"mismatches\": 0,\n  \"planted_refused\": true,\n  \"spec_check_exit\": 0,\n  \"spec_check\": \"VALID /home/user/build/repsynth/spec/reps/numeric/ayehandsum.yaml\"\n}\n"
+    }
+  },
+  "started_utc": "2026-11-06T03:28:30Z",
+  "state": "done",
+  "step": "acceptance",
+  "tool_versions": {}
+}

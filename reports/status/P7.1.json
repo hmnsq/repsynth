@@ -1,0 +1,7 @@
+{
+  "packet": "P7.1",
+  "state": "done",
+  "evidence": [],
+  "summary": "The word machine family and its binary and balanced ternary instances validate, and their reference functions pass their properties (repsynth isb spec).",
+  "blocked_by": []
+}

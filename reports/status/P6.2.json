@@ -1,0 +1,9 @@
+{
+  "packet": "P6.2",
+  "state": "done",
+  "evidence": [
+    "records/20261106T185640Z_P6.2_refs.json"
+  ],
+  "summary": "Versions and hashes of 41 UCD files, CLDR, ICU, HarfBuzz, 204 Noto faces and the APCISR clone recorded in reports/scripts/refs.json.",
+  "blocked_by": []
+}

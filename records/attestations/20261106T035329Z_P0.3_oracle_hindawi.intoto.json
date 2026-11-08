@@ -1,0 +1,43 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "python3 -m repsynth oracles run hindawi",
+    "exit_code": 1,
+    "finished_utc": "2026-11-06T03:53:29Z",
+    "image_digests": {},
+    "inputs": {},
+    "packet": "P0.3",
+    "started_utc": "2026-11-06T03:52:17Z",
+    "state": "wired_unproven",
+    "step": "oracle_hindawi",
+    "tool_versions": {
+      "awk": "GNU Awk 5.2.1, API 3.2, PMA Avon 8-g1, (GNU MPFR 4.2.1, GNU MP 6.3.0)",
+      "bash": "GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)",
+      "flex": "flex 2.6.4",
+      "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "make": "GNU Make 4.3",
+      "python": "3.13.18"
+    }
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "20313924efbbea6a1d2b0334255d24065767994021db9722f2af50ce9954fd5b"
+      },
+      "name": "reports/oracles/hindawi.json"
+    },
+    {
+      "digest": {
+        "sha256": "9eb8bae9ab2891f8f3f6187a5465e09a459c80dd8ab60d597602bc1cd3399e5e"
+      },
+      "name": "reports/oracles/hindawi.md"
+    },
+    {
+      "digest": {
+        "sha256": "fa6dbaf9af1b54a9cf1a149f4a1b0ec991e699c06fe39d160f5907980193a483"
+      },
+      "name": "records/20261106T035329Z_P0.3_oracle_hindawi.json"
+    }
+  ]
+}

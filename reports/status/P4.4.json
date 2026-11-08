@@ -1,0 +1,9 @@
+{
+  "packet": "P4.4",
+  "state": "done",
+  "evidence": [
+    "records/20261106T032901Z_P4.4_acceptance.json"
+  ],
+  "summary": "Every candidate has measured dynamic instruction counts, base ISA against extension; only candidates with recorded benefit are promoted.",
+  "blocked_by": []
+}

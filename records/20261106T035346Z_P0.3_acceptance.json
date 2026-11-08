@@ -1,0 +1,20 @@
+{
+  "command": "repsynth oracles run all",
+  "exit_code": 1,
+  "finished_utc": "2026-11-06T03:53:46Z",
+  "image_digests": {},
+  "inputs": {},
+  "notes": "",
+  "outputs": {},
+  "packet": "P0.3",
+  "results": {
+    "oracles run all": {
+      "exit": 1,
+      "tail": "nchanged\": {\n    \"hindawiai/chintamani\": true\n  }\n}\n{\n  \"record\": \"/home/user/build/repsynth/records/20261106T035217Z_P0.3_oracle_ayehandsum.json\",\n  \"steps\": {\n    \"activate_and_test\": 0,\n    \"encode_decode_samples\": 0,\n    \"test_all\": 0\n  },\n  \"clones_unchanged\": {\n    \"ayehandsum/ayehandsum\": true,\n    \"ayevdi/ayevdi\": true\n  }\n}\n{\n  \"record\": \"/home/user/build/repsynth/records/20261106T035329Z_P0.3_oracle_hindawi.json\",\n  \"steps\": {\n    \"install\": 0,\n    \"doctor\": 0,\n    \"test\": 1,\n    \"chintamani_others\": 0,\n    \"shaili_round_trip\": 0\n  },\n  \"clones_unchanged\": {\n    \"hindawiai/hindawi2026.10\": true\n  }\n}\n{\n  \"record\": \"/home/user/build/repsynth/records/20261106T035346Z_P0.3_oracle_romenagri.json\",\n  \"steps\": {\n    \"make_all\": 0,\n    \"run_all\": 0\n  },\n  \"clones_unchanged\": {\n    \"project-ilm/romenagri2026.10\": true\n  }\n}\napcisr: make_all: exit 0\napcisr: render_test_aci: exit 0\nayehandsum: activate_and_test: exit 0\nayehandsum: encode_decode_samples: exit 0\nayehandsum: test_all: exit 0\nhindawi: install: exit 0\nhindawi: doctor: exit 0\nhindawi: test: exit 1\nhindawi: chintamani_others: exit 0\nhindawi: shaili_round_trip: exit 0\nromenagri: make_all: exit 0\nromenagri: run_all: exit 0\n"
+    }
+  },
+  "started_utc": "2026-11-06T03:44:39Z",
+  "state": "failed",
+  "step": "acceptance",
+  "tool_versions": {}
+}

@@ -1,0 +1,32 @@
+_notice: "© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC0-1.0"
+# The first application specification (P8.1). It follows the example received on 6 November
+# (origin/received-2026-11-06: applications/example_app_spec.yaml, "Low-latency sensor fusion"), with its kernel
+# written out so the harness can measure it: three readings weighted, summed with a bias, and compared with a
+# threshold, per sample.
+identity:
+  id: sensor-fusion
+  version: 0.1.0
+  title: Low-latency sensor fusion
+  description: Weighted fusion of three integer sensor readings with a threshold decision, one sample per unit of work.
+needs:
+  representations: [binary_integer, balanced_ternary]
+  profiles: [RV32IMAC, RV64GC]
+  latency:
+    max_instructions_per_unit: 200
+    profiles: [RV32IMAC]
+    unit: one sample
+kernel:
+  description: fused = 3 s1 + 5 s2 - 2 s3 + 7; flag = sign(fused - 1000)
+  inputs: [s1, s2, s3]
+  input_range: {min: -1000, max: 1000}
+  constants: {w1: 3, w2: 5, w3: -2, bias: 7, threshold: 1000}
+  seed: 20261106
+  steps:
+    - {out: p1, op: mul, args: [s1, w1]}
+    - {out: p2, op: mul, args: [s2, w2]}
+    - {out: p3, op: mul, args: [s3, w3]}
+    - {out: t1, op: add, args: [p1, p2]}
+    - {out: t2, op: add, args: [t1, p3]}
+    - {out: fused, op: add, args: [t2, bias]}
+    - {out: flag, op: cmp, args: [fused, threshold]}
+  outputs: [fused, flag]

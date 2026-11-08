@@ -1,0 +1,30 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "repsynth compile harmonic-oscillator --substrate quantum",
+    "exit_code": 0,
+    "finished_utc": "2026-11-06T18:46:05Z",
+    "image_digests": {},
+    "inputs": {},
+    "packet": "P12.1",
+    "started_utc": "2026-11-06T18:46:03Z",
+    "state": "done",
+    "step": "compile-harmonic-oscillator-quantum",
+    "tool_versions": {}
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "41088defc618ec3156751419a0d1c94d52f51d629f648fdd357cc1007a89eccf"
+      },
+      "name": "gen/xsc/out/harmonic-oscillator/quantum/result.json"
+    },
+    {
+      "digest": {
+        "sha256": "bf4fef5972e28ae7f11e2a63995352cd64e81ee653e378fba730a7cb1ad7c5a5"
+      },
+      "name": "records/20261106T184605Z_P12.1_compile-harmonic-oscillator-quantum.json"
+    }
+  ]
+}

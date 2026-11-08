@@ -1,0 +1,17 @@
+{
+  "command": "python3 -m repsynth script refs",
+  "exit_code": 0,
+  "finished_utc": "2026-11-06T18:56:40Z",
+  "image_digests": {},
+  "inputs": {},
+  "notes": "",
+  "outputs": {
+    "reports/scripts/refs.json": "6d0d488e3ff05837becc8cf320252282195d040b1fb5367bd7e7a653ec827323"
+  },
+  "packet": "P6.2",
+  "results": {},
+  "started_utc": "2026-11-06T18:56:30Z",
+  "state": "done",
+  "step": "refs",
+  "tool_versions": {}
+}

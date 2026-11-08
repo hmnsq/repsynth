@@ -1,0 +1,24 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "repsynth compile damped-driven-oscillator --substrate mechanical",
+    "exit_code": 0,
+    "finished_utc": "2026-11-06T18:46:05Z",
+    "image_digests": {},
+    "inputs": {},
+    "packet": "P12.1",
+    "started_utc": "2026-11-06T18:46:05Z",
+    "state": "done",
+    "step": "compile-damped-driven-oscillator-mechanical",
+    "tool_versions": {}
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "2d86d13ce277003f653c397967406736ad1fcdc88c786bdfe1cac5ef78f3dcb4"
+      },
+      "name": "records/20261106T184605Z_P12.1_compile-damped-driven-oscillator-mechanical.json"
+    }
+  ]
+}

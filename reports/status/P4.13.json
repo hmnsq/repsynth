@@ -1,0 +1,9 @@
+{
+  "packet": "P4.13",
+  "state": "done",
+  "evidence": [
+    "records/20261106T034422Z_P4.13_acceptance.json"
+  ],
+  "summary": "Embench-IoT kernels and the CMS-03 fixed-point programs on RV32 and RV64 reproduce their dynamic instruction counts exactly on rerun.",
+  "blocked_by": []
+}

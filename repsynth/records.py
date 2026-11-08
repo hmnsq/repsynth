@@ -8,7 +8,23 @@ import json
 import os
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+def _find_root() -> Path:
+    """The repository tree the harness works on (CLI-06: an installed command works on a checkout).
+    REPSYNTH_ROOT if set; else the source tree this package sits in; else the nearest folder upward from the
+    current directory holding plan/packets.csv and spec/schema."""
+    env = os.environ.get("REPSYNTH_ROOT")
+    if env:
+        return Path(env).resolve()
+    here = Path(__file__).resolve().parent.parent
+    if (here / "plan" / "packets.csv").exists() and (here / "spec" / "schema").is_dir():
+        return here
+    for d in [Path.cwd().resolve(), *Path.cwd().resolve().parents]:
+        if (d / "plan" / "packets.csv").exists() and (d / "spec" / "schema").is_dir():
+            return d
+    return here
+
+
+ROOT = _find_root()
 STATES = ("done", "wired_unproven", "not_built", "failed")
 
 
@@ -41,7 +57,8 @@ def hash_paths(paths) -> dict:
 
 def write_record(packet: str, step: str, command: str, exit_code: int, *, started_utc: str,
                  inputs=(), outputs=(), tool_versions=None, image_digests=None, results=None,
-                 state: str = "wired_unproven", notes: str = "", root: Path = ROOT) -> Path:
+                 state: str = "wired_unproven", notes: str = "", root: Path = ROOT,
+                 resources: dict | None = None) -> Path:
     if state not in STATES:
         raise ValueError(f"state must be one of {STATES}, got {state!r}")
     rec = {
@@ -51,6 +68,8 @@ def write_record(packet: str, step: str, command: str, exit_code: int, *, starte
         "tool_versions": tool_versions or {}, "image_digests": image_digests or {},
         "results": results or {}, "state": state, "notes": notes,
     }
+    if resources is not None:
+        rec["resources"] = resources   # PRF-01
     d = root / "records"
     d.mkdir(parents=True, exist_ok=True)
     stamp = rec["finished_utc"].replace("-", "").replace(":", "")

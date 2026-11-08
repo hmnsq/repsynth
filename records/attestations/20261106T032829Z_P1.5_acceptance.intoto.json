@@ -1,0 +1,24 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "repsynth oracles check romenagri",
+    "exit_code": 0,
+    "finished_utc": "2026-11-06T03:28:29Z",
+    "image_digests": {},
+    "inputs": {},
+    "packet": "P1.5",
+    "started_utc": "2026-11-06T03:28:28Z",
+    "state": "done",
+    "step": "acceptance",
+    "tool_versions": {}
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "c08d0a7f66f53d55eb917efa7b655deca271caf725dc92c28478751e8eb86d29"
+      },
+      "name": "records/20261106T032829Z_P1.5_acceptance.json"
+    }
+  ]
+}

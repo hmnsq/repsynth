@@ -1,0 +1,10 @@
+{
+ "picorv32_commit": "ef203c2b0a3fb793280f5114941416c425c5b461",
+ "results": 216,
+ "expected": 216,
+ "mismatches": 0,
+ "first_mismatch": null,
+ "cycles": 5834,
+ "sim_exit": 0,
+ "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)"
+}

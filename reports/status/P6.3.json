@@ -1,0 +1,9 @@
+{
+  "packet": "P6.3",
+  "state": "wired_unproven",
+  "evidence": [
+    "records/20261106T185647Z_P6.3_build.json"
+  ],
+  "summary": "Code complete. Devanagari built natively and in WebAssembly and its generated tables reproduce APCISR's own exactly (dump identical); the other eight working-set scripts are not yet run. Acceptance: python3 -m repsynth script build.",
+  "blocked_by": []
+}

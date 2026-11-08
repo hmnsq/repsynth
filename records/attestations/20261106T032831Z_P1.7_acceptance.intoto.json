@@ -1,0 +1,24 @@
+{
+  "_type": "https://in-toto.io/Statement/v1",
+  "predicate": {
+    "command": "repsynth oracles check ayehandsum",
+    "exit_code": 0,
+    "finished_utc": "2026-11-06T03:28:31Z",
+    "image_digests": {},
+    "inputs": {},
+    "packet": "P1.7",
+    "started_utc": "2026-11-06T03:28:30Z",
+    "state": "done",
+    "step": "acceptance",
+    "tool_versions": {}
+  },
+  "predicateType": "https://hmnsq.github.io/repsynth/run-record/v1",
+  "subject": [
+    {
+      "digest": {
+        "sha256": "33350d4f2d3e7b5be9faf0a5486e0ecf89482df5521a00c216d2dbe5ee76bdae"
+      },
+      "name": "records/20261106T032831Z_P1.7_acceptance.json"
+    }
+  ]
+}
