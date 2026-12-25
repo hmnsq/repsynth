@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 # repsynth-cross (MRD 9.7): distribution packages of the RISC-V GNU cross toolchains and of QEMU's user and
 # system emulators: the zero-patch lane (ISA-07) and the binary baseline (P4.13). Upstream: ubuntu:24.04.
 # Versions recorded by the lanes: riscv64-unknown-elf-gcc 13.2.0 with picolibc 1.8.6, riscv64-linux-gnu-gcc 13.3.0.

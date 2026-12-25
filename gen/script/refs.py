@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """Where the pinned script references live (P6.2), and their versions and hashes.
 
 On a build machine the Ubuntu 24.04 packages are fetched with `apt-get download` and unpacked under

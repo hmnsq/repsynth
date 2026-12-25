@@ -1,4 +1,4 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC0-1.0
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0
 # Resource budget (PRF-02, GLB-02). Working values; a change is recorded with its reason.
 disk_budget_gb: 8.0          # PRF-02 working value: the working set of one run
 disk_reserve_gb: 1.0         # always left free: records, logs and the system need it

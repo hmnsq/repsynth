@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://hmnsq.github.io/repsynth/spec/schema/application.schema.json",
   "title": "repsynth application specification (APP-01, P8.1)",
-  "$comment": "© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC0-1.0",
+  "$comment": "Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0",
   "type": "object",
   "required": ["identity", "needs", "kernel"],
   "additionalProperties": false,

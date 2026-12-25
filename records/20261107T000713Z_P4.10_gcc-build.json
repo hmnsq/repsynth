@@ -10,7 +10,7 @@
   "results": {
     "exit_code": 2,
     "failed": "make -j3 all-gcc",
-    "log": "/home/user/build/repsynth/.cache/toolchain/gcc-build.log",
+    "log": "<REPO_ROOT>/.cache/toolchain/gcc-build.log",
     "ok": false
   },
   "started_utc": "2026-11-06T23:56:54Z",

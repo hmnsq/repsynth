@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """Resources (PRF-01, PRF-02, PRF-05, GLB-02).
 
 PRF-01: every run step is measured: wall time, peak resident memory of the whole process tree (sampled from
@@ -180,7 +180,8 @@ def recorded_peak_disk_mb(step_key: str, root: Path = ROOT) -> float | None:
         except (OSError, ValueError):
             continue
         r = d.get("resources") or {}
-        if d.get("results", {}).get("step_key") == step_key and "peak_disk_mb" in r:
+        res = d.get("results")
+        if isinstance(res, dict) and res.get("step_key") == step_key and "peak_disk_mb" in r:
             best = max(best or 0.0, float(r["peak_disk_mb"]))
     return best
 

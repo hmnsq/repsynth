@@ -1,4 +1,4 @@
-/* © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
+/* Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
  * SPDX-License-Identifier: MIT
  * G4 unit test (written, not run): timer_arm against a fake CLINT array, devintr against fake cause values.
  * Build on the host: gcc -I. -DFAKE tests/os/xv6/test_timer_devintr.c -o test_timer_devintr && ./test_timer_devintr

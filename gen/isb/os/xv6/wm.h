@@ -1,8 +1,10 @@
-/* © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
+/* Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
  * SPDX-License-Identifier: MIT
  * RC4: replacement for xv6-riscv's kernel/riscv.h on a word machine with the RC2 privileged extension (draft).
  * It keeps xv6's function names, so the portable kernel code is unchanged. xv6-riscv runs its kernel in S mode;
  * the extension has M and U only, so every S-mode register name maps to the M-mode CSR of the extension. */
+/* Traces: MRD WMS-04 | Design: DES-OS-XV6-013
+   Tested by: tests/isb/test_xv6_kernel_c.py */
 #ifndef WM_H
 #define WM_H
 #ifndef __ASSEMBLER__

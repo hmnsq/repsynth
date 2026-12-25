@@ -1,4 +1,4 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC-BY-SA-4.0
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0
 produced:
 - spec/reps/numeric/balanced_ternary.yaml with both encodings (pair active, planes beside it)
 - spec/ref/balanced_ternary/balanced_ternary.{c,h} (restricted C11) and the generated bt_codec.h

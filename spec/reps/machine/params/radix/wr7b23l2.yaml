@@ -1,0 +1,14 @@
+_notice: 'Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0'
+# What this file is: wr7b23 on a host of 2-bit limbs (DES-REPR-105; MRD REP-02, REP-03): the digit (3 bits) is WIDER
+# than the limb, so each digit spans 2 limbs of its own: 46 limbs. The definition is wr7b23's; only the host differs.
+id: wr7b23l2
+parameters:
+  numeric: positional
+  radix: 7
+  digits: 23
+  alphabet: balanced
+  interpretation: positional
+  storage_encoding: residue
+  address_bits: 64
+  limb_bits: 2
+  title: "Balanced septenary word machine of 23 digits on 2-bit limbs"

@@ -1,8 +1,8 @@
-<!-- © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<!-- Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0 -->
 
 # Oracle run: romenagri
 
-© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
+Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
 
 Repository project-ilm/romenagri2026.10 at commit e9d762804feb0159c6739f242378d58286dbd3f0 (tree 0405b06bbeb0486fd16e0b86853525ce0bff75f3), exported with git archive and run in .cache/oracles/romenagri/work/. Driver: README.md 'Checking it'; tests/run_all.sh.
 
@@ -20,7 +20,7 @@ Clones unchanged after the run: project-ilm/romenagri2026.10: True.
 Standard output, last lines:
 
 ```
-make: Entering directory '/home/user/build/repsynth/.cache/oracles/romenagri/work/Romenagri'
+make: Entering directory '<REPO_ROOT>/.cache/oracles/romenagri/work/Romenagri'
 gcc -Wall -Wno-unused -o rmn2acii.o -c rmn2acii.c
 gcc -Wall -Wno-unused -o acii2rmn.o -c acii2rmn.c
 gcc -Wall -Wno-unused -o acii2hin.o -c acii2hin.c
@@ -42,7 +42,7 @@ gcc -Wall -Wno-unused -o main.o -c main.c
 gcc -o testme main.o -lrmnagri -L ./
 gcc -Wall -Wno-unused -o acii2uni acii2uni.c
 gcc -Wall -Wno-unused -o uni2acii uni2acii.c
-make: Leaving directory '/home/user/build/repsynth/.cache/oracles/romenagri/work/Romenagri'
+make: Leaving directory '<REPO_ROOT>/.cache/oracles/romenagri/work/Romenagri'
 ```
 
 Standard error, last lines:
@@ -97,7 +97,7 @@ Standard output, last lines:
   recipes                PASS
   limitations            PASS
   doc_tables_in_sync     PASS
-  logs: /home/user/build/repsynth/.cache/oracles/romenagri/scratch/rmn_build/logs
+  logs: <REPO_ROOT>/.cache/oracles/romenagri/scratch/rmn_build/logs
 ```
 
 Standard error, last lines:

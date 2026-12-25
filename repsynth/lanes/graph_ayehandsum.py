@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """AyeHandSum codec generators as nodes of the dependency graph (DEP-01 to DEP-03; P2.2, DEP-05 change (a)).
 
 One node per pinned alphabet: it reads /identity/id, /identity/version and /encoding/alphabets/<i> through the
@@ -33,8 +33,10 @@ def nodes(root: Path = ROOT):
     out = []
     for i, a in alphabets(root):
         nid = f"ayehandsum:{a}"
-        out.append(Node(nid, "ayehandsum", codec.reads_for(i), [GEN_FILE, LANE_FILE], codec.outputs(a),
-                        ["python3", "-m", "repsynth", "gen-one", nid], kind="software"))
+        outs = codec.outputs(a)
+        out.append(Node(nid, "ayehandsum", codec.reads_for(i), [GEN_FILE, LANE_FILE], outs,
+                        ["python3", "-m", "repsynth", "gen-one", nid], kind="software",
+                        edges=[("implements", o, f"ayehandsum#/encoding/alphabets/{i}") for o in outs]))
     return out
 
 

@@ -1,0 +1,3 @@
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0
+# check<TAB>path<TAB>reason. Every entry was inspected by hand; the scan reports allowed hits and still fails on any other.
+cache	origin/received-2026-11-06/subcore_specs_SUB-CMS.tar.gz!/subcore/tools/__pycache__/validate_specs.cpython-310.pyc	received artefact pinned byte for byte in origin/received-2026-11-06/SHA256SUMS (retrieve, do not reconstruct); strings checked 2026-12-09: no absolute path, no address

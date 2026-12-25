@@ -1,0 +1,18 @@
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this file is: an instruction encoding of the word-machine family (C-ENCODING, AD-15 to AD-17): the family's
+# instruction set laid down in fixed 40-bit words. It exists to prove that no generator fixes the instruction width:
+# 40 bits are five bytes, so the program counter's step is 5 and is not a power of two.
+# What goes in it: the class of the encoding, its width, its byte order and the bit range [high, low] of every field
+# of every format. What must not: opcodes or instructions; the instruction set is the family's and is not repeated.
+id: fixed40
+class: fixed
+word_bits: 40
+byte_order: little
+instruction_set: family
+formats:
+  R: {op: [39, 34], rd: [33, 30], ra: [29, 26], rb: [25, 22], zero: [21, 0]}
+  U: {op: [39, 34], rd: [33, 30], ra: [29, 26], zero: [25, 0]}
+  I: {op: [39, 34], rd: [33, 30], ra: [29, 26], imm: [25, 0, signed]}
+  B: {op: [39, 34], ra: [33, 30], rb: [29, 26], imm: [25, 0, signed]}
+  J: {op: [39, 34], rd: [33, 30], imm: [29, 0, signed]}

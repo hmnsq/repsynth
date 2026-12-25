@@ -1,7 +1,7 @@
-<!-- © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<!-- Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0 -->
 # Architectural spine and component designs: repsynth programme, round 3
 
-© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
+Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
 
 The MRD (01_MRD_repsynth_v0.3.0) governs. This spine broadens its architecture (MRD section 9) to the whole stack the
 author has set out: representation to silicon to first login in one's own language, with the existing ecosystem

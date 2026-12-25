@@ -1,5 +1,5 @@
 {
-  "_notice": "© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC0-1.0",
+  "_notice": "Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0",
   "purpose": "P4.6 derived build of xv6-riscv: the Tier A test programs as user programs, and room in the file system for the vector files",
   "copy": [
     {"from": "gen/insn/out/balanced_ternary", "to": "user/xaye/balanced_ternary", "pattern": "**/*"},

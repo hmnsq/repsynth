@@ -67,7 +67,7 @@
   "packet": "P4.3",
   "results": {
     "xayebt/rv32/off": {
-      "command_pattern": "/home/user/build/repsynth/.cache/qemu-patched/qemu-riscv32 -cpu rv32,x-xayebt=off /home/user/build/repsynth/.cache/tiera/bin/test_xayebt.rv32 --one OP",
+      "command_pattern": "<REPO_ROOT>/.cache/qemu-patched/qemu-riscv32 -cpu rv32,x-xayebt=off <REPO_ROOT>/.cache/tiera/bin/test_xayebt.rv32 --one OP",
       "per_op": {
         "add": {
           "off_exit": -4,
@@ -117,7 +117,7 @@
       }
     },
     "xayebt/rv32/on": {
-      "command": "/home/user/build/repsynth/.cache/qemu-patched/qemu-riscv32 -cpu rv32,x-xayebt=on /home/user/build/repsynth/.cache/tiera/bin/test_xayebt.rv32 /home/user/build/repsynth/conformance/vectors/balanced_ternary/neg.16.vec /home/user/build/repsynth/conformance/vectors/balanced_ternary/add.16.vec /home/user/build/repsynth/conformance/vectors/balanced_ternary/sub.16.vec /home/user/build/repsynth/conformance/vectors/balanced_ternary/mul.16.vec /home/user/build/repsynth/conformance/vectors/balanced_ternary/cmp.16.vec /home/user/build/repsynth/conformance/vectors/balanced_ternary/shl.16.vec /home/user/build/repsynth/conformance/vectors/balanced_ternary/shr.16.vec /home/user/build/repsynth/conformance/vectors/balanced_ternary/from_int.16.vec /home/user/build/repsynth/conformance/vectors/balanced_ternary/to_int.16.vec",
+      "command": "<REPO_ROOT>/.cache/qemu-patched/qemu-riscv32 -cpu rv32,x-xayebt=on <REPO_ROOT>/.cache/tiera/bin/test_xayebt.rv32 <REPO_ROOT>/conformance/vectors/balanced_ternary/neg.16.vec <REPO_ROOT>/conformance/vectors/balanced_ternary/add.16.vec <REPO_ROOT>/conformance/vectors/balanced_ternary/sub.16.vec <REPO_ROOT>/conformance/vectors/balanced_ternary/mul.16.vec <REPO_ROOT>/conformance/vectors/balanced_ternary/cmp.16.vec <REPO_ROOT>/conformance/vectors/balanced_ternary/shl.16.vec <REPO_ROOT>/conformance/vectors/balanced_ternary/shr.16.vec <REPO_ROOT>/conformance/vectors/balanced_ternary/from_int.16.vec <REPO_ROOT>/conformance/vectors/balanced_ternary/to_int.16.vec",
       "exit": 0,
       "summary": [
         "PASS neg.16 cases 4111 mismatches 0",
@@ -133,7 +133,7 @@
       ]
     },
     "xayebt/rv64/off": {
-      "command_pattern": "/home/user/build/repsynth/.cache/qemu-patched/qemu-riscv64 -cpu rv64,x-xayebt=off /home/user/build/repsynth/.cache/tiera/bin/test_xayebt.rv64 --one OP",
+      "command_pattern": "<REPO_ROOT>/.cache/qemu-patched/qemu-riscv64 -cpu rv64,x-xayebt=off <REPO_ROOT>/.cache/tiera/bin/test_xayebt.rv64 --one OP",
       "per_op": {
         "add": {
           "off_exit": -4,
@@ -183,7 +183,7 @@
       }
     },
     "xayebt/rv64/on": {
-      "command": "/home/user/build/repsynth/.cache/qemu-patched/qemu-riscv64 -cpu rv64,x-xayebt=on /home/user/build/repsynth/.cache/tiera/bin/test_xayebt.rv64 /home/user/build/repsynth/conformance/vectors/balanced_ternary/neg.32.vec /home/user/build/repsynth/conformance/vectors/balanced_ternary/add.32.vec /home/user/build/repsynth/conformance/vectors/balanced_ternary/sub.32.vec /home/user/build/repsynth/conformance/vectors/balanced_ternary/mul.32.vec /home/user/build/repsynth/conformance/vectors/balanced_ternary/cmp.32.vec /home/user/build/repsynth/conformance/vectors/balanced_ternary/shl.32.vec /home/user/build/repsynth/conformance/vectors/balanced_ternary/shr.32.vec /home/user/build/repsynth/conformance/vectors/balanced_ternary/from_int.32.vec /home/user/build/repsynth/conformance/vectors/balanced_ternary/to_int.32.vec",
+      "command": "<REPO_ROOT>/.cache/qemu-patched/qemu-riscv64 -cpu rv64,x-xayebt=on <REPO_ROOT>/.cache/tiera/bin/test_xayebt.rv64 <REPO_ROOT>/conformance/vectors/balanced_ternary/neg.32.vec <REPO_ROOT>/conformance/vectors/balanced_ternary/add.32.vec <REPO_ROOT>/conformance/vectors/balanced_ternary/sub.32.vec <REPO_ROOT>/conformance/vectors/balanced_ternary/mul.32.vec <REPO_ROOT>/conformance/vectors/balanced_ternary/cmp.32.vec <REPO_ROOT>/conformance/vectors/balanced_ternary/shl.32.vec <REPO_ROOT>/conformance/vectors/balanced_ternary/shr.32.vec <REPO_ROOT>/conformance/vectors/balanced_ternary/from_int.32.vec <REPO_ROOT>/conformance/vectors/balanced_ternary/to_int.32.vec",
       "exit": 0,
       "summary": [
         "PASS neg.32 cases 4111 mismatches 0",
@@ -199,7 +199,7 @@
       ]
     },
     "xayepd/rv32/off": {
-      "command_pattern": "/home/user/build/repsynth/.cache/qemu-patched/qemu-riscv32 -cpu rv32,x-xayepd=off /home/user/build/repsynth/.cache/tiera/bin/test_xayepd.rv32 --one OP",
+      "command_pattern": "<REPO_ROOT>/.cache/qemu-patched/qemu-riscv32 -cpu rv32,x-xayepd=off <REPO_ROOT>/.cache/tiera/bin/test_xayepd.rv32 --one OP",
       "per_op": {
         "add": {
           "off_exit": -4,
@@ -239,7 +239,7 @@
       }
     },
     "xayepd/rv32/on": {
-      "command": "/home/user/build/repsynth/.cache/qemu-patched/qemu-riscv32 -cpu rv32,x-xayepd=on /home/user/build/repsynth/.cache/tiera/bin/test_xayepd.rv32 /home/user/build/repsynth/conformance/vectors/packed_decimal/neg.7.vec /home/user/build/repsynth/conformance/vectors/packed_decimal/add.7.vec /home/user/build/repsynth/conformance/vectors/packed_decimal/sub.7.vec /home/user/build/repsynth/conformance/vectors/packed_decimal/mul.7.vec /home/user/build/repsynth/conformance/vectors/packed_decimal/cmp.7.vec /home/user/build/repsynth/conformance/vectors/packed_decimal/from_int.7.vec /home/user/build/repsynth/conformance/vectors/packed_decimal/to_int.7.vec",
+      "command": "<REPO_ROOT>/.cache/qemu-patched/qemu-riscv32 -cpu rv32,x-xayepd=on <REPO_ROOT>/.cache/tiera/bin/test_xayepd.rv32 <REPO_ROOT>/conformance/vectors/packed_decimal/neg.7.vec <REPO_ROOT>/conformance/vectors/packed_decimal/add.7.vec <REPO_ROOT>/conformance/vectors/packed_decimal/sub.7.vec <REPO_ROOT>/conformance/vectors/packed_decimal/mul.7.vec <REPO_ROOT>/conformance/vectors/packed_decimal/cmp.7.vec <REPO_ROOT>/conformance/vectors/packed_decimal/from_int.7.vec <REPO_ROOT>/conformance/vectors/packed_decimal/to_int.7.vec",
       "exit": 0,
       "summary": [
         "PASS neg.7 cases 4107 mismatches 0",
@@ -253,7 +253,7 @@
       ]
     },
     "xayepd/rv64/off": {
-      "command_pattern": "/home/user/build/repsynth/.cache/qemu-patched/qemu-riscv64 -cpu rv64,x-xayepd=off /home/user/build/repsynth/.cache/tiera/bin/test_xayepd.rv64 --one OP",
+      "command_pattern": "<REPO_ROOT>/.cache/qemu-patched/qemu-riscv64 -cpu rv64,x-xayepd=off <REPO_ROOT>/.cache/tiera/bin/test_xayepd.rv64 --one OP",
       "per_op": {
         "add": {
           "off_exit": -4,
@@ -293,7 +293,7 @@
       }
     },
     "xayepd/rv64/on": {
-      "command": "/home/user/build/repsynth/.cache/qemu-patched/qemu-riscv64 -cpu rv64,x-xayepd=on /home/user/build/repsynth/.cache/tiera/bin/test_xayepd.rv64 /home/user/build/repsynth/conformance/vectors/packed_decimal/neg.15.vec /home/user/build/repsynth/conformance/vectors/packed_decimal/add.15.vec /home/user/build/repsynth/conformance/vectors/packed_decimal/sub.15.vec /home/user/build/repsynth/conformance/vectors/packed_decimal/mul.15.vec /home/user/build/repsynth/conformance/vectors/packed_decimal/cmp.15.vec /home/user/build/repsynth/conformance/vectors/packed_decimal/from_int.15.vec /home/user/build/repsynth/conformance/vectors/packed_decimal/to_int.15.vec",
+      "command": "<REPO_ROOT>/.cache/qemu-patched/qemu-riscv64 -cpu rv64,x-xayepd=on <REPO_ROOT>/.cache/tiera/bin/test_xayepd.rv64 <REPO_ROOT>/conformance/vectors/packed_decimal/neg.15.vec <REPO_ROOT>/conformance/vectors/packed_decimal/add.15.vec <REPO_ROOT>/conformance/vectors/packed_decimal/sub.15.vec <REPO_ROOT>/conformance/vectors/packed_decimal/mul.15.vec <REPO_ROOT>/conformance/vectors/packed_decimal/cmp.15.vec <REPO_ROOT>/conformance/vectors/packed_decimal/from_int.15.vec <REPO_ROOT>/conformance/vectors/packed_decimal/to_int.15.vec",
       "exit": 0,
       "summary": [
         "PASS neg.15 cases 4107 mismatches 0",

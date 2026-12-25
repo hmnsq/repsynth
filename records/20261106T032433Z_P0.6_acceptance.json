@@ -10,7 +10,7 @@
   "results": {
     "intake host": {
       "exit": 0,
-      "tail": "{\n  \"host_profile\": \"/home/user/build/repsynth/reports/host.not-reference-unit.json\",\n  \"record\": \"/home/user/build/repsynth/records/20261106T032433Z_P0.6_host_not-reference-unit.json\",\n  \"rd4\": {\n    \"state\": \"awaiting the author's run on the reference unit\",\n    \"measured_here_gib\": 15.71,\n    \"machine\": \"not-reference-unit\",\n    \"note\": \"This figure is the machine the run happened on, not the reference unit; it does not settle RD4.\"\n  }\n}\n"
+      "tail": "{\n  \"host_profile\": \"<REPO_ROOT>/reports/host.not-reference-unit.json\",\n  \"record\": \"<REPO_ROOT>/records/20261106T032433Z_P0.6_host_not-reference-unit.json\",\n  \"rd4\": {\n    \"state\": \"awaiting the author's run on the reference unit\",\n    \"measured_here_gib\": 15.71,\n    \"machine\": \"not-reference-unit\",\n    \"note\": \"This figure is the machine the run happened on, not the reference unit; it does not settle RD4.\"\n  }\n}\n"
     }
   },
   "started_utc": "2026-11-06T03:24:32Z",

@@ -1,14 +1,51 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
-"""Syntax-only check of the generated binutils port of one word machine against binutils 2.47's real headers.
-The header insertions the generator specifies are applied to copies; nothing is compiled to an object or run."""
-import json, re, shutil, subprocess, sys
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
+"""What this file is: the syntax-only check of the generated binutils port of one word machine against the real
+headers of the pinned binutils 2.47. The header insertions the generator specifies are applied to copies; nothing is
+compiled to an object or run.
+
+How: the pinned tree comes from tools/upstream.py and is never written to. The headers binutils generates (bfd.h,
+the config.h of bfd, opcodes and gas) come from a configure of that tree for a target it already knows (riscv64-elf),
+made once in the lint folder; only bfd.h is made, nothing is compiled.
+
+Changed in phase 5 (E19, DES-PRC-STATIC-113): every path was absolute in the earlier container (<HOST_PATH>) and
+the trees were local copies; now the source is the pin and the folders are derived from this file's place.
+What must not go in it: any write into the pinned tree; any absolute path of one machine.
+Usage: python3 -I tools/binutils_syntax.py <machine>      (REPSYNTH_LINT overrides the lint folder, .cache/lint)
+Traces: MRD PRC-06 | Design: DES-PRC-STATIC-113
+Tested by: tests/tools/test_upstream.py::test_scripts_read_pins
+"""
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
 from pathlib import Path
+
 m = sys.argv[1]
-R = Path("/home/user/build/repsynth"); C = R / ".cache"; SRC = C / "binutils-derived"; BLD = C / "binutils-build"
+R = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(R / "tools"))
+import upstream  # found from this file's place, after the path is set
+SRC = upstream.tree("binutils")
+LINT = Path(os.environ.get("REPSYNTH_LINT", R / ".cache" / "lint"))
+BLD = LINT / "binutils-build"
 OUT = R / "gen/isb/binutils/out" / m
-B = C / f"lint/bu-{m}"
-shutil.rmtree(B, ignore_errors=True)
+B = LINT / f"bu-{m}"
+if not (BLD / "bfd/bfd.h").exists():
+    # the generated headers, once: configure for a target the pinned tree knows, configure the three directories,
+    # make bfd.h; a failure is reported with its log and stops the check
+    BLD.mkdir(parents=True, exist_ok=True)
+    for cmd in ([str(SRC / "configure"), "--target=riscv64-elf", "--disable-nls", "--disable-werror", "--disable-gdb",
+                 "--disable-gdbserver", "--disable-sim", "--disable-gprofng"],
+                ["make", "configure-bfd", "configure-opcodes", "configure-gas"],
+                ["make", "-C", "bfd", "bfd.h"]):
+        r = subprocess.run(cmd, cwd=BLD, capture_output=True, text=True, check=False)
+        (BLD / "prepare.log").open("a").write("$ " + " ".join(cmd) + "\n" + r.stdout + r.stderr)
+        if r.returncode:
+            sys.exit(f"preparing the binutils headers failed at {cmd[0]} {cmd[1]}; see {BLD / 'prepare.log'}")
+if B.exists():
+    shutil.rmtree(B)   # this check's own scratch copies of four headers, made again on each run
 copies = {"bfd/bfd-in2.h": BLD / "bfd/bfd.h", "bfd/libbfd.h": SRC / "bfd/libbfd.h", "include/elf/common.h": SRC / "include/elf/common.h",
           "opcodes/disassemble.h": SRC / "opcodes/disassemble.h"}
 dest = {"bfd/bfd-in2.h": B / "bfd/bfd.h", "bfd/libbfd.h": B / "bfd/libbfd.h", "include/elf/common.h": B / "include/elf/common.h",

@@ -19,9 +19,9 @@
     ],
     "planted_refused": true,
     "spec_check": {
-      "command": "/usr/local/bin/python3 -m repsynth spec check /home/user/build/repsynth/spec/reps/script/apcisr_devanagari.yaml",
+      "command": "/usr/local/bin/python3 -m repsynth spec check <REPO_ROOT>/spec/reps/script/apcisr_devanagari.yaml",
       "exit_code": 1,
-      "output": "REFUSED /home/user/build/repsynth/spec/reps/script/apcisr_devanagari.yaml at /decoding: {'not_established': 'APCISR renders and does not decode; the inverse is outside the oracle'} is valid under each of {'type': 'object', 'minProperties': 1}, {'$ref': '#/$defs/notEstablished'}"
+      "output": "REFUSED <REPO_ROOT>/spec/reps/script/apcisr_devanagari.yaml at /decoding: {'not_established': 'APCISR renders and does not decode; the inverse is outside the oracle'} is valid under each of {'type': 'object', 'minProperties': 1}, {'$ref': '#/$defs/notEstablished'}"
     }
   },
   "started_utc": "2026-11-04T23:27:01Z",

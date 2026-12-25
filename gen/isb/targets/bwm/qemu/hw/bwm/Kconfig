@@ -1,4 +1,4 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
 # SPDX-License-Identifier: GPL-2.0-or-later
 config BWM_BOARD
     bool
@@ -6,3 +6,5 @@ config BWM_BOARD
     depends on BWM
     select SERIAL_MM
     select SIFIVE_TEST
+    select GOLDFISH_PIC
+    select VIRTIO_MMIO

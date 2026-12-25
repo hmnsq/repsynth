@@ -1,4 +1,4 @@
-<!-- © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<!-- Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0 -->
 # The 9-grid model as APCISR defines it (P6.1, SCR-01)
 
 Read from hindawiai/chintamani (APCISR/) at commit `not established`, read only.

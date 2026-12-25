@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """RC7 paired tests (written, not run). The boundary test runs anywhere; the round trips run only after the author
 releases ingestion (REPSYNTH_INGEST=released). Run: python3 -m unittest tests/test_ingest.py -v"""
 import os

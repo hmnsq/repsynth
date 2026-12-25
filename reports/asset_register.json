@@ -1,5 +1,5 @@
 {
-  "_notice": "© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC0-1.0",
+  "_notice": "Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0",
   "generator": "repsynth.lanes.intake 0.3.0",
   "gh_login": {
     "command": "gh auth status",
@@ -52,7 +52,7 @@
           "remote_head": "b53530f624a0dd3065f9370ff439223a43d49994",
           "pinned": "b53530f624a0dd3065f9370ff439223a43d49994",
           "clone": {
-            "path": "/home/user/build/repsynth/.cache/assets/hindawiai__hindawi2026.10",
+            "path": "<REPO_ROOT>/.cache/assets/hindawiai__hindawi2026.10",
             "action": "reused existing clone at the pinned commit",
             "steps": [],
             "ok": true
@@ -103,7 +103,7 @@
           "remote_head": "cf614ff2dd8da9e23f2f98c49686640e2ec2e181",
           "pinned": "cf614ff2dd8da9e23f2f98c49686640e2ec2e181",
           "clone": {
-            "path": "/home/user/build/repsynth/.cache/assets/hindawiai__chintamani",
+            "path": "<REPO_ROOT>/.cache/assets/hindawiai__chintamani",
             "action": "reused existing clone at the pinned commit",
             "steps": [],
             "ok": true
@@ -154,7 +154,7 @@
           "remote_head": "e9d762804feb0159c6739f242378d58286dbd3f0",
           "pinned": "e9d762804feb0159c6739f242378d58286dbd3f0",
           "clone": {
-            "path": "/home/user/build/repsynth/.cache/assets/project-ilm__romenagri2026.10",
+            "path": "<REPO_ROOT>/.cache/assets/project-ilm__romenagri2026.10",
             "action": "reused existing clone at the pinned commit",
             "steps": [],
             "ok": true
@@ -205,7 +205,7 @@
           "remote_head": "56cb7981828dbc1504118a9dabbe768b01c81fa1",
           "pinned": "56cb7981828dbc1504118a9dabbe768b01c81fa1",
           "clone": {
-            "path": "/home/user/build/repsynth/.cache/assets/project-ilm__romenagri",
+            "path": "<REPO_ROOT>/.cache/assets/project-ilm__romenagri",
             "action": "reused existing clone at the pinned commit",
             "steps": [],
             "ok": true
@@ -718,7 +718,7 @@
           "remote_head": "f338cba829c8ab0b1707e7ae25fb9d121356976a",
           "pinned": "f338cba829c8ab0b1707e7ae25fb9d121356976a",
           "clone": {
-            "path": "/home/user/build/repsynth/.cache/assets/ayehandsum__ayehandsum",
+            "path": "<REPO_ROOT>/.cache/assets/ayehandsum__ayehandsum",
             "action": "reused existing clone at the pinned commit",
             "steps": [],
             "ok": true
@@ -754,7 +754,7 @@
           "remote_head": "624be4bcffb53e0c7bc7eb7ac9de96170089b94a",
           "pinned": "624be4bcffb53e0c7bc7eb7ac9de96170089b94a",
           "clone": {
-            "path": "/home/user/build/repsynth/.cache/assets/project-ilm__scripts",
+            "path": "<REPO_ROOT>/.cache/assets/project-ilm__scripts",
             "action": "reused existing clone at the pinned commit",
             "steps": [],
             "ok": true
@@ -3279,7 +3279,7 @@
           "remote_head": "94add693af5b9a7f70202245ed51a7b5bd312d1d",
           "pinned": "94add693af5b9a7f70202245ed51a7b5bd312d1d",
           "clone": {
-            "path": "/home/user/build/repsynth/.cache/assets/hmnsq__paras",
+            "path": "<REPO_ROOT>/.cache/assets/hmnsq__paras",
             "action": "reused existing clone at the pinned commit",
             "steps": [],
             "ok": true
@@ -3390,7 +3390,7 @@
           "remote_head": "9a1a683305e05ca996c5c69693e58c61a1639b23",
           "pinned": "9a1a683305e05ca996c5c69693e58c61a1639b23",
           "clone": {
-            "path": "/home/user/build/repsynth/.cache/assets/hmnsq__parashakti",
+            "path": "<REPO_ROOT>/.cache/assets/hmnsq__parashakti",
             "action": "reused existing clone at the pinned commit",
             "steps": [],
             "ok": true
@@ -3441,7 +3441,7 @@
           "remote_head": "888778fa34e1540347c2d8b8a763b88da9c937b1",
           "pinned": "888778fa34e1540347c2d8b8a763b88da9c937b1",
           "clone": {
-            "path": "/home/user/build/repsynth/.cache/assets/hmnsq__burp",
+            "path": "<REPO_ROOT>/.cache/assets/hmnsq__burp",
             "action": "reused existing clone at the pinned commit",
             "steps": [],
             "ok": true
@@ -3492,7 +3492,7 @@
           "remote_head": "25a683cc34fa11556555e9a4ab643574ac49bcda",
           "pinned": "25a683cc34fa11556555e9a4ab643574ac49bcda",
           "clone": {
-            "path": "/home/user/build/repsynth/.cache/assets/project-ilm__chandah",
+            "path": "<REPO_ROOT>/.cache/assets/project-ilm__chandah",
             "action": "reused existing clone at the pinned commit",
             "steps": [],
             "ok": true
@@ -3543,7 +3543,7 @@
           "remote_head": "144e89fe1e1f068684dc2fe2501e42a825dbf884",
           "pinned": "144e89fe1e1f068684dc2fe2501e42a825dbf884",
           "clone": {
-            "path": "/home/user/build/repsynth/.cache/assets/zistgah__tajziya",
+            "path": "<REPO_ROOT>/.cache/assets/zistgah__tajziya",
             "action": "reused existing clone at the pinned commit",
             "steps": [],
             "ok": true
@@ -3594,7 +3594,7 @@
           "remote_head": "d293430fe9fbe373c479c5b5c4ab83f8c551757e",
           "pinned": "d293430fe9fbe373c479c5b5c4ab83f8c551757e",
           "clone": {
-            "path": "/home/user/build/repsynth/.cache/assets/project-ilm__ilm.codes",
+            "path": "<REPO_ROOT>/.cache/assets/project-ilm__ilm.codes",
             "action": "reused existing clone at the pinned commit",
             "steps": [],
             "ok": true
@@ -3645,7 +3645,7 @@
           "remote_head": "b0ac0ebd27addc6214dc8afe31e6516be5ed22a9",
           "pinned": "b0ac0ebd27addc6214dc8afe31e6516be5ed22a9",
           "clone": {
-            "path": "/home/user/build/repsynth/.cache/assets/zistgah__zamin",
+            "path": "<REPO_ROOT>/.cache/assets/zistgah__zamin",
             "action": "reused existing clone at the pinned commit",
             "steps": [],
             "ok": true
@@ -3696,7 +3696,7 @@
           "remote_head": "105edbfa5dcad04eaf1bafa89f6130591e0f775d",
           "pinned": "105edbfa5dcad04eaf1bafa89f6130591e0f775d",
           "clone": {
-            "path": "/home/user/build/repsynth/.cache/assets/zistgah__jugaad28",
+            "path": "<REPO_ROOT>/.cache/assets/zistgah__jugaad28",
             "action": "reused existing clone at the pinned commit",
             "steps": [],
             "ok": true
@@ -3747,7 +3747,7 @@
           "remote_head": "6973feb6130ee7ea02a2b1a1654f5b7189b8eba7",
           "pinned": "6973feb6130ee7ea02a2b1a1654f5b7189b8eba7",
           "clone": {
-            "path": "/home/user/build/repsynth/.cache/assets/zistgah__dhancha",
+            "path": "<REPO_ROOT>/.cache/assets/zistgah__dhancha",
             "action": "reused existing clone at the pinned commit",
             "steps": [],
             "ok": true
@@ -3804,7 +3804,7 @@
           "remote_head": "18b2555c8dd4fb7b79ef74d6da118ea857b6d01a",
           "pinned": "18b2555c8dd4fb7b79ef74d6da118ea857b6d01a",
           "clone": {
-            "path": "/home/user/build/repsynth/.cache/assets/zistgah__panini",
+            "path": "<REPO_ROOT>/.cache/assets/zistgah__panini",
             "action": "reused existing clone at the pinned commit",
             "steps": [],
             "ok": true
@@ -4195,7 +4195,7 @@
           "remote_head": "7af1e1c073fe203bcc6fe75a512fcf6c69edca0e",
           "pinned": "7af1e1c073fe203bcc6fe75a512fcf6c69edca0e",
           "clone": {
-            "path": "/home/user/build/repsynth/.cache/assets/project-ilm__tok-doi",
+            "path": "<REPO_ROOT>/.cache/assets/project-ilm__tok-doi",
             "action": "reused existing clone at the pinned commit",
             "steps": [],
             "ok": true
@@ -4372,7 +4372,7 @@
           "remote_head": "509326011ea441ef3d997fc52108a5eb9ae079f8",
           "pinned": "509326011ea441ef3d997fc52108a5eb9ae079f8",
           "clone": {
-            "path": "/home/user/build/repsynth/.cache/assets/project-ilm__misty-doi",
+            "path": "<REPO_ROOT>/.cache/assets/project-ilm__misty-doi",
             "action": "reused existing clone at the pinned commit",
             "steps": [],
             "ok": true
@@ -4483,7 +4483,7 @@
           "remote_head": "9fd9cff5c52127d6c74bb2dbdfa34de2c5d032b7",
           "pinned": "9fd9cff5c52127d6c74bb2dbdfa34de2c5d032b7",
           "clone": {
-            "path": "/home/user/build/repsynth/.cache/assets/hmnsq__satsneha",
+            "path": "<REPO_ROOT>/.cache/assets/hmnsq__satsneha",
             "action": "reused existing clone at the pinned commit",
             "steps": [],
             "ok": true
@@ -4534,7 +4534,7 @@
           "remote_head": "23ce9473a9b9046409d15c704c4f6c0f7df6c3d8",
           "pinned": "23ce9473a9b9046409d15c704c4f6c0f7df6c3d8",
           "clone": {
-            "path": "/home/user/build/repsynth/.cache/assets/ayevdi__ayevdi",
+            "path": "<REPO_ROOT>/.cache/assets/ayevdi__ayevdi",
             "action": "reused existing clone at the pinned commit",
             "steps": [],
             "ok": true
@@ -4585,7 +4585,7 @@
           "remote_head": "ba7292c90ac73f9f69ddda7cfa3276e44895c956",
           "pinned": "ba7292c90ac73f9f69ddda7cfa3276e44895c956",
           "clone": {
-            "path": "/home/user/build/repsynth/.cache/assets/zistgah__paniniq",
+            "path": "<REPO_ROOT>/.cache/assets/zistgah__paniniq",
             "action": "reused existing clone at the pinned commit",
             "steps": [],
             "ok": true
@@ -4636,7 +4636,7 @@
           "remote_head": "0ec8e12cbcb5dac1811281d4e1a5284a9d563e51",
           "pinned": "0ec8e12cbcb5dac1811281d4e1a5284a9d563e51",
           "clone": {
-            "path": "/home/user/build/repsynth/.cache/assets/project-ilm__qedler",
+            "path": "<REPO_ROOT>/.cache/assets/project-ilm__qedler",
             "action": "reused existing clone at the pinned commit",
             "steps": [],
             "ok": true
@@ -4879,7 +4879,7 @@
           "remote_head": "55c038f583ea04dbeed1793426c46de9b22d9e11",
           "pinned": "55c038f583ea04dbeed1793426c46de9b22d9e11",
           "clone": {
-            "path": "/home/user/build/repsynth/.cache/assets/ayeai__ni2a2",
+            "path": "<REPO_ROOT>/.cache/assets/ayeai__ni2a2",
             "action": "reused existing clone at the pinned commit",
             "steps": [],
             "ok": true
@@ -5900,7 +5900,7 @@
           "remote_head": "f52775317b0e6c16272f5c42d3dd7d52282f0e65",
           "pinned": "f52775317b0e6c16272f5c42d3dd7d52282f0e65",
           "clone": {
-            "path": "/home/user/build/repsynth/.cache/assets/gitlab.com__shaktiproject__cores__c-class",
+            "path": "<REPO_ROOT>/.cache/assets/gitlab.com__shaktiproject__cores__c-class",
             "action": "reused existing clone at the pinned commit",
             "steps": [],
             "ok": true
@@ -5936,7 +5936,7 @@
           "remote_head": "578a286aaf3f0e62b78da6835cdc08e442b6321f",
           "pinned": "578a286aaf3f0e62b78da6835cdc08e442b6321f",
           "clone": {
-            "path": "/home/user/build/repsynth/.cache/assets/gitlab.com__shaktiproject__software__shakti-sdk",
+            "path": "<REPO_ROOT>/.cache/assets/gitlab.com__shaktiproject__software__shakti-sdk",
             "action": "reused existing clone at the pinned commit",
             "steps": [],
             "ok": true
@@ -5972,7 +5972,7 @@
           "remote_head": "7d5beeb60a48fecf84aa1043a158991d5203011e",
           "pinned": "7d5beeb60a48fecf84aa1043a158991d5203011e",
           "clone": {
-            "path": "/home/user/build/repsynth/.cache/assets/gitlab.com__shaktiproject__cores__soc_config",
+            "path": "<REPO_ROOT>/.cache/assets/gitlab.com__shaktiproject__cores__soc_config",
             "action": "reused existing clone at the pinned commit",
             "steps": [],
             "ok": true
@@ -6008,7 +6008,7 @@
           "remote_head": "07f55cfd1e6d27d1bd24384147e587cabb6e73ef",
           "pinned": "07f55cfd1e6d27d1bd24384147e587cabb6e73ef",
           "clone": {
-            "path": "/home/user/build/repsynth/.cache/assets/hmnsq__shakti-sdk",
+            "path": "<REPO_ROOT>/.cache/assets/hmnsq__shakti-sdk",
             "action": "reused existing clone at the pinned commit",
             "steps": [],
             "ok": true
@@ -6049,9 +6049,9 @@
           "first_hits": [
             "README.md:3:**Put any software into your language, and prove it still works.** Paras on SHAKTI is Parashakti: the sovereign stack,",
             "README.md:38:| SHAKTI bare metal and xv6 from Urdu, Tamil and Hindi on QEMU; darknet from Urdu | verified (earlier runs) |",
-            "README.md:41:© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. MIT licence. Paras™, Parashakti™, Hindawi™ and BURP™ are his",
+            "README.md:41:Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. MIT licence. Paras™, Parashakti™, Hindawi™ and BURP™ are his",
             "docs/index.html:4:<body><h1>paras</h1><p><b>Put any software into your language, and prove it still works.</b> Paras on SHAKTI is Parashakti: the whole sovereign stack, from the chip to AI, IoT and robotics.</p>",
-            "docs/index.html:9:<footer>© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. Paras™, Parashakti™ and Hindawi™ are his trademarks. Docker is a trademark of Docker, Inc.; GitHub of GitHub, Inc.</footer></body></html>",
+            "docs/index.html:9:<footer>Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. Paras™, Parashakti™ and Hindawi™ are his trademarks. Docker is a trademark of Docker, Inc.; GitHub of GitHub, Inc.</footer></body></html>",
             "src/paras_ilm/__init__.py:1:\"\"\"paras: put any software into your language, and prove it still works. Paras on SHAKTI is Parashakti.",
             "src/paras_ilm/__init__.py:7:          \"Paras™, Parashakti™, BURP™ and Hindawi™ are trademarks of Abhishek Choudhary.\\n\"",
             "src/paras_ilm/cli.py:1:\"\"\"paras: put any software into your language, and prove it still works. Paras on SHAKTI is Parashakti.",
@@ -6062,7 +6062,7 @@
             "src/paras_ilm/data/engine/prove.sh:11:#   bash parashakti.sh --stage linux --langs hindi              a heavy project (Linux, GCC, LLVM, MINIX): hours, disk",
             "src/paras_ilm/data/engine/prove.sh:12:#   bash parashakti.sh --repo DIR                               an existing checkout of hindawiai/hindawi2026.10",
             "src/paras_ilm/data/engine/prove.sh:13:# One language at a time, everything under ./parashakti, each language's trees deleted as soon as it is done.",
-            "src/paras_ilm/data/engine/prove.sh:15:# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. Parashakti™, Hindawi™ and BURP™ are his trademarks.",
+            "src/paras_ilm/data/engine/prove.sh:15:# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. Parashakti™, Hindawi™ and BURP™ are his trademarks.",
             "src/paras_ilm/data/engine/prove.sh:21:Usage: parashakti [TARGET] [options]",
             "src/paras_ilm/data/engine/prove.sh:24:        directory). Without a TARGET, Parashakti runs its own stack, layer by layer (see --list).",
             "src/paras_ilm/data/engine/prove.sh:46:  --hindawi DIR         use an existing checkout of Hindawi (by default it is fetched once into ./parashakti)",
@@ -6072,7 +6072,7 @@
             "src/paras_ilm/data/engine/prove.sh:55:  parashakti --stage shakti-sdk,xv6 --langs hindi,telugu",
             "src/paras_ilm/data/engine/prove.sh:56:  parashakti --fork-all --publish",
             "src/paras_ilm/data/engine/prove.sh:58:Work, logs and REPORT.md are kept in ./parashakti; a rerun resumes. Docker: parashakti_docker.sh has every tool.",
-            "src/paras_ilm/data/engine/prove.sh:59:© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. Parashakti, Hindawi and BURP are his trademarks.",
+            "src/paras_ilm/data/engine/prove.sh:59:Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. Parashakti, Hindawi and BURP are his trademarks.",
             "src/paras_ilm/data/engine/prove.sh:62:  *\" --version \"*) echo \"Parashakti 2026.10.0\"; exit 0 ;;",
             "src/paras_ilm/data/engine/prove.sh:63:  *\" --self-install \"*) mkdir -p \"$HOME/.local/bin\" && install -m 755 \"$0\" \"$HOME/.local/bin/parashakti\" \\",
             "src/paras_ilm/data/engine/prove.sh:64:      && echo \"installed: $HOME/.local/bin/parashakti (make sure ~/.local/bin is on your PATH)\"; exit $? ;;",
@@ -6104,7 +6104,7 @@
             "MANIFEST.sha256:9:501d3529f1a47b18b254ab651bd41d5f8a1452f5518f5eb4a86cc02d22fe7398  parashakti_docker.sh",
             "README.md:1:# Parashakti",
             "README.md:3:Parashakti puts software into your language and proves it still works. Point it at any Git repository: it ingests the",
-            "README.md:8:© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. Parashakti™ and Hindawi™ are his trademarks.",
+            "README.md:8:Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. Parashakti™ and Hindawi™ are his trademarks.",
             "README.md:12:On Linux with git and python3, download `parashakti.sh` and install it as a command:",
             "README.md:15:bash parashakti.sh --self-install          puts `parashakti` in ~/.local/bin",
             "README.md:16:parashakti --check                         what this machine has, each probe limited in time; nothing installed",
@@ -6386,7 +6386,7 @@
     ]
   },
   "name_check": {
-    "_notice": "© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC0-1.0",
+    "_notice": "Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0",
     "generator": "repsynth.lanes.intake 0.3.0",
     "proposed": [
       "repsynth",

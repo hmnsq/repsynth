@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """Exact-anchor patcher for the Tier B derived QEMU tree (P7.2).
 
   python3 gen/isb/patch.py --tree DERIVED_TREE [--dry-run] PATCHES.json
@@ -21,10 +21,14 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 
 
 class AnchorMoved(Exception):
+    """Traces: MRD INT-02, ISB-01, REP-02, REP-03, WMS-01, SELF-05 | Design: DES-WM-QEMU-021
+    Tested by: none yet (phase 5 names one)"""
     pass
 
 
 def plan(tree: Path, ps: dict, root: Path = ROOT):
+    """Traces: MRD INT-02, ISB-01, REP-02, REP-03, WMS-01, SELF-05 | Design: DES-WM-QEMU-022
+    Tested by: none yet (phase 5 names one)"""
     texts, log = {}, []
     for p in ps["anchors"]:
         f = tree / p["file"]
@@ -54,6 +58,8 @@ def plan(tree: Path, ps: dict, root: Path = ROOT):
 
 
 def apply(tree: Path, patch_file: Path, dry_run: bool = False, root: Path = ROOT) -> list[str]:
+    """Traces: MRD INT-02, ISB-01, REP-02, REP-03, WMS-01, SELF-05 | Design: DES-WM-QEMU-023
+    Tested by: none yet (phase 5 names one)"""
     if (tree / ".git").exists():
         raise SystemExit(f"{tree} is a git work tree; patches go to a derived copy, never to a clone")
     texts, copies, log = plan(tree, json.loads(patch_file.read_text()), root)
@@ -72,6 +78,8 @@ def apply(tree: Path, patch_file: Path, dry_run: bool = False, root: Path = ROOT
 
 
 def main(argv=None) -> int:
+    """Traces: MRD INT-02, ISB-01, REP-02, REP-03, WMS-01, SELF-05 | Design: DES-WM-QEMU-024
+    Tested by: tests/ai/test_tokenizer_harness.py::test_roundtrip_and_reload, tests/debug/test_gdb_cpp.py::test_split, tests/debug/test_gdb_hindawi.py::test_both_forms"""
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--tree", required=True)
     ap.add_argument("--root", default=str(ROOT))

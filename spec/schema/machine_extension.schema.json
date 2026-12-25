@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hmnsq.github.io/repsynth/spec/schema/machine_extension.schema.json",
+  "title": "repsynth word-machine privileged extension specification (DES-WM-SPEC-101)",
+  "$comment": "Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0",
+  "type": "object",
+  "required": ["identity", "modes", "csrs", "devices", "instructions", "traps", "paging"],
+  "additionalProperties": false,
+  "properties": {
+    "_notice": {"type": "string"},
+    "identity": {
+      "type": "object",
+      "required": ["id", "version", "family", "extends", "title", "status"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "version": {"type": "string", "minLength": 1},
+        "family": {"const": "machine_extension"},
+        "extends": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "title": {"type": "string", "minLength": 1},
+        "status": {"type": "string", "minLength": 1},
+        "adoption": {"type": "string", "minLength": 1}
+      }
+    },
+    "modes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "value", "description"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "value": {"type": "integer", "minimum": 0},
+          "description": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "csrs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "number"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+          "number": {"type": "integer", "minimum": 0},
+          "fields": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {"$ref": "#/$defs/bitOrRange"}
+          },
+          "access": {"enum": ["read-only", "read-write", "write-only"]},
+          "note": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "devices": {
+      "type": "object",
+      "required": ["clint", "pic", "virtio", "lines", "cpu_lines", "ram_high"],
+      "additionalProperties": false,
+      "properties": {
+        "clint": {
+          "type": "object",
+          "required": ["base", "mtimecmp", "mtime"],
+          "additionalProperties": false,
+          "properties": {
+            "base": {"type": "integer", "minimum": 0},
+            "mtimecmp": {"type": "integer", "minimum": 0},
+            "mtime": {"type": "integer", "minimum": 0},
+            "note": {"type": "string", "minLength": 1}
+          }
+        },
+        "pic": {
+          "type": "object",
+          "required": ["model", "base", "size", "inputs", "output"],
+          "additionalProperties": false,
+          "properties": {
+            "model": {"type": "string", "minLength": 1},
+            "base": {"type": "integer", "minimum": 0},
+            "size": {"type": "integer", "minimum": 1},
+            "inputs": {"type": "integer", "minimum": 1},
+            "output": {"type": "string", "minLength": 1}
+          }
+        },
+        "virtio": {
+          "type": "object",
+          "required": ["model", "base", "stride", "size", "count"],
+          "additionalProperties": false,
+          "properties": {
+            "model": {"type": "string", "minLength": 1},
+            "base": {"type": "integer", "minimum": 0},
+            "stride": {"type": "integer", "minimum": 1},
+            "size": {"type": "integer", "minimum": 1},
+            "count": {"type": "integer", "minimum": 1}
+          }
+        },
+        "lines": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {"$ref": "#/$defs/bitOrRange"}
+        },
+        "cpu_lines": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {"type": "string", "minLength": 1}
+        },
+        "ram_high": {
+          "type": "object",
+          "required": ["base"],
+          "additionalProperties": false,
+          "properties": {
+            "base": {"type": "integer", "minimum": 0}
+          }
+        }
+      }
+    },
+    "instructions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "format", "syntax", "semantics"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+          "format": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]*$"},
+          "syntax": {"type": "string", "minLength": 1},
+          "semantics": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "traps": {
+      "type": "object",
+      "required": ["exceptions", "interrupts", "entry"],
+      "additionalProperties": false,
+      "properties": {
+        "exceptions": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {"type": "integer", "minimum": 0}
+        },
+        "interrupts": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {"type": "integer", "minimum": 0}
+        },
+        "entry": {"type": "string", "minLength": 1}
+      }
+    },
+    "paging": {
+      "type": "object",
+      "required": ["mode_value", "levels", "page_bytes", "va_bits", "pte", "applies"],
+      "additionalProperties": false,
+      "properties": {
+        "mode_value": {"type": "integer", "minimum": 0},
+        "levels": {"type": "integer", "minimum": 1},
+        "page_bytes": {"type": "integer", "minimum": 1},
+        "va_bits": {"type": "integer", "minimum": 1},
+        "pte": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {"$ref": "#/$defs/bitOrRange"}
+        },
+        "applies": {"type": "string", "minLength": 1},
+        "note": {"type": "string", "minLength": 1}
+      }
+    }
+  },
+  "$defs": {
+    "bitOrRange": {
+      "oneOf": [
+        {"type": "integer", "minimum": 0},
+        {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {"type": "integer", "minimum": 0}
+        }
+      ]
+    }
+  }
+}

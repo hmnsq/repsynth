@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """APCISR's own table format (hindawiai/chintamani, APCISR/apcisr.h and APCISR/cisr2asc.h).
 
 A grid table is the list `apcisr_chrt[APCISR_LEN]` of grid9 entries {rmn, acii, purna, grid[9]}

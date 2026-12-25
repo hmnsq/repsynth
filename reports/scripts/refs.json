@@ -1,6 +1,6 @@
 {
   "ucd": {
-    "dir": "/home/user/build/repsynth/.cache/script/refs/usr/share/unicode",
+    "dir": "<REPO_ROOT>/.cache/script/refs/usr/share/unicode",
     "files": {
       "ArabicShaping.txt": "c289c5fbc632fe3d5f969b5592d5f7fbdbc4b01f0f1370a38b83df5f6b94310c",
       "BidiBrackets.txt": "2f0531dc6a2aafa7462c7f89008c2845ade52e51267ac5ba39339adeefb8fe53",
@@ -46,14 +46,14 @@
     }
   },
   "cldr": {
-    "dir": "/home/user/build/repsynth/.cache/script/refs/cldr"
+    "dir": "<REPO_ROOT>/.cache/script/refs/cldr"
   },
   "icu": {
     "icu": "74.2.0",
     "icu_unicode": "15.1.0"
   },
   "harfbuzz": {
-    "hb-shape": "/home/user/build/repsynth/.cache/script/refs/usr/bin/hb-shape"
+    "hb-shape": "<REPO_ROOT>/.cache/script/refs/usr/bin/hb-shape"
   },
   "apcisr_clone": {
     "commit": "cf614ff2dd8da9e23f2f98c49686640e2ec2e181",
@@ -61,7 +61,7 @@
     "status_clean": true
   },
   "registry": {
-    "path": "/home/user/build/repsynth/.cache/assets/zistgah__tajziya/registry/ilm/scripts.tsv",
+    "path": "<REPO_ROOT>/.cache/assets/zistgah__tajziya/registry/ilm/scripts.tsv",
     "sha256": "823743dda3e9e9150e4cd32ff53e2586f9bd7031df48157ee499305b64ee205c"
   },
   "fonts": [

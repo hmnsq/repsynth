@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://hmnsq.github.io/repsynth/spec/schema/run_record.schema.json",
   "title": "repsynth run record (PRV-01, PRF-01)",
-  "$comment": "© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC0-1.0",
+  "$comment": "Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0",
   "type": "object",
   "required": ["packet", "step", "command", "exit_code", "started_utc", "finished_utc", "inputs", "outputs",
                "tool_versions", "image_digests", "results", "state", "notes"],

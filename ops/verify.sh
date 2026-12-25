@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 # Release gate, essentials only (GOV-07): the built payload, the repository's own tests, contract
 # checks, secrets, oversized files and version agreement refuse; everything else reports.
 set -uo pipefail
@@ -22,7 +22,7 @@ gate bash -c 'python3 -m repsynth conform --lane software >/dev/null 2>&1'
 GATE="mutation self-tests catch every planted defect"
 gate bash -c 'python3 -m repsynth selftest >/dev/null 2>&1'
 GATE="copyright line on every tracked source file"
-gate bash -c 'missing=$(git ls-files "*.py" "*.c" "*.h" "*.mjs" "*.js" "*.sh" "*.yaml" "*.sv" "*.vhd" | while read f; do head -c 600 "$f" | grep -q "© 1993–2026 Abhishek Choudhary" || echo "$f"; done); [ -z "$missing" ] || { echo "$missing" | head -20; false; }'
+gate bash -c 'missing=$(git ls-files "*.py" "*.c" "*.h" "*.mjs" "*.js" "*.sh" "*.yaml" "*.sv" "*.vhd" | while read f; do head -c 600 "$f" | grep -qE "© 1993[-–]2026 Abhishek Choudhary" || echo "$f"; done); [ -z "$missing" ] || { echo "$missing" | head -20; false; }'
 GATE="no AI named in tracked files"
 gate bash -c '! git ls-files -z | xargs -0 grep -IlE "\b(Claude|Anthropic|ChatGPT|OpenAI|Grok|Gemini|Copilot)\b" -- 2>/dev/null | grep -v "^ops/verify.sh$" | grep -q .'
 GATE="no secrets"

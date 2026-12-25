@@ -1,5 +1,5 @@
-/* © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
- * SPDX-License-Identifier: GPL-3.0-or-later
+/* Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+ * SPDX-License-Identifier: GPL-3.0-only
  *
  * Start code for freestanding static Linux user programs (no C library): takes argc and argv from
  * the initial stack, calls main and exits with its result.

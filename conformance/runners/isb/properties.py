@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """Properties of the machine specifications and their reference functions (P7.1 acceptance).
 
   python3 conformance/runners/isb/properties.py [--root DIR] [NAME ...]

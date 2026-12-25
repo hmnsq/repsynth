@@ -1,5 +1,5 @@
-/* © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
- * SPDX-License-Identifier: GPL-3.0-or-later
+/* Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+ * SPDX-License-Identifier: GPL-3.0-only
  *
  * CMS-03 harmonic oscillator, x'' = -w^2 x, x(0) = 1, v(0) = 0, w = 1, as a
  * fixed-point program (Q2.29). Semi-implicit (symplectic) Euler with step

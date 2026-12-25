@@ -1,5 +1,5 @@
-/* © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
- * SPDX-License-Identifier: GPL-3.0-or-later
+/* Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+ * SPDX-License-Identifier: GPL-3.0-only
  *
  * Platform layer of the generated vector test programs for Linux user mode (QEMU user mode and a
  * booted Linux kernel): raw system calls of the generic RISC-V Linux table, so one static program

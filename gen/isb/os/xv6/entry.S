@@ -1,5 +1,7 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
 # SPDX-License-Identifier: MIT
+# Traces: MRD WMS-04 | Design: DES-OS-XV6-007
+# Tested by: tests/isb/test_wmos.py (boot, by the testers)
 # RC4: the kernel starts at 0 in M mode (family reset). Set the stack to stack0 + 4096 and call start().
         .text
         .global _entry

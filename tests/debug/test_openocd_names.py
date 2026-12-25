@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """OpenOCD Romenagri layer (written, not run). The rig test: source the generated file in OpenOCD with a halted target,
 run rn_pc, rn_mdw and rn_text. Run: python3 -m unittest tests/debug/test_openocd_names.py -v"""
 import sys

@@ -1,5 +1,5 @@
-// © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+// SPDX-License-Identifier: GPL-3.0-only
 // FPGA top for the bring-up rig (WP-D2): PicoRV32 with the xayebt PCPI unit, 16 KiB of block RAM loaded with the
 // vector test firmware (fw.hex), the output port at 0x10000000 driving 8 LEDs (low byte) and a 115200-baud UART
 // transmitter (each 32-bit result sent as 8 hexadecimal digits and a newline). Clock and pins come from the UCF.

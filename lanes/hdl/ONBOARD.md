@@ -1,4 +1,4 @@
-<!-- © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<!-- Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0 -->
 # On-board run (P5.10, MAY): procedure
 
 A human packet: it records a run on a board at hand. Nothing here is claimed until the run is recorded.

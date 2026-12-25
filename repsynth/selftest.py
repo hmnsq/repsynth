@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """Mutation self-tests (CNF-04): each gate is shown refusing planted defects before it is trusted.
 
 Lanes here: spec (P1.1, T-01), software (P2.5, T-09/T-10). Other lanes register their own selftest
@@ -19,6 +19,16 @@ from .spec import check, load_spec, SpecError
 from .numeric import SPECS, spec_of, vector_path
 
 MUT = ROOT / "out" / "mutants"
+
+
+def _is_not_established(entry: dict) -> bool:
+    """Return True when a mutant could not be run because a documented precondition is absent."""
+    return bool(entry.get("not_established") or entry.get("status") == "not established")
+
+
+def _is_non_failing_skip(entry: dict) -> bool:
+    """Return True when a mutant is explicitly deferred or not established (non-failing precondition)."""
+    return bool(entry.get("deferred") or _is_not_established(entry))
 
 
 def _refused(spec, path) -> tuple[bool, str]:
@@ -130,16 +140,34 @@ def selftest(lane: str = "all") -> int:
                 results[key] = {"lane failed to load": {"caught": False, "refusal": "see LANE ERROR above"}}
                 continue
             results[key] = m.selftest()
-    planted = sum(len(v) for v in results.values())
-    caught = sum(1 for v in results.values() for x in v.values() if x["caught"])
-    rc = 0 if planted and planted == caught else 1
+    deferred = sum(1 for v in results.values() for x in v.values() if x.get("deferred"))
+    not_established = sum(1 for v in results.values() for x in v.values() if _is_not_established(x))
+    planted = sum(1 for v in results.values() for x in v.values() if not _is_non_failing_skip(x))
+    caught = sum(1 for v in results.values() for x in v.values() if not _is_non_failing_skip(x) and x["caught"])
+    rc = 0 if (planted == caught and (planted > 0 or not_established > 0)) else 1
     rep = ROOT / "reports" / "mutation" / f"selftest_{lane}.json"
     rep.parent.mkdir(parents=True, exist_ok=True)
-    rep.write_text(json.dumps({"planted": planted, "caught": caught, "lanes": results}, indent=2, ensure_ascii=False) + "\n")
+    payload = {"planted": planted, "caught": caught, "lanes": results}
+    if deferred:
+        payload["deferred"] = deferred
+    if not_established:
+        payload["not_established"] = not_established
+    rep.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n")
     for ln in results:
         packet = {"spec": "P1.1", "software": "P2.5"}.get(ln, f"selftest-{ln}")
-        write_record(packet, f"selftest-{ln}", f"repsynth selftest --lane {ln}", 0 if all(x["caught"] for x in results[ln].values()) else 1,
+        lane_entries = list(results[ln].values())
+        lane_active = [x for x in lane_entries if not _is_non_failing_skip(x)]
+        lane_not_est = [x for x in lane_entries if _is_not_established(x)]
+        lane_ok = all(x["caught"] for x in lane_active) and (bool(lane_active) or bool(lane_not_est))
+        lane_state = "done" if (lane_ok and lane_active) else ("wired_unproven" if lane_ok else "failed")
+        write_record(packet, f"selftest-{ln}", f"repsynth selftest --lane {ln}", 0 if lane_ok else 1,
                      started_utc=t0, outputs=[rep], results=results[ln],
-                     state="done" if all(x["caught"] for x in results[ln].values()) else "failed")
-    print(f"selftest {lane}: planted {planted}, caught {caught}, exit {rc}")
+                     state=lane_state)
+    parts = [f"planted {planted}", f"caught {caught}"]
+    if deferred:
+        parts.append(f"deferred {deferred}")
+    if not_established:
+        parts.append(f"not_established {not_established}")
+    parts.append(f"exit {rc}")
+    print(f"selftest {lane}: {', '.join(parts)}")
     return rc

@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """Readers for the pinned Unicode Character Database files (unicode-data 15.1.0, P6.2).
 
 Only the published UCD file formats are read (UAX #44 section 4.2: fields separated by ';', ranges as

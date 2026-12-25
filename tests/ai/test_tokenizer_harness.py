@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """WP-F1 and WP-F2 acceptance: the tokeniser round-trips exactly and follows the mapping table (A and B swap their
 codes, the token sequence follows); a smoke run of the harness writes a dataset, checkpoint and evaluation record with
 the training loss falling."""

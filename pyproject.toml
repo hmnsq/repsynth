@@ -1,4 +1,4 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: GPL-3.0-only
 # CLI-06: the harness installs with pipx (pipx install .) and works on a checkout of this repository:
 # run it inside the checkout, or set REPSYNTH_ROOT. Its containers build from containers/ in the tree.
 [build-system]
@@ -10,13 +10,13 @@ name = "repsynth"
 dynamic = ["version"]
 description = "Representation synthesis harness: specifications regenerate software, instructions and hardware, held to one set of vectors."
 readme = "README.md"
-license = {text = "GPL-3.0-or-later"}
-authors = [{name = "Abhishek Choudhary", email = "ayeai.ayeam@gmail.com"}]
+license = {text = "GPL-3.0-only"}
+authors = [{name = "Abhishek Choudhary"}]
 requires-python = ">=3.10"
 dependencies = ["jsonschema>=4.18", "pyyaml>=6", "cffi>=1.15"]
 
 [project.optional-dependencies]
-test = ["pytest>=7", "hypothesis>=6", "z3-solver>=4.12"]
+test = ["pytest>=7", "hypothesis>=6", "z3-solver>=4.12", "numpy>=1.26"]
 
 [project.scripts]
 repsynth = "repsynth.cli:main"

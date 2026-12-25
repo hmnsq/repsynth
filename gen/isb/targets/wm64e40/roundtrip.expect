@@ -1,0 +1,76 @@
+0400000000 neg ra=0 rd=0 # Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.; SPDX-License-Identifier: CC-BY-SA-4.0
+0448000000 neg ra=2 rd=1
+07f8000000 neg ra=14 rd=15
+05e0000000 neg ra=8 rd=7
+0800000000 add ra=0 rb=0 rd=0
+0848c00000 add ra=2 rb=3 rd=1
+0bfb400000 add ra=14 rb=13 rd=15
+09e2400000 add ra=8 rb=9 rd=7
+0c00000000 sub ra=0 rb=0 rd=0
+0c48c00000 sub ra=2 rb=3 rd=1
+0ffb400000 sub ra=14 rb=13 rd=15
+0de2400000 sub ra=8 rb=9 rd=7
+1000000000 mul ra=0 rb=0 rd=0
+1048c00000 mul ra=2 rb=3 rd=1
+13fb400000 mul ra=14 rb=13 rd=15
+11e2400000 mul ra=8 rb=9 rd=7
+1400000000 cmp ra=0 rb=0 rd=0
+1448c00000 cmp ra=2 rb=3 rd=1
+17fb400000 cmp ra=14 rb=13 rd=15
+15e2400000 cmp ra=8 rb=9 rd=7
+1800000000 shl ra=0 rb=0 rd=0
+1848c00000 shl ra=2 rb=3 rd=1
+1bfb400000 shl ra=14 rb=13 rd=15
+19e2400000 shl ra=8 rb=9 rd=7
+1c00000000 shr ra=0 rb=0 rd=0
+1c48c00000 shr ra=2 rb=3 rd=1
+1ffb400000 shr ra=14 rb=13 rd=15
+1de2400000 shr ra=8 rb=9 rd=7
+8000000000 li imm=0 rd=0
+807fffffff li imm=-1 rd=1
+83dfffffff li imm=536870911 rd=15
+81e0000000 li imm=-536870912 rd=7
+8400000000 ld imm=0 ra=0 rd=0
+844bfffff8 ld imm=-8 ra=2 rd=1
+87f9ffffff ld imm=33554431 ra=14 rd=15
+85e2000000 ld imm=-33554432 ra=8 rd=7
+8800000000 st imm=0 ra=0 rd=0
+884bfffff8 st imm=-8 ra=2 rd=1
+8bf9ffffff st imm=33554431 ra=14 rd=15
+89e2000000 st imm=-33554432 ra=8 rd=7
+8c00000000 sb imm=0 ra=0 rd=0
+8c4bfffff8 sb imm=-8 ra=2 rd=1
+8ff9ffffff sb imm=33554431 ra=14 rd=15
+8de2000000 sb imm=-33554432 ra=8 rd=7
+9000000000 sw imm=0 ra=0 rd=0
+904bfffff8 sw imm=-8 ra=2 rd=1
+93f9ffffff sw imm=33554431 ra=14 rd=15
+91e2000000 sw imm=-33554432 ra=8 rd=7
+9400000000 lb imm=0 ra=0 rd=0
+944bfffff8 lb imm=-8 ra=2 rd=1
+97f9ffffff lb imm=33554431 ra=14 rd=15
+95e2000000 lb imm=-33554432 ra=8 rd=7
+a000000000 beq imm=0 ra=0 rb=0
+a08fffffff beq imm=-1 ra=2 rb=3
+a3b4000003 beq imm=3 ra=14 rb=13
+a227ffffc9 beq imm=-55 ra=8 rb=9
+a400000000 bne imm=0 ra=0 rb=0
+a48fffffff bne imm=-1 ra=2 rb=3
+a7b4000003 bne imm=3 ra=14 rb=13
+a627ffffc5 bne imm=-59 ra=8 rb=9
+a800000000 blt imm=0 ra=0 rb=0
+a88fffffff blt imm=-1 ra=2 rb=3
+abb4000003 blt imm=3 ra=14 rb=13
+aa27ffffc1 blt imm=-63 ra=8 rb=9
+ac00000000 bge imm=0 ra=0 rb=0
+ac8fffffff bge imm=-1 ra=2 rb=3
+afb4000003 bge imm=3 ra=14 rb=13
+ae27ffffbd bge imm=-67 ra=8 rb=9
+c000000000 jal imm=0 rd=0
+c040000001 jal imm=1 rd=1
+c3fffffffe jal imm=-2 rd=15
+c1c0000005 jal imm=5 rd=7
+c400000000 jalr imm=0 ra=0 rd=0
+c44bfffff8 jalr imm=-8 ra=2 rd=1
+c7f9ffffff jalr imm=33554431 ra=14 rd=15
+c5e2000000 jalr imm=-33554432 ra=8 rd=7

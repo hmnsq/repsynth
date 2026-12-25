@@ -13,7 +13,7 @@
   "results": {
     "class": null,
     "model": "harmonic-oscillator",
-    "not_established": "node exit 1: file:///home/user/build/anasim/docs/src/anasim.js:36\n      throw new SubcoreError(e.code, e.path, e.message, modelCheck.errors);\n            ^\n\nSubcoreError: SEMANTIC at elements[1]: integrator I_x: d/dt(x) = 1.9999962161884728 but its inputs give 2.039996140512242 at t = 11.78 (deviation 1.569e-2 of its scale > 0.000001)\n    at compilePatch (file:///home/user/build/anasim/docs/src/an",
+    "not_established": "node exit 1: file://<BUILD_ROOT>/anasim/docs/src/anasim.js:36\n      throw new SubcoreError(e.code, e.path, e.message, modelCheck.errors);\n            ^\n\nSubcoreError: SEMANTIC at elements[1]: integrator I_x: d/dt(x) = 1.9999962161884728 but its inputs give 2.039996140512242 at t = 11.78 (deviation 1.569e-2 of its scale > 0.000001)\n    at compilePatch (file://<BUILD_ROOT>/anasim/docs/src/an",
     "substrate": "analogue"
   },
   "started_utc": "2026-11-06T18:51:38Z",

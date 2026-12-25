@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """Oracle runners (P0.3, ORC-01, ORC-02, GOV-03, GOV-05, GOV-06).
 
 Each oracle is built and run through its own build system and drivers, from its pinned commit as
@@ -184,7 +184,7 @@ def run_oracle(name: str, only: list[str] | None = None) -> int:
         print(f"{name}: {st['name']}: exit {r['exit_code']}", file=sys.stderr)
     states_after = {s: tree_state(Path(c["clone"]["path"])) for s, c in [(spec["slug"], main), *deps.items()]}
     unchanged = {s: same_state(states_before[s], states_after[s]) for s in states_before}
-    rep = {"_notice": NOTICE + " SPDX-License-Identifier: CC0-1.0", "generator": f"repsynth.lanes.oracles {VERSION}",
+    rep = {"_notice": NOTICE + " SPDX-License-Identifier: CC-BY-SA-4.0", "generator": f"repsynth.lanes.oracles {VERSION}",
            "oracle": name, "repository": spec["slug"], "commit": main["commit"], "tree": main["tree"],
            "dependencies": {s: {"commit": c["commit"], "tree": c["tree"]} for s, c in deps.items()},
            "driver_source": spec["source"], "export": exp,
@@ -332,7 +332,7 @@ def extract_romenagri() -> dict:
                        "note": "acii2uni ends each line with CR LF; the input lines were compared without their CR",
                        "first_differences": [{"in": x.decode("utf-8", "replace")[:80], "out": y.decode("utf-8", "replace")[:80]}
                                              for x, y in zip(lines, u2) if x != y.rstrip(b"\r")][:8]})
-    reading = {"_notice": NOTICE + " SPDX-License-Identifier: CC0-1.0", "generator": f"repsynth.lanes.oracles {VERSION}",
+    reading = {"_notice": NOTICE + " SPDX-License-Identifier: CC-BY-SA-4.0", "generator": f"repsynth.lanes.oracles {VERSION}",
                "oracle": {"repository": "project-ilm/romenagri2026.10", "commit": main["commit"], "tree": main["tree"],
                           "tables": {n: sha256_file(W / "Romenagri" / n) for n in ("unicode.h", "acii.h", "aciihin.h")},
                           "reader_reused": {"path": "tools/rmn_tables.py", "sha256": sha256_file(W / "tools" / "rmn_tables.py")}},
@@ -357,7 +357,7 @@ def romenagri_spec(r: dict) -> dict:
     o = r["oracle"]
     src = f"project-ilm/romenagri2026.10@{o['commit']}"
     return {
-        "_notice": NOTICE + " SPDX-License-Identifier: CC0-1.0",
+        "_notice": NOTICE + " SPDX-License-Identifier: CC-BY-SA-4.0",
         "identity": {"id": "romenagri_devanagari", "version": "0.3.0", "family": "transliteration",
                      "title": "Romenagri: Devanagari through ACII to ASCII-7 Romenagri, as the 2026.10 oracle behaves",
                      "equality": "Two texts are equal when their byte sequences in the stated form (UTF-8, ACII or Romenagri) are equal.",
@@ -550,7 +550,7 @@ def extract_apcisr() -> dict:
     corpus.append({"file": "APCISR/test.aci", "sha256": sha256_file(ta), "lines": len(lines), "token_steps": steps,
                    "grid_bits_present": ok, "not_checked_rule_or_conjunct_context": skipped,
                    "grid_bits_absent": len(absent), "absent_steps": absent})
-    reading = {"_notice": NOTICE + " SPDX-License-Identifier: CC0-1.0", "generator": f"repsynth.lanes.oracles {VERSION}",
+    reading = {"_notice": NOTICE + " SPDX-License-Identifier: CC-BY-SA-4.0", "generator": f"repsynth.lanes.oracles {VERSION}",
                "oracle": {"repository": "hindawiai/chintamani", "commit": chint["commit"], "tree": chint["tree"],
                           "path": "APCISR/", "apcisr_h_sha256": sha256_file(ORACLE_ROOT / "apcisr" / "work" / "APCISR" / "apcisr.h")},
                "traced_build": {"repository": "hindawiai/hindawi2026.10", "commit": hind["commit"],
@@ -569,7 +569,7 @@ def apcisr_spec(r: dict) -> dict:
     o = r["oracle"]
     src = f"hindawiai/chintamani@{o['commit']}"
     return {
-        "_notice": NOTICE + " SPDX-License-Identifier: CC0-1.0",
+        "_notice": NOTICE + " SPDX-License-Identifier: CC-BY-SA-4.0",
         "identity": {"id": "apcisr_devanagari", "version": "0.3.0", "family": "script_structure",
                      "title": "APCISR 9-grid instance for Devanagari, as the oracle's chart and acii2cisr() define it",
                      "equality": "Two renditions are equal when their working maps (urdha, madhya, nimna per column) are equal.",
@@ -756,7 +756,7 @@ def extract_ayehandsum() -> dict:
             continue
         mine = aye_encode(a["rules"], r["sha3_256"])
         results.append({**r, "encoded_from_rules": mine, "rules_reproduce_oracle": mine == r["encoded"]})
-    reading = {"_notice": NOTICE + " SPDX-License-Identifier: CC0-1.0", "generator": f"repsynth.lanes.oracles {VERSION}",
+    reading = {"_notice": NOTICE + " SPDX-License-Identifier: CC-BY-SA-4.0", "generator": f"repsynth.lanes.oracles {VERSION}",
                "oracle": {"repository": AYE_SRC, "commit": main["commit"], "tree": main["tree"],
                           "driver": "ayesha encode|decode <alphabet>, inside AyeVDI (oracles/ayehandsum/run_in_ayevdi.sh)",
                           "corpus": {"source": step["stdout_raw"], "sha256": step["stdout_raw_sha256"],
@@ -778,7 +778,7 @@ def ayehandsum_spec(r: dict) -> dict:
     src = f"{AYE_SRC}@{o['commit']}"
     pinned = [a for a in r["alphabets"] if a["state"] == "read"]
     return {
-        "_notice": NOTICE + " SPDX-License-Identifier: CC0-1.0",
+        "_notice": NOTICE + " SPDX-License-Identifier: CC-BY-SA-4.0",
         "identity": {"id": "ayehandsum", "version": "0.3.0", "family": "numeric",
                      "title": "AyeHandSum (AyeCode): a hash digest written in a dynamic base over a chosen alphabet",
                      "equality": "Two encodings are equal when their strings are equal; they are equal exactly when the digests are.",
@@ -980,7 +980,7 @@ def extract_hindawi() -> dict:
                 rows.append(dict(zip(["sample", "stage", "exit", "bytes_out", "sha256_out", "note"], p)))
     chint_pin = (ORACLE_ROOT / "hindawi" / "work" / ".build" / "chintamani")
     pin = run_cmd(["git", "-C", str(chint_pin), "rev-parse", "HEAD"], timeout=30)["stdout"].strip()
-    reading = {"_notice": NOTICE + " SPDX-License-Identifier: CC0-1.0", "generator": f"repsynth.lanes.oracles {VERSION}",
+    reading = {"_notice": NOTICE + " SPDX-License-Identifier: CC-BY-SA-4.0", "generator": f"repsynth.lanes.oracles {VERSION}",
                "oracle": {"repository": "hindawiai/hindawi2026.10", "commit": main["commit"], "tree": main["tree"],
                           "chintamani_pinned_by_hindawi": pin, "fetched_by": "scripts/fetch.sh", "built_by": "scripts/build.sh"},
                "descriptor": desc, "round_trip_runs": {"record": "reports/oracles/hindawi.json, step shaili_round_trip",
@@ -997,7 +997,7 @@ def hindawi_spec(r: dict) -> dict:
     src = f"hindawiai/hindawi2026.10@{o['commit']}"
     ch = f"hindawiai/chintamani@{o['chintamani_pinned_by_hindawi']}"
     return {
-        "_notice": NOTICE + " SPDX-License-Identifier: CC0-1.0",
+        "_notice": NOTICE + " SPDX-License-Identifier: CC-BY-SA-4.0",
         "identity": {"id": "hindawi_shaili_pipeline", "version": "0.3.0", "family": "symbolic_pipeline",
                      "title": "Hindawi's composing pipeline per shaili, as opaque transforms run by Chintamani's drivers",
                      "equality": "Two pipelines are equal when every stage names the same transform with the same arguments in the same order.",

@@ -1,4 +1,4 @@
-<!-- © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<!-- Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0 -->
 # Panini Q: its interface as the quantum lane uses it (P12.3, QNT-03)
 
 Read from zistgah/paniniq at commit `ba7292c90ac73f9f69ddda7cfa3276e44895c956` (clone in .cache/assets/zistgah__paniniq, never edited).

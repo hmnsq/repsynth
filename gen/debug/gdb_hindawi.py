@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """GDB layer (WP-B1): symbols in the Latin transliteration and the original script, side by side.
 
 Load in GDB:   source gen/debug/gdb_hindawi.py      (with $ROMENAGRI pointing at a Romenagri build)
@@ -20,12 +20,20 @@ import translit  # noqa: E402
 
 
 class HBacktrace(gdb.Command):
-    """Backtrace with names in Latin transliteration and the original script."""
+    """Backtrace with names in Latin transliteration and the original script.
+
+    Traces: MRD DBG-01, DBG-02, DBG-03 | Design: DES-DBG-007
+    Tested by: none yet (phase 5 names one)
+    """
 
     def __init__(self):
+        """Traces: MRD DBG-01, DBG-02, DBG-03 | Design: DES-DBG-008
+        Tested by: none yet (phase 5 names one)"""
         super().__init__("hbt", gdb.COMMAND_STACK)
 
     def invoke(self, arg, from_tty):
+        """Traces: MRD DBG-01, DBG-02, DBG-03 | Design: DES-DBG-009
+        Tested by: none yet (phase 5 names one)"""
         f, i, frames = gdb.newest_frame(), 0, []
         while f is not None:
             frames.append(f)
@@ -38,12 +46,20 @@ class HBacktrace(gdb.Command):
 
 
 class HLocals(gdb.Command):
-    """Arguments and locals of the selected frame, with both name forms."""
+    """Arguments and locals of the selected frame, with both name forms.
+
+    Traces: MRD DBG-01, DBG-02, DBG-03 | Design: DES-DBG-010
+    Tested by: none yet (phase 5 names one)
+    """
 
     def __init__(self):
+        """Traces: MRD DBG-01, DBG-02, DBG-03 | Design: DES-DBG-011
+        Tested by: none yet (phase 5 names one)"""
         super().__init__("hlocals", gdb.COMMAND_DATA)
 
     def invoke(self, arg, from_tty):
+        """Traces: MRD DBG-01, DBG-02, DBG-03 | Design: DES-DBG-012
+        Tested by: none yet (phase 5 names one)"""
         fr = gdb.selected_frame()
         block, seen, rows = fr.block(), set(), []
         while block is not None and not block.is_global:
@@ -60,12 +76,20 @@ class HLocals(gdb.Command):
 
 
 class HName(gdb.Command):
-    """Show the native form of the names given."""
+    """Show the native form of the names given.
+
+    Traces: MRD DBG-01, DBG-02, DBG-03 | Design: DES-DBG-013
+    Tested by: none yet (phase 5 names one)
+    """
 
     def __init__(self):
+        """Traces: MRD DBG-01, DBG-02, DBG-03 | Design: DES-DBG-014
+        Tested by: none yet (phase 5 names one)"""
         super().__init__("hname", gdb.COMMAND_SUPPORT)
 
     def invoke(self, arg, from_tty):
+        """Traces: MRD DBG-01, DBG-02, DBG-03 | Design: DES-DBG-015
+        Tested by: none yet (phase 5 names one)"""
         names = arg.split()
         for n, v in translit.native_batch(names).items():
             print(f"{n} [{v}]")

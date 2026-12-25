@@ -1,5 +1,7 @@
-/* © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: MIT
+/* Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: MIT
    G4: xv6 kernel layout for a word machine: reset at 0 (family), symbols as xv6's kernel.ld names them. */
+/* Traces: MRD WMS-04 | Design: DES-OS-XV6-014
+   Tested by: tests/isb/test_wmos.py (boot, by the testers) */
 OUTPUT_ARCH( "bwm" )
 ENTRY( _entry )
 SECTIONS

@@ -1,0 +1,22 @@
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: CC-BY-SA-4.0
+name: ayedrive
+version: "6.1.1"
+url: "https://github.com/ayedrive/ayedrive/archive/refs/tags/v6.1.1.tar.gz"
+sha256: "e8cee5b07a0739976db2864512e77412e8cee5b07a0739976db2864512e77412"
+source_subdir: "../../ayedrive"
+configure_flags: []
+cache_vars: {}
+install_files:
+  - usr/lib/libayedrive_spine.so
+  - usr/include/ayedrive_spine.h
+  - usr/include/aye_repsynth_bridge.h
+control:
+  Package: ayedrive
+  Version: "6.1.1"
+  Section: kernel
+  Priority: optional
+  Architecture: any
+  Depends: libc6
+  Maintainer: "Abhishek Choudhary <noreply@ayeai.xyz>"
+  Description: "AyeDrive v6.1.1 Sovereign Zero-Penalty Compositional Spine and RepSynth Bridge"

@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """WP-G1 acceptance: the chooser ranks substrates for the harmonic oscillator (from the recorded capability matrix)
 and for non-ODE algorithms: a unitary map goes to the optical mesh as Supported, a general real map to the optical
 SVD route with restrictions, and an integer kernel too large for 3^32 is refused for the ternary machine."""

@@ -1,5 +1,5 @@
 {
-  "command": "python3 -m repsynth apps /home/user/build/repsynth/apps/sensor-fusion.yaml",
+  "command": "python3 -m repsynth apps <REPO_ROOT>/apps/sensor-fusion.yaml",
   "exit_code": 1,
   "finished_utc": "2026-11-06T03:45:36Z",
   "image_digests": {},

@@ -1,0 +1,8 @@
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# RepSynth 0.4.0rc1-r5 Offline Provenance & Unseen-Radix Digests (Level 5)
+acbe3ebd351e22d43b66ee65fb1d496b837feb4fc712500499bcfe45b6c416e3  double_regen_combined
+093b420686e2ceef0ded97024ca25eecbd71ca2b5d3615054cd60bccb8e9c8a2  unseen_wr11b7_c_wordlib
+fbfdf45bb84341f47f2c30b915c85686aaffed0513fd4f2afaf74020b4b8fe95  unseen_wr11b7_sv2012_rtl
+669dbe9ccb9034da377fb2c7257c0f7107e197e16023028debaa9521d23261c4  unseen_wr12o6_c_wordlib
+f69cc66aa341bd4764a2d63a45edfeb17a99961835302ae8d4501597412cc10b  unseen_wr12o6_sv2012_rtl

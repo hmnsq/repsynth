@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """CNF-05, P2.4: bounded proofs with Z3 at small widths. The balanced ternary pair encoding's trit
 adder (the carry rule of NUM-02 and Guidelines 8.3) is proved over all codes, and the n-trit ripple
 adder built from it is proved homomorphic with integer addition modulo 3^n for n up to 6."""

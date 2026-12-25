@@ -1,4 +1,4 @@
-<!-- © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<!-- Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0 -->
 # SHAKTI study: how a SHAKTI core can take an instruction extension (P5.6, HDL-06)
 
 Source read: the C-class core, https://gitlab.com/shaktiproject/cores/c-class at commit `f52775317b0e6c16272f5c42d3dd7d52282f0e65` (shallow clone in

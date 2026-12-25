@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """Item K: BURP's glossaries and keyword tables checked for consistency, without running an ingestion.
 
 Usage: python3 lanes/burp_glossary.py [--burp .cache/assets/hmnsq__burp] [--translate]
@@ -103,7 +103,7 @@ def main(argv=None) -> int:
     out.mkdir(parents=True, exist_ok=True)
     (out / "glossary_check.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     bad = {k: v for k, v in res.items() if not v["clean"]}
-    lines = ["<!-- © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC-BY-SA-4.0 -->",
+    lines = ["<!-- Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0 -->",
              "# BURP glossary and keyword-table check (item K)", "",
              f"{len(res)} languages read; {len(res) - len(bad)} clean; {len(bad)} with findings. Read only; nothing in BURP was edited.", "",
              "| Language | Keyword rule mismatches | Words with two keywords | Glossary merges | Glossary/keyword clashes |", "|---|---:|---:|---:|---:|"]

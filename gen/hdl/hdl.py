@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """Direct HDL generator (HDL-01, P5.1): SystemVerilog and VHDL-2008 units from a numeric specification.
 
 Balanced ternary: every unit decodes its operands trit by trit through the code table of the
@@ -16,7 +16,7 @@ recording accessor, so a read outside them fails with the path.
 from __future__ import annotations
 
 GENERATOR = "repsynth.gen.hdl 0.3.0"
-NOTICE = "© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI."
+NOTICE = "Copyright © 1993-2026 Abhishek Choudhary. All rights reserved."
 # Operations this generator can build. Which of them are built is the lane's promoted set.
 BT_OPS = ("add", "sub", "neg", "mul", "cmp", "shl", "shr", "from_int", "to_int")
 BIN_OPS = ("add", "mul")

@@ -1,10 +1,10 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """Gap 1 (release 0.3.3 plan): place the G1 QEMU text (gen/isb/priv_qemu.py) into the generated QEMU target of a word
 machine, and give its board a CLINT (mtime, mtimecmp, timer interrupt) and a `priv` machine property, so that
 `qemu-system-<m> -M <m>-board,priv=on` runs the RC2 privileged extension.
 
-overlay(name) reads the base target files under gen/isb/targets/<m>/qemu (QEMU v10.2.4 API) and returns
+overlay(name) reads the base target files under gen/isb/targets/<m>/qemu (QEMU 10.2.1 API since AD-13; written first against 10.2.4) and returns
 {path in the QEMU tree: new text}. Every edit uses an exact anchor; a missing anchor raises OverlayError naming it.
 write(name) writes the overlay to gen/isb/targets/<m>/qemu-priv/; repsynth's isb lane copies it over the derived QEMU
 tree when REPSYNTH_PRIV=1 (repsynth/lanes/isb.py step_qemu).
@@ -21,24 +21,32 @@ sys.path.insert(0, str(ROOT / "gen/isb"))
 import priv  # noqa: E402
 import priv_qemu  # noqa: E402
 
-NOTICE = "© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI."
+NOTICE = "Copyright © 1993-2026 Abhishek Choudhary. All rights reserved."
 TIMEBASE_HZ = 10_000_000
 BOOTINFO_OFFSET = 0xFFF000            # equal to gen/os/contract.py BOOTINFO_OFFSET (tests/isb/test_priv_qemu_target.py)
 BOOTINFO_MAGIC = 0x31304F4F42574D57
 
 
 class OverlayError(RuntimeError):
+    """Traces: MRD INT-02, ISB-01, REP-02, REP-03, WMS-01, SELF-05 | Design: DES-WM-QEMU-015
+    Tested by: none yet (phase 5 names one)"""
     pass
 
 
 def _sub(text: str, old: str, new: str, where: str) -> str:
+    """Traces: MRD INT-02, ISB-01, REP-02, REP-03, WMS-01, SELF-05 | Design: DES-WM-QEMU-016
+    Tested by: tests/isb/test_priv_qemu_target.py::test_files"""
     if old not in text:
         raise OverlayError(f"{where}: anchor not found: {old!r}")
     return text.replace(old, new, 1)
 
 
 def _func_span(text: str, signature: str, where: str) -> tuple[int, int]:
-    """Start and end (after the closing brace line) of the C function whose definition starts with signature."""
+    """Start and end (after the closing brace line) of the C function whose definition starts with signature.
+
+    Traces: MRD INT-02, ISB-01, REP-02, REP-03, WMS-01, SELF-05 | Design: DES-WM-QEMU-017
+    Tested by: none yet (phase 5 names one)
+    """
     i = text.find(signature)
     if i < 0:
         raise OverlayError(f"{where}: function not found: {signature!r}")
@@ -48,10 +56,14 @@ def _func_span(text: str, signature: str, where: str) -> tuple[int, int]:
     return i, j + 3
 
 
-def emit_board(p: dict) -> str:
+def _emit_board_0_3_3(p: dict) -> str:
     """hw/<m>/board.c: RAM, UART, finisher (as the base board) plus a CLINT at the contract's address and the `priv`
     machine property. The CLINT counts mtime at TIMEBASE_HZ from QEMU_CLOCK_VIRTUAL and raises CPU_INTERRUPT_HARD
-    while mtime >= mtimecmp."""
+    while mtime >= mtimecmp.
+
+    Traces: MRD INT-02, ISB-01, REP-02, REP-03, WMS-01, SELF-05 | Design: DES-WM-QEMU-018
+    Tested by: none yet (phase 5 names one)
+    """
     n, N = p["name"], p["name"].upper()
     mm = p["memory_map"]
     cl = p["priv"]["devices"]["clint"]
@@ -216,7 +228,16 @@ DEFINE_MACHINE("{n}-board", {n}_machine_init)
 
 
 def overlay(name: str) -> dict:
-    """{path: text} for the files of the QEMU tree that change for RC2 on machine name."""
+    """{path: text} for the files of the QEMU tree that change for RC2 on machine name.
+
+    Changed in phase 5: cpu.c gets the CPU's interrupt lines and the rule that takes them (DES-WM-QEMU-105, 106; F-11),
+    and the board is assembled from its parts (DES-WM-QEMU-107) with the interrupt controller and the virtio slots.
+    For twm41 the page walker reads each entry as a 64-bit integer of the binary memory, which is the image of the
+    entry through the link's translator (G.4), and its addresses are integers below 2^64; it needs no other change
+    (DES-TWM41-104).
+    Traces: MRD INT-02, ISB-01, REP-02, REP-03, WMS-01, SELF-05, D16 | Design: DES-WM-QEMU-019, DES-WM-QEMU-105, DES-WM-QEMU-106, DES-TWM41-104
+    Tested by: tests/isb/test_priv_qemu_target.py::test_files
+    """
     p = priv.derive_priv(name)
     n, N = name, name.upper()
     base = ROOT / f"gen/isb/targets/{n}/qemu"
@@ -235,7 +256,12 @@ def overlay(name: str) -> dict:
     out[f"{t}/cpu.h"] = cpu_h
 
     out[f"{t}/insn.decode"] = rd(f"{t}/insn.decode").rstrip("\n") + "\n\n# RC2 privileged instructions (gen/isb/priv_qemu.py)\n" + priv_qemu.emit_decode_lines(p)
-    out[f"{t}/translate.c"] = rd(f"{t}/translate.c").rstrip("\n") + "\n\n/* RC2 privileged instructions (gen/isb/priv_qemu.py) */\n" + priv_qemu.emit_trans_functions(p)
+    trans = priv_qemu.emit_trans_functions(p)
+    if not p.get("fast_path", True):
+        # an instance wider than one host word has no TCG register globals: dest() is a temporary that wb_flush() writes
+        # back as a word right after the helper that sets it (gen_qemu._limb_translate_c, DES-WM-QEMU-104; G.4)
+        trans = "\n".join(ln + ("\n    wb_flush();" if "(dest(a->rd)" in ln else "") for ln in trans.split("\n"))
+    out[f"{t}/translate.c"] = rd(f"{t}/translate.c").rstrip("\n") + "\n\n/* RC2 privileged instructions (gen/isb/priv_qemu.py) */\n" + trans
     h, c = priv_qemu.emit_helpers(p)
     out[f"{t}/helper.h"] = rd(f"{t}/helper.h").rstrip("\n") + "\n\n/* RC2 */\n" + h
     out[f"{t}/op_helper.c"] = (rd(f"{t}/op_helper.c").rstrip("\n")
@@ -249,19 +275,10 @@ def overlay(name: str) -> dict:
     cpu_c = cpu_c[:i] + '#include "system/memory.h"\n' + walk.replace("ldq_le_phys(cs->as, a + idx * 8)",
                                                                      "address_space_ldq_le(cs->as, a + idx * 8, MEMTXATTRS_UNSPECIFIED, NULL)") + cpu_c[j:]
     i, j = _func_span(cpu_c, f"static bool {n}_cpu_exec_interrupt(", f"{t}/cpu.c")
-    cpu_c = cpu_c[:i] + f"""static bool {n}_cpu_exec_interrupt(CPUState *cs, int interrupt_request)
-{{
-    CPU{N}State *env = cpu_env(cs);
-
-    /* timer interrupt: taken when status.MIE and ie.MTIE are set (RC2 draft) */
-    if ((interrupt_request & CPU_INTERRUPT_HARD) && (env->csr_status & (1ULL << 3)) && (env->csr_ie & (1ULL << 7))) {{
-        env->csr_ip |= 1ULL << 7;
-        {n}_trap_enter(env, (1ULL << 63) | {tint}, 0);
-        return true;
-    }}
-    return false;
-}}
-""" + cpu_c[j:]
+    # Changed in phase 5 (DES-WM-QEMU-105, 106): the CPU's two interrupt lines, and the rule that takes the external
+    # interrupt before the timer; the cause-7-only body of release 0.3.3 is replaced.
+    cpu_c = cpu_c[:i] + emit_exec_interrupt(p) + emit_cpu_irq_lines(p) + cpu_c[j:]
+    cpu_c = _sub(cpu_c, "    qemu_init_vcpu(cs);\n", f"    {n}_cpu_init_irq_lines(cs);\n    qemu_init_vcpu(cs);\n", f"{t}/cpu.c")
     i, j = _func_span(cpu_c, f"static bool {n}_cpu_has_work(", f"{t}/cpu.c")
     cpu_c = cpu_c[:i] + f"""static bool {n}_cpu_has_work(CPUState *cs)
 {{
@@ -285,6 +302,8 @@ def overlay(name: str) -> dict:
 
 
 def write(name: str) -> list:
+    """Traces: MRD INT-02, ISB-01, REP-02, REP-03, WMS-01, SELF-05 | Design: DES-WM-QEMU-020
+    Tested by: tests/test_resources.py::test_steps_are_measured, tests/text/test_console_firmware.py::test_font_and_keymap, tests/text/test_encoding_glibc.py::test_swap"""
     dest = ROOT / f"gen/isb/targets/{name}/qemu-priv"
     paths = []
     for rel, text in overlay(name).items():
@@ -293,6 +312,468 @@ def write(name: str) -> list:
         f.write_text(text)
         paths.append(str(f.relative_to(ROOT)))
     return paths
+
+
+
+# ---------------------------------------------------------------- design elements of phases 3 and 4 (docs/build/02_DESIGN.md)
+def emit_cpu_irq_lines(p: dict):
+    """→ CPU code: qdev_init_gpio_in (DEVICE (cpu), {m}_cpu_set_irq, 2); {m}_cpu_set_irq (void *opaque, int line, int level) sets or clears ip.MTIP (line 0) or ip.MEIP (line 1), then raises CPU_INTERRUPT_HARD when ip & ie is not zero and lowers it otherwise
+
+    Errors and invariants: level-sensitive: a device holds its line until served
+    Why a function of its own: the board's devices reach the CPU only through these lines
+    Traces: MRD WMS-01, SELF-05 | Design: DES-WM-QEMU-105
+    Tested by: tests/isb/test_irq_image.py::test_external_interrupt_taken
+    """
+    # The two lines of the CPU and the ip bit each one drives come from C-BOARD (cpu_lines) and the ip CSR's fields, so the
+    # emulator, the RTL (DES-WM-RTL-101) and the kernel read one table. The request to the CPU follows ip alone; ie and
+    # status.MIE are checked when the interrupt is taken (F-11), so an interrupt enabled later is still seen: the CSR
+    # instructions and mret end the translation block, and the main loop then calls {m}_cpu_exec_interrupt again.
+    b = priv.board_map(p["name"])
+    n, N = p["name"], p["name"].upper()
+    ip = next(c for c in p["priv"]["csrs"] if c["name"] == "ip")["fields"]
+    cases = "".join(f"    case {line}:\n        bit = 1ULL << {ip[field]};   /* ip.{field} */\n        break;\n"
+                    for line, field in sorted(b["cpu_lines"].items()))
+    return f"""
+/* RC2 interrupt lines (gen/isb/priv_qemu_target.py, DES-WM-QEMU-105): line {b['clint']['cpu_line']} is the CLINT's timer,
+ * line {b['pic']['cpu_line']} the interrupt controller's output. Level-sensitive: a device holds its line until it is served.
+ * The request to the CPU follows ip alone; ie and status.MIE are checked when the interrupt is taken. */
+static void {n}_cpu_set_irq(void *opaque, int line, int level)
+{{
+    CPUState *cs = CPU(opaque);
+    CPU{N}State *env = cpu_env(cs);
+    uint64_t bit;
+
+    switch (line) {{
+{cases}    default:
+        return;   /* only {len(b['cpu_lines'])} lines are created */
+    }}
+    if (level != 0) {{
+        env->csr_ip |= bit;
+    }} else {{
+        env->csr_ip &= ~bit;
+    }}
+    if (env->csr_ip != 0U) {{
+        cpu_interrupt(cs, CPU_INTERRUPT_HARD);
+    }} else {{
+        cpu_reset_interrupt(cs, CPU_INTERRUPT_HARD);
+    }}
+}}
+
+static void {n}_cpu_init_irq_lines(CPUState *cs)
+{{
+    qdev_init_gpio_in(DEVICE(cs), {n}_cpu_set_irq, {len(b['cpu_lines'])});
+}}
+"""
+
+
+def emit_exec_interrupt(p: dict):
+    """→ {m}_cpu_exec_interrupt: pending = ip & ie; when status.MIE and pending, take the external interrupt (11) before the timer (7)
+
+    Errors and invariants: never writes ip; the device lines own it
+    Why a function of its own: priority as in the privileged draft
+    Traces: MRD WMS-01 | Design: DES-WM-QEMU-106
+    Tested by: tests/isb/test_irq_image.py::test_external_before_timer
+    """
+    # Priority as in the privileged draft: the external interrupt before the timer. Codes and bits come from the draft.
+    n, N = p["name"], p["name"].upper()
+    csr = {c["name"]: c for c in p["priv"]["csrs"]}
+    irq = p["priv"]["traps"]["interrupts"]
+    mie, meip, mtip = csr["status"]["fields"]["MIE"], csr["ip"]["fields"]["MEIP"], csr["ip"]["fields"]["MTIP"]
+    return f"""static bool {n}_cpu_exec_interrupt(CPUState *cs, int interrupt_request)
+{{
+    CPU{N}State *env = cpu_env(cs);
+    uint64_t pending = env->csr_ip & env->csr_ie;
+
+    /* RC2 draft: an interrupt is taken when status.MIE is set and its ip and ie bits are both set; the external
+     * interrupt (cause {irq['external']}) before the timer (cause {irq['timer']}). ip is never written here: the device lines own it
+     * (DES-WM-QEMU-106). */
+    if (((interrupt_request & CPU_INTERRUPT_HARD) == 0) || ((env->csr_status & (1ULL << {mie})) == 0U) || (pending == 0U)) {{
+        return false;
+    }}
+    if ((pending & (1ULL << {meip})) != 0U) {{
+        {n}_trap_enter(env, (1ULL << 63) | {irq['external']}ULL, 0);
+    }} else if ((pending & (1ULL << {mtip})) != 0U) {{
+        {n}_trap_enter(env, (1ULL << 63) | {irq['timer']}ULL, 0);
+    }} else {{
+        return false;
+    }}
+    return true;
+}}
+"""
+
+
+def emit_board_memory(p: dict):
+    """C-BOARD → the parts of hw/<m>/board.c: the UART's interrupt goes to PIC line 0 (serial_mm_init (…, qdev_get_gpio_in (pic, 0), …)); the CLINT drives CPU line 0; the PIC (qdev_new (TYPE_GOLDFISH_PIC), sysbus_mmio_map, sysbus_connect_irq (pic, 0, qdev_get_gpio_in (DEVICE (cpu), 1))); eight virtio-mmio slots (qdev_new (TYPE_VIRTIO_MMIO), force-legacy false, PIC lines 1 to 8)
+
+    Errors and invariants: addresses and lines only from C-BOARD
+    Why a function of its own: one function per board part
+    Traces: MRD SELF-05, D17 | Design: DES-WM-QEMU-107
+    Tested by: tests/isb/test_irq_image.py::test_board_parts_compile, tests/os/test_virtio_boot.py::test_root_on_virtio
+    """
+    # The first part carries the file's notice, every include and the constants of the whole board, all from C-BOARD, then
+    # the RAM banks (F-10): the low bank at the RAM base up to the lowest device, the rest in the high bank. QEMU allocates
+    # ms->ram as one block; the two banks are aliases into it, so -m keeps its meaning.
+    b = priv.board_map(p["name"])
+    n, N = p["name"], p["name"].upper()
+    r, cl, pic = b["ram"], b["clint"], b["pic"]
+    return f"""/*
+ * {NOTICE}
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ *
+ * {n}-board with the RC2 privileged extension: RAM in one or two banks, a 16550 UART, the sifive_test finisher, a
+ * CLINT, QEMU's goldfish PIC and {len(b['virtio'])} virtio-mmio slots. Generated by gen/isb/priv_qemu_target.py from C-BOARD
+ * (gen/isb/priv.py board_map). Do not edit.
+ */
+#include "qemu/osdep.h"
+#include "qemu/units.h"
+#include "qemu/timer.h"
+#include "qemu/cutils.h"
+#include "qemu/bswap.h"
+#include "qapi/error.h"
+#include "qemu/error-report.h"
+#include "hw/boards.h"
+#include "hw/loader.h"
+#include "hw/irq.h"
+#include "hw/sysbus.h"
+#include "hw/qdev-properties.h"
+#include "hw/char/serial-mm.h"
+#include "hw/misc/sifive_test.h"
+#include "hw/intc/goldfish_pic.h"
+#include "hw/virtio/virtio-mmio.h"
+#include "system/system.h"
+#include "system/address-spaces.h"
+#include "system/memory.h"
+#include "exec/cpu-interrupt.h"
+#include "cpu.h"
+
+#define {N}_RAM_BASE 0x{r['base']:X}
+#define {N}_RAM_SIZE 0x{r['size']:X}
+#define {N}_RAM_LOW_MAX 0x{r['low_max']:X}ULL
+#define {N}_RAM_HIGH_BASE 0x{r['high_base']:X}ULL
+#define {N}_UART_BASE 0x{b['uart']['base']:X}
+#define {N}_UART_LINE {b['uart']['line']}
+#define {N}_EXIT_BASE 0x{b['finisher']['base']:X}
+#define {N}_CLINT_BASE 0x{cl['base']:X}
+#define {N}_CLINT_SIZE 0x{cl['size']:X}
+#define {N}_CLINT_MTIMECMP 0x{cl['mtimecmp']:X}
+#define {N}_CLINT_MTIME 0x{cl['mtime']:X}
+#define {N}_CLINT_CPU_LINE {cl['cpu_line']}
+#define {N}_TIMEBASE_HZ {TIMEBASE_HZ}
+#define {N}_PIC_BASE 0x{pic['base']:X}
+#define {N}_PIC_CPU_LINE {pic['cpu_line']}
+#define {N}_VIRTIO_BASE 0x{b['virtio'][0]['base']:X}
+#define {N}_VIRTIO_STRIDE 0x{(b['virtio'][1]['base'] - b['virtio'][0]['base']) if len(b['virtio']) > 1 else 0:X}
+#define {N}_VIRTIO_COUNT {len(b['virtio'])}
+#define {N}_VIRTIO_LINE0 {b['virtio'][0]['line']}
+
+/* RAM: the low bank up to the lowest device; the rest, if any, in the high bank above every device (F-10) */
+static uint64_t {n}_ram_low_size(const MachineState *ms)
+{{
+    return (ms->ram_size < {N}_RAM_LOW_MAX) ? ms->ram_size : {N}_RAM_LOW_MAX;
+}}
+
+static void {n}_board_memory(MachineState *ms, MemoryRegion *sysmem)
+{{
+    uint64_t low = {n}_ram_low_size(ms);
+    MemoryRegion *ram_low = g_new(MemoryRegion, 1);
+
+    memory_region_init_alias(ram_low, NULL, "{n}.ram-low", ms->ram, 0, low);
+    memory_region_add_subregion(sysmem, {N}_RAM_BASE, ram_low);
+    if (ms->ram_size > low) {{
+        MemoryRegion *ram_high = g_new(MemoryRegion, 1);
+
+        memory_region_init_alias(ram_high, NULL, "{n}.ram-high", ms->ram, low, ms->ram_size - low);
+        memory_region_add_subregion(sysmem, {N}_RAM_HIGH_BASE, ram_high);
+    }}
+}}
+"""
+
+
+def emit_board_uart(p: dict):
+    """C-BOARD → the parts of hw/<m>/board.c: the UART's interrupt goes to PIC line 0 (serial_mm_init (…, qdev_get_gpio_in (pic, 0), …)); the CLINT drives CPU line 0; the PIC (qdev_new (TYPE_GOLDFISH_PIC), sysbus_mmio_map, sysbus_connect_irq (pic, 0, qdev_get_gpio_in (DEVICE (cpu), 1))); eight virtio-mmio slots (qdev_new (TYPE_VIRTIO_MMIO), force-legacy false, PIC lines 1 to 8)
+
+    Errors and invariants: addresses and lines only from C-BOARD
+    Why a function of its own: one function per board part
+    Traces: MRD SELF-05, D17 | Design: DES-WM-QEMU-107
+    Tested by: tests/isb/test_irq_image.py::test_board_parts_compile, tests/os/test_virtio_boot.py::test_root_on_virtio
+    """
+    n = p["name"]
+    N = n.upper()
+    return f"""
+/* the 16550 UART: its interrupt goes to PIC line {N}_UART_LINE */
+static void {n}_board_uart(MemoryRegion *sysmem, DeviceState *pic)
+{{
+    serial_mm_init(sysmem, {N}_UART_BASE, 0, qdev_get_gpio_in(pic, {N}_UART_LINE), 115200, serial_hd(0),
+                   DEVICE_LITTLE_ENDIAN);
+}}
+"""
+
+
+def emit_board_finisher(p: dict):
+    """C-BOARD → the parts of hw/<m>/board.c: the UART's interrupt goes to PIC line 0 (serial_mm_init (…, qdev_get_gpio_in (pic, 0), …)); the CLINT drives CPU line 0; the PIC (qdev_new (TYPE_GOLDFISH_PIC), sysbus_mmio_map, sysbus_connect_irq (pic, 0, qdev_get_gpio_in (DEVICE (cpu), 1))); eight virtio-mmio slots (qdev_new (TYPE_VIRTIO_MMIO), force-legacy false, PIC lines 1 to 8)
+
+    Errors and invariants: addresses and lines only from C-BOARD
+    Why a function of its own: one function per board part
+    Traces: MRD SELF-05, D17 | Design: DES-WM-QEMU-107
+    Tested by: tests/isb/test_irq_image.py::test_board_parts_compile, tests/os/test_virtio_boot.py::test_root_on_virtio
+    """
+    n = p["name"]
+    N = n.upper()
+    return f"""
+/* the sifive_test finisher: a 32-bit write ends the run (the family's exit device) */
+static void {n}_board_finisher(void)
+{{
+    sifive_test_create({N}_EXIT_BASE);
+}}
+"""
+
+
+def emit_board_clint(p: dict):
+    """C-BOARD → the parts of hw/<m>/board.c: the UART's interrupt goes to PIC line 0 (serial_mm_init (…, qdev_get_gpio_in (pic, 0), …)); the CLINT drives CPU line 0; the PIC (qdev_new (TYPE_GOLDFISH_PIC), sysbus_mmio_map, sysbus_connect_irq (pic, 0, qdev_get_gpio_in (DEVICE (cpu), 1))); eight virtio-mmio slots (qdev_new (TYPE_VIRTIO_MMIO), force-legacy false, PIC lines 1 to 8)
+
+    Errors and invariants: addresses and lines only from C-BOARD
+    Why a function of its own: one function per board part
+    Traces: MRD SELF-05, D17 | Design: DES-WM-QEMU-107
+    Tested by: tests/isb/test_irq_image.py::test_board_parts_compile, tests/os/test_virtio_boot.py::test_root_on_virtio
+    """
+    # The carried CLINT (DES-WM-QEMU-018), changed in one place: it drives CPU line {clint cpu_line} (ip.MTIP) through a
+    # qemu_irq instead of calling cpu_interrupt itself, so the CPU's lines own ip (DES-WM-QEMU-105, 106).
+    n = p["name"]
+    N = n.upper()
+    return f"""
+/* the CLINT: mtime counts at {N}_TIMEBASE_HZ from QEMU_CLOCK_VIRTUAL; while mtime >= mtimecmp it holds CPU line
+ * {N}_CLINT_CPU_LINE (ip.MTIP) */
+typedef struct {{
+    qemu_irq irq;
+    QEMUTimer *timer;
+    uint64_t mtimecmp;
+}} {N}Clint;
+
+static {N}Clint {n}_clint;
+static bool {n}_priv = true;
+
+static uint64_t {n}_mtime(void)
+{{
+    return muldiv64(qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL), {N}_TIMEBASE_HZ, NANOSECONDS_PER_SECOND);
+}}
+
+static void {n}_clint_update(void)
+{{
+    uint64_t now = {n}_mtime();
+    if (now >= {n}_clint.mtimecmp) {{
+        qemu_set_irq({n}_clint.irq, 1);
+        timer_del({n}_clint.timer);
+    }} else {{
+        qemu_set_irq({n}_clint.irq, 0);
+        timer_mod({n}_clint.timer, qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) +
+                  muldiv64({n}_clint.mtimecmp - now, NANOSECONDS_PER_SECOND, {N}_TIMEBASE_HZ));
+    }}
+}}
+
+static void {n}_clint_tick(void *opaque)
+{{
+    {n}_clint_update();
+}}
+
+static uint64_t {n}_clint_read(void *opaque, hwaddr addr, unsigned size)
+{{
+    if (addr == {N}_CLINT_MTIME) {{
+        return {n}_mtime();
+    }}
+    if (addr == {N}_CLINT_MTIMECMP) {{
+        return {n}_clint.mtimecmp;
+    }}
+    return 0;
+}}
+
+static void {n}_clint_write(void *opaque, hwaddr addr, uint64_t v, unsigned size)
+{{
+    if (addr == {N}_CLINT_MTIMECMP) {{
+        {n}_clint.mtimecmp = v;
+        {n}_clint_update();
+    }}
+}}
+
+static const MemoryRegionOps {n}_clint_ops = {{
+    .read = {n}_clint_read,
+    .write = {n}_clint_write,
+    .endianness = DEVICE_LITTLE_ENDIAN,
+    .valid = {{ .min_access_size = 8, .max_access_size = 8 }},
+}};
+
+static void {n}_board_clint(MemoryRegion *sysmem, CPUState *cpu)
+{{
+    MemoryRegion *clint = g_new(MemoryRegion, 1);
+
+    {n}_clint.irq = qdev_get_gpio_in(DEVICE(cpu), {N}_CLINT_CPU_LINE);
+    {n}_clint.mtimecmp = UINT64_MAX;
+    {n}_clint.timer = timer_new_ns(QEMU_CLOCK_VIRTUAL, {n}_clint_tick, NULL);
+    if ({n}_priv) {{
+        memory_region_init_io(clint, NULL, &{n}_clint_ops, NULL, "{n}.clint", {N}_CLINT_SIZE);
+        memory_region_add_subregion(sysmem, {N}_CLINT_BASE, clint);
+    }}
+}}
+"""
+
+
+def emit_board_pic(p: dict):
+    """C-BOARD → the parts of hw/<m>/board.c: the UART's interrupt goes to PIC line 0 (serial_mm_init (…, qdev_get_gpio_in (pic, 0), …)); the CLINT drives CPU line 0; the PIC (qdev_new (TYPE_GOLDFISH_PIC), sysbus_mmio_map, sysbus_connect_irq (pic, 0, qdev_get_gpio_in (DEVICE (cpu), 1))); eight virtio-mmio slots (qdev_new (TYPE_VIRTIO_MMIO), force-legacy false, PIC lines 1 to 8)
+
+    Errors and invariants: addresses and lines only from C-BOARD
+    Why a function of its own: one function per board part
+    Traces: MRD SELF-05, D17 | Design: DES-WM-QEMU-107
+    Tested by: tests/isb/test_irq_image.py::test_board_parts_compile, tests/os/test_virtio_boot.py::test_root_on_virtio
+    """
+    # QEMU's goldfish PIC, used unchanged (AD-02): 32 level-sensitive inputs, one output, wired to the CPU's external line.
+    n = p["name"]
+    N = n.upper()
+    return f"""
+/* the interrupt controller: QEMU's goldfish PIC, unchanged; its output holds CPU line {N}_PIC_CPU_LINE (ip.MEIP) */
+static DeviceState *{n}_board_pic(CPUState *cpu)
+{{
+    DeviceState *pic = qdev_new(TYPE_GOLDFISH_PIC);
+    SysBusDevice *sbd = SYS_BUS_DEVICE(pic);
+
+    sysbus_realize_and_unref(sbd, &error_fatal);
+    sysbus_mmio_map(sbd, 0, {N}_PIC_BASE);
+    sysbus_connect_irq(sbd, 0, qdev_get_gpio_in(DEVICE(cpu), {N}_PIC_CPU_LINE));
+    return pic;
+}}
+"""
+
+
+def emit_board_virtio(p: dict):
+    """C-BOARD → the parts of hw/<m>/board.c: the UART's interrupt goes to PIC line 0 (serial_mm_init (…, qdev_get_gpio_in (pic, 0), …)); the CLINT drives CPU line 0; the PIC (qdev_new (TYPE_GOLDFISH_PIC), sysbus_mmio_map, sysbus_connect_irq (pic, 0, qdev_get_gpio_in (DEVICE (cpu), 1))); eight virtio-mmio slots (qdev_new (TYPE_VIRTIO_MMIO), force-legacy false, PIC lines 1 to 8)
+
+    Errors and invariants: addresses and lines only from C-BOARD
+    Why a function of its own: one function per board part
+    Traces: MRD SELF-05, D17 | Design: DES-WM-QEMU-107
+    Tested by: tests/isb/test_irq_image.py::test_board_parts_compile, tests/os/test_virtio_boot.py::test_root_on_virtio
+    """
+    # Generic virtio-mmio transports, as QEMU's m68k virt board makes them (F-03); a -device virtio-blk-device or
+    # virtio-net-device on the command line takes the first free slot.
+    n = p["name"]
+    N = n.upper()
+    return f"""
+/* {N}_VIRTIO_COUNT virtio-mmio slots, modern (force-legacy off), slot i on PIC line {N}_VIRTIO_LINE0 + i */
+static void {n}_board_virtio(DeviceState *pic)
+{{
+    int i;
+
+    for (i = 0; i < {N}_VIRTIO_COUNT; i++) {{
+        DeviceState *dev = qdev_new(TYPE_VIRTIO_MMIO);
+        SysBusDevice *sbd = SYS_BUS_DEVICE(dev);
+
+        qdev_prop_set_bit(dev, "force-legacy", false);
+        sysbus_realize_and_unref(sbd, &error_fatal);
+        sysbus_mmio_map(sbd, 0, {N}_VIRTIO_BASE + ((hwaddr) i * {N}_VIRTIO_STRIDE));
+        sysbus_connect_irq(sbd, 0, qdev_get_gpio_in(pic, {N}_VIRTIO_LINE0 + i));
+    }}
+}}
+"""
+
+
+def emit_board_init(p: dict):
+    """C-BOARD → the parts of hw/<m>/board.c: the UART's interrupt goes to PIC line 0 (serial_mm_init (…, qdev_get_gpio_in (pic, 0), …)); the CLINT drives CPU line 0; the PIC (qdev_new (TYPE_GOLDFISH_PIC), sysbus_mmio_map, sysbus_connect_irq (pic, 0, qdev_get_gpio_in (DEVICE (cpu), 1))); eight virtio-mmio slots (qdev_new (TYPE_VIRTIO_MMIO), force-legacy false, PIC lines 1 to 8)
+
+    Errors and invariants: addresses and lines only from C-BOARD
+    Why a function of its own: one function per board part
+    Traces: MRD SELF-05, D17 | Design: DES-WM-QEMU-107
+    Tested by: tests/isb/test_irq_image.py::test_board_parts_compile, tests/os/test_virtio_boot.py::test_root_on_virtio
+    """
+    # The board's init calls the parts in order, then loads the kernel into the low bank, the initramfs (at the start of
+    # the high bank when there is one, F-10; otherwise in the top half of the low bank, as before) and writes the boot
+    # information block the kernel reads (gen/os/contract.py). The class gains the alias <m> (F-12).
+    n = p["name"]
+    N = n.upper()
+    return f"""
+static void {n}_board_init(MachineState *ms)
+{{
+    MemoryRegion *sysmem = get_system_memory();
+    CPUState *cpu = cpu_create(ms->cpu_type);
+    DeviceState *pic;
+    uint64_t low;
+
+    {n}_board_memory(ms, sysmem);
+    pic = {n}_board_pic(cpu);
+    {n}_board_uart(sysmem, pic);
+    {n}_board_finisher();
+    {n}_board_clint(sysmem, cpu);
+    {n}_board_virtio(pic);
+    low = {n}_ram_low_size(ms);
+    if (ms->kernel_filename) {{
+        if (load_image_targphys(ms->kernel_filename, {N}_RAM_BASE, low, &error_fatal) < 0) {{
+            error_report("could not load image '%s'", ms->kernel_filename);
+            exit(1);
+        }}
+    }}
+    {{
+        /* boot information block for the kernel (gen/os/contract.py): magic, RAM size, initrd start and size, command line */
+        uint64_t info[4] = {{ cpu_to_le64(0x{BOOTINFO_MAGIC:X}ULL), cpu_to_le64(ms->ram_size), 0, 0 }};
+        char cmdline[256] = {{ 0 }};
+        if (ms->initrd_filename) {{
+            hwaddr at;
+            uint64_t room;
+            ssize_t sz;
+            if (ms->ram_size > low) {{          /* the high bank: the initramfs at its start */
+                at = {N}_RAM_HIGH_BASE;
+                room = ms->ram_size - low;
+            }} else {{                          /* one bank: the top half, as before */
+                at = {N}_RAM_BASE + low / 2;
+                room = low / 2;
+            }}
+            sz = load_image_targphys(ms->initrd_filename, at, room, &error_fatal);
+            if (sz < 0) {{
+                error_report("could not load initrd '%s'", ms->initrd_filename);
+                exit(1);
+            }}
+            info[2] = cpu_to_le64(at);
+            info[3] = cpu_to_le64(sz);
+        }}
+        if (ms->kernel_cmdline) {{
+            pstrcpy(cmdline, sizeof cmdline, ms->kernel_cmdline);
+        }}
+        address_space_write(&address_space_memory, {N}_RAM_BASE + 0x{BOOTINFO_OFFSET:X}, MEMTXATTRS_UNSPECIFIED, info, sizeof info);
+        address_space_write(&address_space_memory, {N}_RAM_BASE + 0x{BOOTINFO_OFFSET:X} + sizeof info, MEMTXATTRS_UNSPECIFIED, cmdline, sizeof cmdline);
+    }}
+}}
+
+static bool {n}_get_priv(Object *obj, Error **errp)
+{{
+    return {n}_priv;
+}}
+
+static void {n}_set_priv(Object *obj, bool value, Error **errp)
+{{
+    {n}_priv = value;
+}}
+
+static void {n}_machine_init(MachineClass *mc)
+{{
+    mc->desc = "{n} word machine board with the RC2 privileged extension";
+    mc->alias = "{n}";
+    mc->init = {n}_board_init;
+    mc->default_cpu_type = TYPE_{N}_CPU;
+    mc->default_ram_size = {N}_RAM_SIZE;
+    mc->default_ram_id = "{n}.ram";
+    mc->is_default = true;
+    object_class_property_add_bool(OBJECT_CLASS(mc), "priv", {n}_get_priv, {n}_set_priv);
+    object_class_property_set_description(OBJECT_CLASS(mc), "priv", "RC2 privileged extension and CLINT (default on)");
+}}
+
+DEFINE_MACHINE("{n}-board", {n}_machine_init)
+"""
+
+
+def emit_board(p: dict) -> str:
+    """C-BOARD → the parts of hw/<m>/board.c: the UART's interrupt goes to PIC line 0 (serial_mm_init (…, qdev_get_gpio_in (pic, 0), …)); the CLINT drives CPU line 0; the PIC (qdev_new (TYPE_GOLDFISH_PIC), sysbus_mmio_map, sysbus_connect_irq (pic, 0, qdev_get_gpio_in (DEVICE (cpu), 1))); eight virtio-mmio slots (qdev_new (TYPE_VIRTIO_MMIO), force-legacy false, PIC lines 1 to 8)
+
+    Errors and invariants: addresses and lines only from C-BOARD
+    Why a function of its own: one function per board part
+    Traces: MRD SELF-05, D17 | Design: DES-WM-QEMU-107
+    Tested by: tests/isb/test_irq_image.py::test_board_parts_compile, tests/os/test_virtio_boot.py::test_root_on_virtio
+    """
+    return "".join([emit_board_memory(p), emit_board_uart(p), emit_board_finisher(p), emit_board_clint(p), emit_board_pic(p), emit_board_virtio(p), emit_board_init(p)])
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 # V1: verification baseline after the stop of 4 November. Reruns each packet's acceptance with the lane's own
 # step, under the measured runner (PRF-01), cheapest first, one heavy build at a time (GLB-02).
 repsynth-base | python3 -m repsynth.acceptance P0.6 P0.5 P0.4

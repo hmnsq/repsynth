@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """WP-A3 and WP-A6: a new text encoding through glibc's own iconv, then boot to first login with it.
 
 Usage: python3 lanes/text_e2e.py [--spec spec/reps/text/swap_ab.yaml] [--step glibc|busybox|image|boot|all]
@@ -41,6 +41,8 @@ CROSS = "riscv64-linux-gnu-"
 
 
 def run(cmd, cwd=None, log=None, env=None, timeout=7200) -> int:
+    """Traces: MRD INT-19, TXT-01, TXT-02, TXT-03 | Design: DES-TXT-018
+    Tested by: tests/ai/test_tokenizer_harness.py::test_roundtrip_and_reload, tests/debug/test_gdb_cpp.py::test_split, tests/debug/test_gdb_hindawi.py::test_both_forms"""
     with open(log, "a") if log else subprocess.DEVNULL as f:
         if log:
             f.write(f"$ {cmd if isinstance(cmd, str) else ' '.join(map(str, cmd))}\n")
@@ -49,6 +51,8 @@ def run(cmd, cwd=None, log=None, env=None, timeout=7200) -> int:
 
 
 def insert_after(path: Path, pattern: str, line: str) -> None:
+    """Traces: MRD INT-19, TXT-01, TXT-02, TXT-03 | Design: DES-TXT-019
+    Tested by: none yet (phase 5 names one)"""
     text = path.read_text().splitlines(keepends=True)
     hits = [i for i, l in enumerate(text) if re.search(pattern, l)]
     if not hits:
@@ -63,6 +67,8 @@ def insert_after(path: Path, pattern: str, line: str) -> None:
 
 
 def step_glibc(t) -> dict:
+    """Traces: MRD INT-19, TXT-01, TXT-02, TXT-03 | Design: DES-TXT-020
+    Tested by: none yet (phase 5 names one)"""
     src, bld, stage, log = W / "glibc-src", W / "glibc-build", W / "stage", W / "glibc.log"
     if not src.exists():
         if run(["git", "clone", "-q", "--depth", "1", "--branch", GLIBC_TAG, GLIBC_URL, str(src)], log=log):
@@ -84,6 +90,8 @@ def step_glibc(t) -> dict:
 
 
 def step_busybox() -> dict:
+    """Traces: MRD INT-19, TXT-01, TXT-02, TXT-03 | Design: DES-TXT-021
+    Tested by: none yet (phase 5 names one)"""
     d, log = W / "busybox", W / "busybox.log"
     if not d.exists():
         W.mkdir(parents=True, exist_ok=True)
@@ -94,7 +102,7 @@ def step_busybox() -> dict:
     return {"ok": rc == 0 and (d / "busybox").exists(), "log": str(log)}
 
 
-CHECK_C = r'''/* © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: GPL-3.0-or-later
+CHECK_C = r'''/* Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: GPL-3.0-only
    e2e_check: convert "ABBA abba" from UTF-8 with glibc's iconv to the encoding named on the command line. */
 #include <iconv.h>
 #include <stdio.h>
@@ -115,6 +123,8 @@ int main (int argc, char **argv)
 
 
 def step_image(t) -> dict:
+    """Traces: MRD INT-19, TXT-01, TXT-02, TXT-03 | Design: DES-TXT-022
+    Tested by: none yet (phase 5 names one)"""
     root, log = W / "rootfs", W / "image.log"
     if root.exists():
         shutil.rmtree(root)
@@ -148,6 +158,8 @@ def step_image(t) -> dict:
 
 
 def step_boot(t) -> dict:
+    """Traces: MRD INT-19, TXT-01, TXT-02, TXT-03 | Design: DES-TXT-023
+    Tested by: none yet (phase 5 names one)"""
     want = " ".join(f"{b:02x}" for b in t.encode("ABBA abba"))
     script = W / "boot.exp"
     script.write_text(f"""set timeout 240
@@ -166,6 +178,8 @@ puts "GOT $got"
 
 
 def main(argv=None) -> int:
+    """Traces: MRD INT-19, TXT-01, TXT-02, TXT-03 | Design: DES-TXT-024
+    Tested by: tests/ai/test_tokenizer_harness.py::test_roundtrip_and_reload, tests/debug/test_gdb_cpp.py::test_split, tests/debug/test_gdb_hindawi.py::test_both_forms"""
     ap = argparse.ArgumentParser()
     ap.add_argument("--spec", default="spec/reps/text/swap_ab.yaml")
     ap.add_argument("--step", default="all", choices=["glibc", "busybox", "image", "boot", "all"])

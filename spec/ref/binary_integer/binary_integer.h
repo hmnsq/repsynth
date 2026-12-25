@@ -1,5 +1,5 @@
-/* © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
- * SPDX-License-Identifier: GPL-3.0-or-later */
+/* Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+ * SPDX-License-Identifier: GPL-3.0-only */
 #ifndef BINARY_INTEGER_H
 #define BINARY_INTEGER_H
 #include <stdint.h>

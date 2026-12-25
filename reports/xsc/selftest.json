@@ -5,7 +5,7 @@
   },
   "wrong scale factor (analogue)": {
     "caught": true,
-    "refusal": "refused at compile time: SEMANTIC at elements[1]: integrator I_x: d/dt(x) = 1.9999962161884728 but its inputs give 2.039996140512242 at t = 11.78 (deviation 1.569e-2 of its scale > 0.000001)\n    at compilePatch (file:///home/user/build/anasim/docs/src/an"
+    "refusal": "refused at compile time: SEMANTIC at elements[1]: integrator I_x: d/dt(x) = 1.9999962161884728 but its inputs give 2.039996140512242 at t = 11.78 (deviation 1.569e-2 of its scale > 0.000001)\n    at compilePatch (file://<BUILD_ROOT>/anasim/docs/src/an"
   },
   "wrong scale factor (digital)": {
     "caught": true,

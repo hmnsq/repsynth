@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """G1 RC2 QEMU generators (docs/DESIGNS_OPEN_ITEMS.md G1). Each function takes PRIV, the dict of
 gen/isb/priv.py derive_priv(name) (the machine instance plus its 'priv' block and the privileged instructions with
 allocated opcodes), and returns C or decodetree text to add to the generated target gen/isb/targets/<m>/qemu/target/<m>/.
@@ -9,20 +9,28 @@ Self-contained: no function reads files or other functions' output; the text the
 Paired tests: tests/isb/test_priv_qemu.py (written, not run)."""
 from __future__ import annotations
 
-N = "© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI."
+N = "Copyright © 1993-2026 Abhishek Choudhary. All rights reserved."
 
 
 def _names(priv: dict):
+    """Traces: MRD INT-02, ISB-01, REP-02, REP-03, WMS-01, SELF-05 | Design: DES-WM-QEMU-007
+    Tested by: none yet (phase 5 names one)"""
     m = priv["name"]
     return m, m.upper()
 
 
 def _priv_ins(priv: dict) -> list:
+    """Traces: MRD INT-02, ISB-01, REP-02, REP-03, WMS-01, SELF-05 | Design: DES-WM-QEMU-008
+    Tested by: none yet (phase 5 names one)"""
     return [i for i in priv["instructions"] if i.get("privileged")]
 
 
 def emit_cpu_state(priv: dict) -> str:
-    """Fields to add inside CPUArchState: one uint64_t per CSR, the current mode and the CLINT registers."""
+    """Fields to add inside CPUArchState: one uint64_t per CSR, the current mode and the CLINT registers.
+
+    Traces: MRD INT-02, ISB-01, REP-02, REP-03, WMS-01, SELF-05 | Design: DES-WM-QEMU-009
+    Tested by: tests/isb/test_priv_qemu.py::test_every_csr_once_in_read_switch
+    """
     lines = [f"    uint64_t csr_{c['name']};   /* 0x{c['number']:03X} */" for c in priv["priv"]["csrs"]]
     lines += ["    uint64_t mode;          /* 3 = M, 0 = U (RC2 modes) */",
               "    uint64_t mtimecmp;      /* CLINT */"]
@@ -31,7 +39,11 @@ def emit_cpu_state(priv: dict) -> str:
 
 def emit_csr_c(priv: dict) -> str:
     """csr.c: <m>_csr_read and <m>_csr_write, a switch over the CSR numbers; any CSR access outside M mode, a write
-    to a read-only CSR or an unknown number raises illegal_instruction (cause from the spec)."""
+    to a read-only CSR or an unknown number raises illegal_instruction (cause from the spec).
+
+    Traces: MRD INT-02, ISB-01, REP-02, REP-03, WMS-01, SELF-05 | Design: DES-WM-QEMU-010
+    Tested by: tests/isb/test_priv_qemu.py::test_every_csr_once_in_read_switch
+    """
     m, M = _names(priv)
     ill = priv["priv"]["traps"]["exceptions"]["illegal_instruction"]
     rd, wr = [], []
@@ -75,7 +87,11 @@ void {m}_csr_write(CPU{M}State *env, int csr, uint64_t v, uintptr_t ra)
 
 def emit_decode_lines(priv: dict) -> str:
     """insn.decode lines: opcode bits from the allocation in derive_priv; I-format CSR ops use @i (imm = CSR number),
-    the others are fixed words with every other bit zero."""
+    the others are fixed words with every other bit zero.
+
+    Traces: MRD INT-02, ISB-01, REP-02, REP-03, WMS-01, SELF-05 | Design: DES-WM-QEMU-011
+    Tested by: tests/isb/test_priv_qemu.py::test_every_csr_once_in_read_switch
+    """
     out = []
     for i in _priv_ins(priv):
         op = format(i["opcode"], "06b")
@@ -90,7 +106,11 @@ def emit_decode_lines(priv: dict) -> str:
 
 def emit_trans_functions(priv: dict) -> str:
     """translate.c trans_<insn> for every privileged instruction. CSR ops call helpers (they may trap); ecall, ebreak
-    and mret end the translation block; wfi and sfence are no-ops that end the block (sfence flushes the TLB)."""
+    and mret end the translation block; wfi and sfence are no-ops that end the block (sfence flushes the TLB).
+
+    Traces: MRD INT-02, ISB-01, REP-02, REP-03, WMS-01, SELF-05 | Design: DES-WM-QEMU-012
+    Tested by: tests/isb/test_atomics_and_priv_tools.py::test_cas_in_spec_and_allocated, tests/isb/test_priv_qemu.py::test_every_csr_once_in_read_switch
+    """
     out = []
     for i in _priv_ins(priv):
         n = i["name"]
@@ -130,7 +150,11 @@ def emit_trans_functions(priv: dict) -> str:
 
 def emit_helpers(priv: dict) -> tuple:
     """(helper.h lines, op_helper.c bodies): <m>_raise_exception with the trap entry of the spec; csrrw, csrrs,
-    csrrc; ecall (cause by mode), ebreak, mret, wfi, sfence."""
+    csrrc; ecall (cause by mode), ebreak, mret, wfi, sfence.
+
+    Traces: MRD INT-02, ISB-01, REP-02, REP-03, WMS-01, SELF-05 | Design: DES-WM-QEMU-013
+    Tested by: tests/isb/test_atomics_and_priv_tools.py::test_cas_in_spec_and_allocated, tests/isb/test_priv_qemu.py::test_every_csr_once_in_read_switch
+    """
     m, M = _names(priv)
     ex = priv["priv"]["traps"]["exceptions"]
     h = ["DEF_HELPER_FLAGS_3(csrrw, 0, i64, env, i64, i64)",
@@ -245,7 +269,11 @@ uint64_t helper_cas(CPU{M}State *env, uint64_t addr, uint64_t desired, uint64_t 
 def emit_tlb_fill(priv: dict) -> str:
     """<m>_cpu_tlb_fill: identity when satp.MODE is 0; otherwise (in every mode) a levels-deep walk of page tables in
     guest physical memory (9 index bits per level, page_bytes pages), checking V, R/W/X and U; a fault raises the
-    page-fault cause of the access type with tval = address."""
+    page-fault cause of the access type with tval = address.
+
+    Traces: MRD INT-02, ISB-01, REP-02, REP-03, WMS-01, SELF-05 | Design: DES-WM-QEMU-014
+    Tested by: tests/isb/test_priv_qemu.py::test_every_csr_once_in_read_switch
+    """
     m, M = _names(priv)
     p = priv["priv"]["paging"]
     ex = priv["priv"]["traps"]["exceptions"]

@@ -1,0 +1,5 @@
+# © 1993-2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC-BY-SA-4.0
+# Per-instance QEMU target binding. An instance of any radix is built in the QEMU tree of
+# gen/isb/targets/qemu_patches_radix.json, so its bit is allocated in that tree (DES-REPR-113).
+instance: wr7b23l2
+qemu_arch_bit: 27

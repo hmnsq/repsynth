@@ -1,5 +1,5 @@
-/* © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
- * SPDX-License-Identifier: GPL-3.0-or-later
+/* Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+ * SPDX-License-Identifier: GPL-3.0-only
  * Prints APCISR's grid chart (apcisr_chrt in apcisr.h, read as data, unmodified) as JSON lines:
  * index, Romenagri key, ACII bytes in hex, purna, the nine grid values in row order
  * (urdha, madhya, nimna) x (matrik, lipik, purak). Built against the pinned header by the oracle runner. */

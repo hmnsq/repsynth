@@ -1,7 +1,7 @@
 {
   "_type": "https://in-toto.io/Statement/v1",
   "predicate": {
-    "command": "burp check /home/user/build/repsynth/.cache/p84/src --langs <76>",
+    "command": "burp check <REPO_ROOT>/.cache/p84/src --langs <76>",
     "exit_code": 1,
     "finished_utc": "2026-11-04T23:37:39Z",
     "image_digests": {},

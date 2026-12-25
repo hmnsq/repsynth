@@ -1,0 +1,28 @@
+_notice: 'Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0'
+# What this file is: the recipe of coreutils (C-PKGRECIPE, DES-SELFHOST-101), read by lanes/wmselfhost.py and
+# lanes/wmapt.py. Filled in phase 5 (9 November 2026). The URL and SHA-256 of the source are those of its pin in
+# tools/pins.yaml (one table of pins, DES-PRC-STATIC-112); the version is repeated here for the package's control.
+# Every cache variable is named with the line of the source that needs it (configure cannot test it when
+# cross-compiling); a package with none relies on the cross-compiling answers its configure already gives for
+# *-linux-gnu hosts (gnulib's guesses), to be confirmed by the testers' cross build.
+name: coreutils
+version: '9.10'
+pin: coreutils
+build: autotools
+configure:
+- --disable-nls
+- --without-selinux
+- --disable-libcap
+- --without-gmp
+- --without-openssl
+cache: {}
+install:
+- install
+control:
+  Package: coreutils
+  Version: 9.10-1
+  Architecture: ${arch}
+  Maintainer: repsynth <repsynth@localhost>
+  Section: utils
+  Priority: required
+  Description: the GNU core utilities

@@ -21,9 +21,9 @@
     ],
     "planted_refused": true,
     "spec_check": {
-      "command": "/usr/local/bin/python3 -m repsynth spec check /home/user/build/repsynth/spec/reps/pipeline/hindawi_shaili_pipeline.yaml",
+      "command": "/usr/local/bin/python3 -m repsynth spec check <REPO_ROOT>/spec/reps/pipeline/hindawi_shaili_pipeline.yaml",
       "exit_code": 0,
-      "output": "VALID /home/user/build/repsynth/spec/reps/pipeline/hindawi_shaili_pipeline.yaml"
+      "output": "VALID <REPO_ROOT>/spec/reps/pipeline/hindawi_shaili_pipeline.yaml"
     }
   },
   "started_utc": "2026-11-04T23:31:37Z",

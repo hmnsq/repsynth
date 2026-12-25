@@ -1,0 +1,19 @@
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this file is: the calling convention of the word-machine family as data (C-DATA, AD-19, DES-DATA-202): which
+# register plays which role, and how a system call is made. It is the convention the generators held as constants
+# until 14 November 2026 (gen/os/contract.py), value for value, so nothing generated for bwm or twm changes.
+# What goes in it: roles as register numbers. What must not: sizes or offsets; those follow from the data word.
+id: wm16
+registers:
+  zero: 0
+  sp: 14
+  ra: 15
+  args: [1, 2, 3, 4, 5, 6]
+  ret: 1
+  callee_saved: [12, 13]
+syscall:
+  instruction: ecall
+  number_reg: 8
+  arg_regs: [1, 2, 3, 4, 5, 6]
+  ret_reg: 1

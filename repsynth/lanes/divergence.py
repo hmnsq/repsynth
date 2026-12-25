@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """Expected divergence (P3.6, DEP-06): derived builds of legacy assets with deliberate changes.
 
 Usage: python3 -m repsynth divergence [<id> ...]     (sets in spec/divergence/*.yaml)
@@ -108,7 +108,7 @@ def run(ctx) -> int:
     out = ROOT / "reports" / "divergence.json"
     out.write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     ok = all(r.get("pass") and r.get("clone_unchanged") and r.get("negative_control", {}).get("refused") for r in results)
-    rec = write_record("P3.6", "divergence", "python3 -m repsynth divergence", 0 if ok else 1, started_utc=t0, outputs=[out], results=results, state="done" if ok else "failed")
+    rec = write_record("P3.6", "divergence", "python3 -m repsynth divergence", 0 if ok else 1, started_utc=t0, outputs=[out], results={"cases": results}, state="done" if ok else "failed")
     write_status("P3.6", "done" if ok else "failed", [str(rec.relative_to(ROOT))],
                  "Each derived build's observed differences equal its expected-divergence set, and a planted undeclared change is refused." if ok
                  else "See reports/divergence.json.")

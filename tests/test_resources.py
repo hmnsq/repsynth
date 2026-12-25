@@ -1,11 +1,12 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """PRF-01: every run step records peak memory, peak disk and wall time; the measures are real (a step that
 holds 300 MB of memory and writes 200 MB of disk is measured at least that high).
 PRF-02: a step whose need exceeds the free disk or the budget is not run, and the record says why.
 GLB-02: heavy steps take the heavy-build lock.
 Runs in a clone so the working tree is never disturbed."""
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -14,18 +15,17 @@ from pathlib import Path
 import pytest
 
 SRC = Path(__file__).resolve().parent.parent
-WORK = SRC / ".cache" / "tmp" / "restest"
 
 
 @pytest.fixture(scope="module")
-def clone():
-    if WORK.exists():
-        shutil.rmtree(WORK)
-    WORK.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["git", "clone", "-q", str(SRC), str(WORK)], check=True)
+def clone(tmp_path_factory):
+    work = tmp_path_factory.mktemp("restest") / "repo"
+    subprocess.run(["git", "clone", "-q", str(SRC), str(work)], check=True)
     for f in ("repsynth/resources.py", "repsynth/runner.py", "repsynth/records.py", "ops/budget.yaml"):
-        shutil.copy(SRC / f, WORK / f)   # the working state under test
-    return WORK
+        shutil.copy(SRC / f, work / f)   # the working state under test
+    if hasattr(os, "sync"):
+        os.sync()
+    return work
 
 
 def _records(clone, it):

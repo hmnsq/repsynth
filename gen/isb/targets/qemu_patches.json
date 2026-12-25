@@ -1,7 +1,7 @@
 {
-  "_notice": "© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC0-1.0",
+  "_notice": "Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0",
   "generator": "repsynth.gen.isb.gen_qemu 0.3.0",
-  "qemu": "v10.2.4",
+  "qemu": "v10.2.1",
   "specs": {
     "bwm": {
       "family_sha256": "82b5aab4b4799de50bace51dda0b16aa2d5e05f0ef0e09f98251c38e1b30a55e",
@@ -10,6 +10,26 @@
     "twm": {
       "family_sha256": "82b5aab4b4799de50bace51dda0b16aa2d5e05f0ef0e09f98251c38e1b30a55e",
       "numeric_sha256": "6ca3c09c3d3564705290b4856036e0cb396ae857359d82ec8092a4f13c0e73f6"
+    },
+    "bwmh": {
+      "family_sha256": "82b5aab4b4799de50bace51dda0b16aa2d5e05f0ef0e09f98251c38e1b30a55e",
+      "numeric_sha256": "926ec5e76305866e9a69ded82defaf89cf4cd8ad420dd74e4e6637351f0f2f1b"
+    },
+    "twm41": {
+      "family_sha256": "82b5aab4b4799de50bace51dda0b16aa2d5e05f0ef0e09f98251c38e1b30a55e",
+      "numeric_sha256": "6ca3c09c3d3564705290b4856036e0cb396ae857359d82ec8092a4f13c0e73f6"
+    },
+    "wm128": {
+      "family_sha256": "82b5aab4b4799de50bace51dda0b16aa2d5e05f0ef0e09f98251c38e1b30a55e",
+      "numeric_sha256": "926ec5e76305866e9a69ded82defaf89cf4cd8ad420dd74e4e6637351f0f2f1b"
+    },
+    "wm32l7": {
+      "family_sha256": "82b5aab4b4799de50bace51dda0b16aa2d5e05f0ef0e09f98251c38e1b30a55e",
+      "numeric_sha256": "926ec5e76305866e9a69ded82defaf89cf4cd8ad420dd74e4e6637351f0f2f1b"
+    },
+    "wm64e40": {
+      "family_sha256": "82b5aab4b4799de50bace51dda0b16aa2d5e05f0ef0e09f98251c38e1b30a55e",
+      "numeric_sha256": "926ec5e76305866e9a69ded82defaf89cf4cd8ad420dd74e4e6637351f0f2f1b"
     }
   },
   "anchors": [
@@ -17,37 +37,37 @@
       "file": "target/meson.build",
       "anchor": "subdir('avr')\n",
       "where": "after",
-      "text": "subdir('bwm')\nsubdir('twm')\n"
+      "text": "subdir('bwm')\nsubdir('twm')\nsubdir('bwmh')\nsubdir('twm41')\nsubdir('wm128')\nsubdir('wm32l7')\nsubdir('wm64e40')\n"
     },
     {
       "file": "target/Kconfig",
       "anchor": "source avr/Kconfig\n",
       "where": "after",
-      "text": "source bwm/Kconfig\nsource twm/Kconfig\n"
+      "text": "source bwm/Kconfig\nsource twm/Kconfig\nsource bwmh/Kconfig\nsource twm41/Kconfig\nsource wm128/Kconfig\nsource wm32l7/Kconfig\nsource wm64e40/Kconfig\n"
     },
     {
       "file": "hw/meson.build",
       "anchor": "subdir('avr')\n",
       "where": "after",
-      "text": "subdir('bwm')\nsubdir('twm')\n"
+      "text": "subdir('bwm')\nsubdir('twm')\nsubdir('bwmh')\nsubdir('twm41')\nsubdir('wm128')\nsubdir('wm32l7')\nsubdir('wm64e40')\n"
     },
     {
       "file": "hw/Kconfig",
       "anchor": "source avr/Kconfig\n",
       "where": "after",
-      "text": "source bwm/Kconfig\nsource twm/Kconfig\n"
+      "text": "source bwm/Kconfig\nsource twm/Kconfig\nsource bwmh/Kconfig\nsource twm41/Kconfig\nsource wm128/Kconfig\nsource wm32l7/Kconfig\nsource wm64e40/Kconfig\n"
     },
     {
       "file": "include/system/arch_init.h",
       "anchor": "    QEMU_ARCH_LOONGARCH = (1 << 23),\n",
       "where": "after",
-      "text": "    QEMU_ARCH_BWM = (1 << 24),\n    QEMU_ARCH_TWM = (1 << 25),\n"
+      "text": "    QEMU_ARCH_BWM = (1 << 24),\n    QEMU_ARCH_TWM = (1 << 25),\n    QEMU_ARCH_BWMH = (1 << 29),\n    QEMU_ARCH_TWM41 = (1 << 28),\n    QEMU_ARCH_WM128 = (1 << 26),\n    QEMU_ARCH_WM32L7 = (1 << 27),\n    QEMU_ARCH_WM64E40 = (1 << 30),\n"
     },
     {
       "file": "qapi/machine.json",
       "anchor": "  'data' : [ 'aarch64', 'alpha', 'arm', 'avr', ",
       "where": "after",
-      "text": "'bwm', 'twm', "
+      "text": "'bwm', 'twm', 'bwmh', 'twm41', 'wm128', 'wm32l7', 'wm64e40', "
     }
   ],
   "copy": [
@@ -79,6 +99,51 @@
     {
       "from": "spec/ref/balanced_ternary",
       "to": "target/twm/ref",
+      "pattern": "*.[ch]"
+    },
+    {
+      "from": "gen/isb/targets/bwmh/qemu",
+      "to": ".",
+      "pattern": "**/*"
+    },
+    {
+      "from": "spec/ref/machine_bwm",
+      "to": "target/bwmh/ref",
+      "pattern": "*.[ch]"
+    },
+    {
+      "from": "spec/ref/binary_integer",
+      "to": "target/bwmh/ref",
+      "pattern": "*.[ch]"
+    },
+    {
+      "from": "gen/isb/targets/twm41/qemu",
+      "to": ".",
+      "pattern": "**/*"
+    },
+    {
+      "from": "gen/isb/targets/wm128/qemu",
+      "to": ".",
+      "pattern": "**/*"
+    },
+    {
+      "from": "gen/isb/targets/wm32l7/qemu",
+      "to": ".",
+      "pattern": "**/*"
+    },
+    {
+      "from": "gen/isb/targets/wm64e40/qemu",
+      "to": ".",
+      "pattern": "**/*"
+    },
+    {
+      "from": "spec/ref/machine_wm64e40",
+      "to": "target/wm64e40/ref",
+      "pattern": "*.[ch]"
+    },
+    {
+      "from": "spec/ref/binary_integer",
+      "to": "target/wm64e40/ref",
       "pattern": "*.[ch]"
     }
   ]

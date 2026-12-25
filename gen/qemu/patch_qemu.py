@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """Exact-anchor patcher for the pinned QEMU tree (ISA-05, P4.2), also used for binutils (P4.5).
 
   python3 gen/qemu/patch_qemu.py --tree DERIVED_QEMU_TREE PATCHES.json [PATCHES.json ...]

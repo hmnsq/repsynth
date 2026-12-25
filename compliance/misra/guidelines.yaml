@@ -1,0 +1,232 @@
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this file is: every guideline, cited by number with its category and, where the generator templates rely on
+# it, our own one-line summary (never MISRA's text), and how it is enforced (DES-PRC-MISRA-101).
+# DRAFT under the working assumption of from_ac/Q-013: the numbering is MISRA C:2012 as consolidated through its
+# Amendment 4 (MISRA C:2023), written from memory, not from a licensed copy; categories likewise. Every entry carries
+# confirm: true until checked against the licensed MISRA C:2025, which adds and changes guidelines. MISRA C++:2023
+# is not drafted: its entries wait for the licensed edition. Nothing here claims compliance.
+edition_drafted: MISRA C:2012 with Amendments 1 to 4 (as MISRA C:2023), to confirm against MISRA C:2025
+guidelines:
+  - {id: 'Dir 1.1', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Dir 2.1', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Dir 3.1', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Dir 4.1', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Dir 4.2', category: advisory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Dir 4.3', category: required, summary: 'assembly language is encapsulated and isolated', construction: [TR-19], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Dir 4.4', category: advisory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Dir 4.5', category: advisory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Dir 4.6', category: advisory, summary: 'integer types that state size and signedness are used', construction: [TR-04], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Dir 4.7', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Dir 4.8', category: advisory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Dir 4.9', category: advisory, summary: 'a function is preferred to a function-like macro', construction: [TR-10], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Dir 4.10', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Dir 4.11', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Dir 4.12', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Dir 4.13', category: advisory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Dir 4.14', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Dir 4.15', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Dir 5.1', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Dir 5.2', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Dir 5.3', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 1.1', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 1.2', category: advisory, summary: 'language extensions are not used', construction: [TR-19], tool: [cppcheck-misra, -Wpedantic], review: true, confirm: true}
+  - {id: 'Rule 1.3', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 1.4', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 1.5', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 2.1', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 2.2', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 2.3', category: advisory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 2.4', category: advisory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 2.5', category: advisory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 2.6', category: advisory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 2.7', category: advisory, summary: 'functions have no unused parameters', construction: [TR-07], tool: [cppcheck-misra, -Wunused-parameter], review: true, confirm: true}
+  - {id: 'Rule 2.8', category: advisory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 3.1', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 3.2', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 4.1', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 4.2', category: advisory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 5.1', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 5.2', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 5.3', category: required, summary: 'an inner identifier does not hide an outer one', construction: [TR-17], tool: [cppcheck-misra, -Wshadow], review: true, confirm: true}
+  - {id: 'Rule 5.4', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 5.5', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 5.6', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 5.7', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 5.8', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 5.9', category: advisory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 6.1', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 6.2', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 6.3', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 7.1', category: required, summary: 'no octal constants', construction: [TR-15], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 7.2', category: required, summary: 'unsigned integer constants carry the U suffix', construction: [TR-15], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 7.3', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 7.4', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 7.5', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 7.6', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 8.1', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 8.2', category: required, summary: 'function types are prototypes with named parameters', construction: [TR-09], tool: [cppcheck-misra, -Wstrict-prototypes], review: true, confirm: true}
+  - {id: 'Rule 8.3', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 8.4', category: required, summary: 'an external definition has a compatible declaration in view', construction: [TR-09], tool: [cppcheck-misra, -Wmissing-prototypes], review: true, confirm: true}
+  - {id: 'Rule 8.5', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 8.6', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 8.7', category: advisory, summary: 'an object or function used in one unit only has internal linkage', construction: [TR-09], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 8.8', category: required, summary: 'static is used for every object and function with internal linkage', construction: [TR-09], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 8.9', category: advisory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 8.10', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 8.11', category: advisory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 8.12', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 8.13', category: advisory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 8.14', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 8.15', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 8.16', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 8.17', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 9.1', category: mandatory, summary: 'no object is read before it is set', construction: [TR-06], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 9.2', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 9.3', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 9.4', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 9.5', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 9.6', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 9.7', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 10.1', category: required, summary: 'operands are of an appropriate essential type', construction: [TR-05], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 10.2', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 10.3', category: required, summary: 'no assignment to a narrower or different essential type', construction: [TR-05], tool: [cppcheck-misra, -Wconversion], review: true, confirm: true}
+  - {id: 'Rule 10.4', category: required, summary: 'both operands of an arithmetic operator have the same essential type category', construction: [TR-05], tool: [cppcheck-misra, -Wsign-conversion], review: true, confirm: true}
+  - {id: 'Rule 10.5', category: advisory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 10.6', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 10.7', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 10.8', category: required, summary: 'a composite expression is not cast to a wider or different essential type', construction: [TR-05], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 11.1', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 11.2', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 11.3', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 11.4', category: advisory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 11.5', category: advisory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 11.6', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 11.7', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 11.8', category: required, summary: 'a cast keeps const and volatile qualification', construction: [TR-18], tool: [cppcheck-misra, -Wcast-qual], review: true, confirm: true}
+  - {id: 'Rule 11.9', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 11.10', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 12.1', category: advisory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 12.2', category: required, summary: 'a shift amount is below the width of the operand', construction: [TR-16], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 12.3', category: advisory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 12.4', category: advisory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 12.5', category: mandatory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 12.6', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 13.1', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 13.2', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 13.3', category: advisory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 13.4', category: advisory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 13.5', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 13.6', category: mandatory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 14.1', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 14.2', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 14.3', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 14.4', category: required, summary: 'a controlling expression is essentially Boolean', construction: [TR-12], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 15.1', category: advisory, summary: 'goto is not used', construction: [TR-08], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 15.2', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 15.3', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 15.4', category: advisory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 15.5', category: advisory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 15.6', category: required, summary: 'every loop and selection body is a compound statement', construction: [TR-01], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 15.7', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 16.1', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 16.2', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 16.3', category: required, summary: 'every switch clause ends with break', construction: [TR-03], tool: [cppcheck-misra, -Wimplicit-fallthrough], review: true, confirm: true}
+  - {id: 'Rule 16.4', category: required, summary: 'every switch has a default label', construction: [TR-02], tool: [cppcheck-misra, -Wswitch-default], review: true, confirm: true}
+  - {id: 'Rule 16.5', category: required, summary: 'default is the first or the last label of a switch', construction: [TR-02], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 16.6', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 16.7', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 17.1', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 17.2', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 17.3', category: mandatory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 17.4', category: mandatory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 17.5', category: advisory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 17.6', category: mandatory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 17.7', category: required, summary: 'the value returned by a non-void function is used', construction: [TR-11], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 17.8', category: advisory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 17.9', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 17.10', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 17.11', category: advisory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 17.12', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 17.13', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 18.1', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 18.2', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 18.3', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 18.4', category: advisory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 18.5', category: advisory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 18.6', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 18.7', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 18.8', category: required, summary: 'no variable-length arrays', construction: [TR-13], tool: [cppcheck-misra, -Wvla], review: true, confirm: true}
+  - {id: 'Rule 18.9', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 18.10', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 19.1', category: mandatory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 19.2', category: advisory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 19.3', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 20.1', category: advisory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 20.2', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 20.3', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 20.4', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 20.5', category: advisory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 20.6', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 20.7', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 20.8', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 20.9', category: required, summary: 'identifiers in #if and #elif are defined before use', construction: [TR-14], tool: [cppcheck-misra, -Wundef], review: true, confirm: true}
+  - {id: 'Rule 20.10', category: advisory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 20.11', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 20.12', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 20.13', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 20.14', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 21.1', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 21.2', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 21.3', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 21.4', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 21.5', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 21.6', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 21.7', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 21.8', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 21.9', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 21.10', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 21.11', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 21.12', category: advisory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 21.13', category: mandatory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 21.14', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 21.15', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 21.16', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 21.17', category: mandatory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 21.18', category: mandatory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 21.19', category: mandatory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 21.20', category: mandatory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 21.21', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 21.22', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 21.23', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 21.24', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 21.25', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 21.26', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 22.1', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 22.2', category: mandatory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 22.3', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 22.4', category: mandatory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 22.5', category: mandatory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 22.6', category: mandatory, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 22.7', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 22.8', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 22.9', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 22.10', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 22.11', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 22.12', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 22.13', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 22.14', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 22.15', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 22.16', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 22.17', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 22.18', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 22.19', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 22.20', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 23.1', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 23.2', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 23.3', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 23.4', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 23.5', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 23.6', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 23.7', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}
+  - {id: 'Rule 23.8', category: required, summary: '', construction: [], tool: [cppcheck-misra], review: true, confirm: true}

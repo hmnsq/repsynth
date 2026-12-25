@@ -1,4 +1,4 @@
-// © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
+// Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
 // SPDX-License-Identifier: CERN-OHL-S-2.0
 // Co-simulation top (P5.5, P5.11): cv32e40x with the CV-X-IF coprocessor, memories served through
 // DPI-C by the C++ harness (rs_tb_main.cpp). Both OBI ports grant at once and answer one cycle later.

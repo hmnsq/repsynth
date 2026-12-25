@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hmnsq.github.io/repsynth/spec/schema/machine_params.schema.json",
+  "title": "repsynth word-machine instance parameters specification (DES-WM-INST-101)",
+  "$comment": "Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0",
+  "type": "object",
+  "required": ["id", "parameters"],
+  "additionalProperties": false,
+  "properties": {
+    "_notice": {"type": "string"},
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+    "parameters": {
+      "type": "object",
+      "required": ["numeric", "radix", "digits", "storage_encoding", "address_bits", "limb_bits", "title"],
+      "additionalProperties": false,
+      "properties": {
+        "base": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+        "numeric": {"enum": ["binary_integer", "balanced_ternary", "packed_decimal", "positional"]},
+        "radix": {"type": "integer", "minimum": 2},
+        "digits": {"type": "integer", "minimum": 1},
+        "alphabet": {"enum": ["standard", "balanced"]},
+        "interpretation": {"enum": ["positional", "complement", "sign_magnitude"]},
+        "storage_encoding": {"enum": ["twos", "pair", "residue", "packed"]},
+        "address_bits": {"type": "integer", "minimum": 1},
+        "limb_bits": {"type": "integer", "minimum": 1},
+        "code_table": {"type": "string", "minLength": 1},
+        "pc_unit": {"enum": ["byte", "bit", "word"]},
+        "system": {"type": "string", "minLength": 1},
+        "encoding": {"type": "string", "minLength": 1},
+        "title": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

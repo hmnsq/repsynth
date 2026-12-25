@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """Script conformance (SCR-03, P6.4): APCISR builds per script against HarfBuzz shaping with a Noto font and
 against Unicode extended grapheme clusters (ICU). Results are measurements, recorded as status; nothing
 here changes a table or the model to make a comparison agree (SCR-04).

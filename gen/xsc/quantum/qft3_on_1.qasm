@@ -1,4 +1,3 @@
-// © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
 OPENQASM 3.0;
 include "stdgates.inc";
 gate QFT _gate_q_0, _gate_q_1, _gate_q_2 {

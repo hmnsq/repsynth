@@ -1,5 +1,5 @@
-/* © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
- * SPDX-License-Identifier: GPL-3.0-or-later
+/* Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+ * SPDX-License-Identifier: GPL-3.0-only
  * WP-C5 acceptance: dot, axpy and gemm on the new instructions equal the same computations through the
  * specification's reference functions (spec/ref/balanced_ternary), on seeded operands converted with from_int. */
 #include <stdio.h>

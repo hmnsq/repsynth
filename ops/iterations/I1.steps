@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 # Iteration I1: P0.1 to P0.6, P1.1 to P1.4, P2.1 (code for P0.2 and P0.3 run here as well).
 # Intake steps need the network on the first run and the GitHub CLI login handed in (GH_TOKEN), never written.
 repsynth-base | python3 -m repsynth doctor

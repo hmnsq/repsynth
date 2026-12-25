@@ -1,7 +1,10 @@
 {
-  "upload_type": "software",
   "title": "repsynth: representation synthesis harness",
-  "version": "0.3.3",
+  "version": "0.4.0rc1",
+  "upload_type": "software",
+  "description": "Representation synthesis harness (0.4.0rc1 release candidate): machine-readable representation specifications regenerate software reference implementations, exact models, instruction set definitions, and hardware descriptions checked against shared conformance vectors.",
+  "license": "gpl-3.0-only",
+  "access_right": "open",
   "language": "eng",
   "creators": [
     {
@@ -10,14 +13,24 @@
       "orcid": "0009-0002-0684-8320"
     }
   ],
-  "description": "<p>Version 0.3.3 (8 November 2026): the Indic stack at Docker level. Generated and statically checked; the word-machine GNU/Linux stack is not yet built end to end.</p>A specification-driven representation synthesis harness. It generates and checks software, instruction, hardware and simulator artefacts against shared vectors. Software is GPL-3.0-or-later; documents are CC-BY-SA-4.0; schemas and data are CC0-1.0.",
   "keywords": [
     "representation synthesis",
     "balanced ternary",
-    "conformance",
-    "simulation"
+    "word machines",
+    "QEMU",
+    "GNU toolchain",
+    "Verilog",
+    "repsynth",
+    "AyeAI"
   ],
-  "license": "gpl-3.0-or-later",
-  "access_right": "open",
-  "notes": "Copyright (c) 1993-2026 Abhishek Choudhary. All rights reserved. AyeAI."
+  "programming_language": "Python",
+  "repository": "https://github.com/hmnsq/repsynth",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.23966369",
+      "relation": "isNewVersionOf",
+      "scheme": "doi",
+      "resource_type": "software"
+    }
+  ]
 }

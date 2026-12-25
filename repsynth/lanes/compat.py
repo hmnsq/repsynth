@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """P4.8 compatibility matrix (OSL): which generated extensions have run on which environment, read from run records
 only. A cell is `executed` with the record that shows it (the latest record of that step with exit code 0), `failed`
 with its record, or `not established` when no record exists. Nothing is asserted without a record.
@@ -51,7 +51,7 @@ def matrix() -> dict:
             row["cells"][col] = {"state": "executed" if d.get("exit_code") == 0 and d.get("state") in ("done", "wired_unproven") else "failed",
                                  "record": str(f.relative_to(ROOT)), "finished_utc": d.get("finished_utc")}
         rows.append(row)
-    return {"_notice": "© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC0-1.0",
+    return {"_notice": "Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0",
             "generator": "repsynth.lanes.compat 0.3.1", "columns": [{"id": c, "packet": p, "meaning": w} for c, p, _, w in COLUMNS], "rows": rows}
 
 
@@ -60,7 +60,7 @@ def run(ctx) -> int:
     m = matrix()
     out = ROOT / "reports" / "compatibility.json"
     out.write_text(json.dumps(m, indent=2) + "\n")
-    lines = ["<!-- © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC-BY-SA-4.0 -->",
+    lines = ["<!-- Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0 -->",
              "# Compatibility matrix (P4.8)", "", "Generated from run records by `repsynth compat`; every cell names its record or reads not established.", "",
              "| Extension | " + " | ".join(c["id"] for c in m["columns"]) + " |", "|---|" + "---|" * len(m["columns"])]
     for r in m["rows"]:

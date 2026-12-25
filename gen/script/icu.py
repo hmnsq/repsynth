@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """ICU 74.2 through its C API (libicuuc.so.74), with signatures read from the pinned libicu-dev headers
 (unicode/uset.h: uset_openPattern, uset_getItemCount, uset_getItem, uset_close; unicode/ubrk.h: ubrk_open
 with UBRK_CHARACTER = 0, ubrk_first, ubrk_next returning UBRK_DONE = -1, ubrk_close).

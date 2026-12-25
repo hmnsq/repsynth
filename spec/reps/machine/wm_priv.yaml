@@ -1,4 +1,4 @@
-_notice: '© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC0-1.0'
+_notice: 'Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0'
 # RC2 WM-PRIV: privileged extension of the word-machine family. Adopted conditionally by the author on 8 November 2026
 # (first built by AI; not final; for demonstration). It adds what an operating system of xv6's kind needs: modes, traps, a timer and
 # paging. Every existing instruction and encoding of the family is unchanged (the extension only takes free opcodes).
@@ -16,7 +16,7 @@ modes:
 csrs:
   - {name: status, number: 0x300, fields: {MIE: 3, MPIE: 7, MPP: [12, 11]}}
   - {name: ie, number: 0x304, fields: {MTIE: 7, MEIE: 11}}
-  - {name: tvec, number: 0x305, note: trap vector, 4-byte aligned, direct mode}
+  - {name: tvec, number: 0x305, note: "trap vector, 4-byte aligned, direct mode"}
   - {name: scratch, number: 0x340}
   - {name: epc, number: 0x341}
   - {name: cause, number: 0x342, note: bit 63 set for interrupts}
@@ -25,7 +25,16 @@ csrs:
   - {name: satp, number: 0x180, fields: {MODE: [63, 60], PPN: [43, 0]}}
   - {name: time, number: 0xC01, access: read-only, note: memory-mapped mtime mirrored}
 devices:
-  clint: {base: 0x02000000, mtimecmp: 0x4000, mtime: 0xBFF8, note: as QEMU's sifive_clint, one hart}
+  clint: {base: 0x02000000, mtimecmp: 0x4000, mtime: 0xBFF8, note: "as QEMU's sifive_clint, one hart"}
+  # Added in phase 5 (design DES-WM-SPEC-101, 9 November 2026): the interrupt controller (QEMU's goldfish PIC, used
+  # unchanged, AD-02), eight virtio-mmio slots, the PIC input of each device, the CPU line of the CLINT and of the PIC,
+  # and the high RAM bank (finding F-10, from_ac/Q-015 working assumption): RAM beyond the lowest device address is
+  # placed at ram_high.
+  pic: {model: goldfish_pic, base: 0x0C000000, size: 0x1000, inputs: 32, output: external}
+  virtio: {model: virtio-mmio, base: 0x10001000, stride: 0x1000, size: 0x200, count: 8}
+  lines: {uart: 0, virtio: [1, 8]}
+  cpu_lines: {0: MTIP, 1: MEIP}
+  ram_high: {base: 0x80000000}
 instructions:
   - {name: csrrw, format: I, syntax: "csrrw rd, ra, csr", semantics: "t = csr[imm]; csr[imm] = ra; rd = t"}
   - {name: csrrs, format: I, syntax: "csrrs rd, ra, csr", semantics: "t = csr[imm]; csr[imm] = t | ra; rd = t"}

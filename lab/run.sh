@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 # lab/run.sh <exercise>: change-encoding | add-operation | add-instruction
 set -euo pipefail
 cd "$(dirname "$0")/.."

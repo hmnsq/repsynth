@@ -9,39 +9,41 @@
     "reports/divergence.json": "c8545e842c42de3ebac59bb0475d9e80798fe0afa029b38e2ef0eccc960d6500"
   },
   "packet": "P3.6",
-  "results": [
-    {
-      "clone_unchanged": true,
-      "expected": [
-        "ब्रह्र",
-        "ह्रद",
-        "ह्रस्व",
-        "ह्रास",
-        "ह्री"
-      ],
-      "id": "apcisr_hra_purna",
-      "negative_control": {
-        "observed": [
-          "क्षत्रिय",
+  "results": {
+    "cases": [
+      {
+        "clone_unchanged": true,
+        "expected": [
           "ब्रह्र",
           "ह्रद",
           "ह्रस्व",
           "ह्रास",
           "ह्री"
         ],
-        "refused": true,
-        "undeclared_change": "second chart entry, madhya lipik cell"
-      },
-      "observed": [
-        "ब्रह्र",
-        "ह्रद",
-        "ह्रस्व",
-        "ह्रास",
-        "ह्री"
-      ],
-      "pass": true
-    }
-  ],
+        "id": "apcisr_hra_purna",
+        "negative_control": {
+          "observed": [
+            "क्षत्रिय",
+            "ब्रह्र",
+            "ह्रद",
+            "ह्रस्व",
+            "ह्रास",
+            "ह्री"
+          ],
+          "refused": true,
+          "undeclared_change": "second chart entry, madhya lipik cell"
+        },
+        "observed": [
+          "ब्रह्र",
+          "ह्रद",
+          "ह्रस्व",
+          "ह्रास",
+          "ह्री"
+        ],
+        "pass": true
+      }
+    ]
+  },
   "started_utc": "2026-11-06T19:01:44Z",
   "state": "done",
   "step": "divergence",

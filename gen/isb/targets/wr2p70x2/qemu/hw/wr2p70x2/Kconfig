@@ -1,0 +1,10 @@
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-2.0-or-later
+config WR2P70X2_BOARD
+    bool
+    default y
+    depends on WR2P70X2
+    select SERIAL_MM
+    select SIFIVE_TEST
+    select GOLDFISH_PIC
+    select VIRTIO_MMIO

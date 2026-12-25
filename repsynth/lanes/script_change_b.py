@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """DEP-05 change (b): one APCISR grid rule in a derived build (demonstrator D2, P3.5).
 
 The change sets the purna flag of the first chart entry (_hra) of the Devanagari grid specification from 1 to 0.

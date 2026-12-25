@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """G5 paired tests (written, not run): text checks per generated file; builds of each kernel are round-4 tasks.
 Run: python3 -m unittest tests/os/test_ports.py -v"""
 import re
@@ -25,9 +25,9 @@ class Ports(unittest.TestCase):
         for n, mc in self.mcs.items():
             for k, g in GENS.items():
                 for path, text in g(mc).items():
-                    self.assertIn("© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.", text, f"{k} {path}")
+                    self.assertIn("Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.", text, f"{k} {path}")
                     self.assertIn("SPDX-License-Identifier:", text, f"{k} {path}")
-                    self.assertNotIn("—", text, f"{k} {path}")   # no em dashes
+                    self.assertNotIn("\u2014", text, f"{k} {path}")   # no em dashes
 
     def test_context_switch_saves_callee_frame(self):
         mc = self.mcs["bwm"]
@@ -95,3 +95,73 @@ class LinuxArchExtra(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_freertos_split_is_byte_identical():
+    """Verifies: (the element) | Design: DES-OS-CONTRACT-103 | MRD WMS-04
+
+    Behaviour checked: → the same files
+    Command: python3 -m pytest tests/os/test_ports.py::test_freertos_split_is_byte_identical
+    """
+    import sys
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[2]
+    sys.path[:0] = [str(root / "gen" / "os"), str(root / "gen" / "isb")]
+    import contract
+    import ports
+    for m in ("bwm", "twm"):
+        mc = contract.machine_contract(m)
+        assert ports.freertos_port(mc) == ports._freertos_port_0_3_3(mc)
+
+
+def test_boot_stage_unchanged():
+    """Verifies: (the element) | Design: DES-OS-BOOT-101 | MRD WMS-03
+
+    Behaviour checked: unchanged: the boot-information block gains no field, because the device map reaches the kernel through the contract at build time
+    Command: python3 -m pytest tests/os/test_ports.py::test_boot_stage_unchanged
+    """
+    import re
+    import sys
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[2]
+    for p in (root / "gen/os", root / "gen/isb"):
+        if str(p) not in sys.path:
+            sys.path.insert(0, str(p))
+    import contract
+    import linux
+    import ports
+
+    expected_bootinfo = "struct wm_bootinfo { u64 magic, ram_size, initrd_start, initrd_size; char cmdline[256]; };"
+    for m in ("bwm", "twm"):
+        mc = contract.machine_contract(m)
+
+        # Boot-information block in both ports.linux_arch and gen/os/linux stays strictly unchanged (no device-map fields).
+        setup_ports = ports.linux_arch(mc)[f"arch/{m}/kernel/setup.c"]
+        setup_linux = linux.arch_files(mc)[f"arch/{m}/kernel/setup.c"]
+        for setup_src in (setup_ports, setup_linux):
+            m_bi = re.search(r"struct wm_bootinfo\s*\{[^}]*\};", setup_src)
+            assert m_bi is not None
+            assert m_bi.group(0) == expected_bootinfo
+
+        # Boot stage file set and firmware call table remain unchanged.
+        boot = ports.boot_stage(mc)
+        assert set(boot) == {"firmware/reset.S", "firmware/fw.h", "firmware/fw.c", "firmware/loader.c"}
+        fw_h = boot["firmware/fw.h"]
+        assert "wm_bootinfo" not in fw_h
+        assert "#define FW_MAGIC 0x5746574D5743414CUL" in fw_h
+        m_fw = re.search(r"struct fw_calls\s*\{([^}]*)\};", fw_h)
+        assert m_fw is not None
+        fw_lines = [ln.strip() for ln in m_fw.group(1).strip().splitlines() if ln.strip()]
+        assert fw_lines == [
+            "unsigned long magic;",
+            "void (*console_putc)(int c);",
+            "void (*timer_set)(unsigned long when);",
+            "unsigned long (*time_now)(void);",
+            "void (*shutdown)(unsigned code);",
+        ]
+
+        # Device map reaches the kernel at build time through the contract rather than wm_bootinfo.
+        arch_files = linux.arch_files(mc)
+        assert f"arch/{m}/kernel/pic.c" in arch_files
+        assert f"arch/{m}/kernel/platform.c" in arch_files

@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """CLDR 44.1 (npm cldr-misc-full, cldr-localenames-full and cldr-core 44.1.0, P6.2): exemplar sets,
 the locale chosen for a script, and real words of the script (territory names in that locale's language).
 Exemplar sets are UnicodeSet patterns, parsed by ICU (gen/script/icu.py), not by hand."""

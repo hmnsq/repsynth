@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """A tokeniser generated from a text_encoding specification (WP-F1).
 
 The base vocabulary is the encoding's own codes (not Unicode, not raw bytes 0 to 255): token i < len(codes) is code

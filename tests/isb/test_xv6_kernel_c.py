@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """G4 paired tests (written, not run). Text checks here; unit tests of devintr and timer_arm are in C under
 tests/os/xv6/ and are compiled by the verifier with the host gcc. Run: python3 -m unittest tests/isb/test_xv6_kernel_c.py -v"""
 import sys

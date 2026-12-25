@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """Gap 1 paired tests (written, not run). Text checks; the QEMU build and boot are the laptop tests in
 docs/LAPTOP_TESTS.md (REPSYNTH_PRIV=1 python3 -m repsynth isb qemu). Run: python3 -m unittest tests/isb/test_priv_qemu_target.py -v"""
 import sys
@@ -30,7 +30,8 @@ class Overlay(unittest.TestCase):
         b = t.overlay("twm")["hw/twm/board.c"]
         self.assertIn("#define TWM_CLINT_BASE 0x2000000", b)
         self.assertIn('"priv"', b)
-        self.assertIn("cpu_interrupt(twm_clint.cpu, CPU_INTERRUPT_HARD)", b)
+        # changed in phase 5 (DES-WM-QEMU-107): the CLINT holds CPU line 0 instead of calling cpu_interrupt itself
+        self.assertIn("qemu_set_irq(twm_clint.irq, 1)", b)
 
     def test_meson_adds_csr(self):
         self.assertIn("'csr.c'", t.overlay("bwm")["target/bwm/meson.build"])

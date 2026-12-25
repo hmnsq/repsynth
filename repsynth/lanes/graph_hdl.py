@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """Hardware generators as nodes of the dependency graph (DEP-01 to DEP-03; P5.1, P5.9).
 
 One node per (specification, operation, artefact): SystemVerilog units, VHDL-2008 units and the cocotb
@@ -45,7 +45,7 @@ def promoted(root: Path = ROOT) -> tuple[dict, str]:
 
 
 LANGS = ("sv", "vhdl", "cocotb")
-NOTICE = "© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI."
+NOTICE = "Copyright © 1993-2026 Abhishek Choudhary. All rights reserved."
 
 
 def _gen_module(root: Path = ROOT):
@@ -96,7 +96,7 @@ def nodes(root: Path = ROOT):
                 reads = gen.reads_for(sid, i) if lang != "cocotb" else manifest_reads(i)
                 outs = _outputs(gen, sid, op, lang, spec)
                 n = Node(nid, sid, reads, [GEN_FILE, LANE_FILE] if lang != "cocotb" else [LANE_FILE], outs,
-                         [sys.executable, "-m", "repsynth", "gen-one", nid],
+                         ["python3", "-m", "repsynth", "gen-one", nid],
                          # The cocotb manifests are test wiring (unit names, widths, vector paths); they read no
                          # encoding, so change D2(d) leaves them unchanged and they are not hardware artefacts.
                          kind="hardware" if lang != "cocotb" else "hardware-tests",
@@ -139,7 +139,7 @@ def generate_node(sid: str, op: str, lang: str, root: Path = ROOT) -> dict:
         units = [{"unit": f"{pre}_{opd['name']}{w['digits']}", "digits": w["digits"], "register_bits": w["register_bits"],
                   "arity": opd["arity"], "vectors": f"conformance/vectors/{acc('/identity/id')}/{opd['name']}.{w['digits']}.vec"}
                  for w in acc("/domain/widths")]
-        doc = {"_notice": f"{NOTICE} SPDX-License-Identifier: CC0-1.0",
+        doc = {"_notice": f"{NOTICE} SPDX-License-Identifier: CC-BY-SA-4.0",
                "generator": "repsynth.lanes.graph_hdl 0.3.0", "spec": sid, "version": acc("/identity/version"),
                "slice_sha256": digest, "op": opd["name"], "units": units}
         files = {_outputs(gen, sid, op, lang, spec)[0]: json.dumps(doc, indent=2, ensure_ascii=False) + "\n"}

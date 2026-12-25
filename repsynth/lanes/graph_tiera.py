@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """Tier A generators as nodes of the dependency graph (DEP-01 to DEP-03; P4.1, P4.2, P4.3, P4.5, P4.9, P5.9).
 
 Per operation (attribute `op` set):
@@ -35,7 +35,7 @@ GEN_FILES = {"ledger": LEDGER_FILE, "insn": "gen/insn/gen_insn.py", "qemu": "gen
              "gcc": "gen/gcc/gen_gcc.py", "sail": "gen/sail/gen_sail.py", "tablegen": "gen/llvm/gen_tablegen.py"}
 PER_OP = ("ledger", "insn", "qemu", "gas")
 PER_SPEC = ("insn", "qemu", "gas", "hindawi", "gcc", "sail", "tablegen")
-NOTICE = "© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI."
+NOTICE = "Copyright © 1993-2026 Abhishek Choudhary. All rights reserved."
 
 
 def tier_a_specs(root: Path = ROOT) -> list[str]:
@@ -124,7 +124,7 @@ def spec_outputs(kind: str, sid: str, root: Path = ROOT) -> list[str]:
 def nodes(root: Path = ROOT):
     from repsynth.graph import Node
     out = []
-    py = [sys.executable, "-m", "repsynth", "gen-one"]
+    py = ["python3", "-m", "repsynth", "gen-one"]
     for sid in tier_a_specs(root):
         spec = spec_of(sid, root)
         ops = candidate_ops(spec)

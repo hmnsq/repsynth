@@ -1,0 +1,14 @@
+_notice: 'Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0'
+# What this file is: the parameters of the instance wm32l7, the only hand-written part of it (DES-WM-INST-101); the
+# instance specification spec/reps/machine/wm32l7.yaml is generated from them by gen/isb/instantiate.py.
+# Filled in phase 5 from docs/build/02_DESIGN.md, Part C.2. The family and numeric specifications are not changed
+# (finding F-13): the width is declared here, since the numeric operations are defined for any width.
+id: wm32l7
+parameters:
+  numeric: binary_integer
+  radix: 2
+  digits: 32
+  storage_encoding: twos
+  address_bits: 64
+  limb_bits: 7      # host limbs of 7 bits (D18): the layout does not assume the host's word
+  title: "Binary word machine of 32 bits carried in 7-bit host limbs"

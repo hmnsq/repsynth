@@ -1,5 +1,5 @@
-/* © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
- * SPDX-License-Identifier: GPL-3.0-or-later
+/* Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+ * SPDX-License-Identifier: GPL-3.0-only
  * Reference functions for balanced_ternary (NUM-02, NUM-03). The trit codec comes from the
  * generated bt_codec.h, so a change of encoding in the specification regenerates only the codec.
  * Restricted C11: every intermediate fits in int64_t (3^32 < 2^51), no undefined behaviour. */

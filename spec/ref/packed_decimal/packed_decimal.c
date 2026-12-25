@@ -1,5 +1,5 @@
-/* © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
- * SPDX-License-Identifier: GPL-3.0-or-later
+/* Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+ * SPDX-License-Identifier: GPL-3.0-only
  * Reference functions for packed_decimal: sign-magnitude packed BCD. The low nibble is the sign
  * (0xC plus, 0xD minus); the digit nibbles above it hold d digits, least significant first.
  * d = 15 in a 64-bit register, d = 7 in a 32-bit register. Any other sign nibble or a digit nibble

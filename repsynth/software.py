@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """Software lane (H3, GEN-02, P2.2): generated codec, native, WebAssembly and Python builds of the
 reference functions with existing toolchains (gcc, clang with wasm-ld, cffi)."""
 from __future__ import annotations

@@ -1,5 +1,5 @@
-/* © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
- * SPDX-License-Identifier: GPL-3.0-or-later
+/* Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+ * SPDX-License-Identifier: GPL-3.0-only
  *
  * CMS-03 exponential decay, dy/dt = -k y, y(0) = 1, k = 1, as a fixed-point
  * program (Q2.29). Classical fourth-order Runge-Kutta with step h = 2^-8 for

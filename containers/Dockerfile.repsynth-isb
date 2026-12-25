@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 # repsynth-isb: the Tier B lane (M7): the QEMU build tools of repsynth-qemu for the two generated targets, and
 # customasm v0.14.2 (the retargetable assembler of ISB-02), installed from crates.io at that exact version.
 ARG BASE=mirror.gcr.io/library/ubuntu:24.04

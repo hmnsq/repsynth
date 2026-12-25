@@ -1,5 +1,5 @@
 {
-  "_notice": "© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC0-1.0",
+  "_notice": "Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0",
   "generator": "repsynth.lanes.oracles 0.3.0",
   "oracle": "apcisr",
   "repository": "hindawiai/chintamani",
@@ -8,7 +8,7 @@
   "dependencies": {},
   "driver_source": "APCISR/Makefile (targets all, libapcisr, filters); APCISR/test.aci",
   "export": {
-    "command": "bash -c git --no-optional-locks -C \"/home/user/build/repsynth/.cache/assets/hindawiai__chintamani\" archive --format=tar HEAD | tar -x -C \"/home/user/build/repsynth/.cache/oracles/apcisr/work\"",
+    "command": "bash -c git --no-optional-locks -C \"<REPO_ROOT>/.cache/assets/hindawiai__chintamani\" archive --format=tar HEAD | tar -x -C \"<REPO_ROOT>/.cache/oracles/apcisr/work\"",
     "exit_code": 0,
     "stderr_tail": ""
   },
@@ -54,7 +54,7 @@
       "stdout_raw": ".cache/oracles/apcisr/logs/make_all.stdout",
       "stdout_raw_sha256": "3f5ddf093cae2e00f5b3d1f3298e2bcff7f0e22476494073e5c08fbce927cf5f",
       "stdout_encoding": "utf-8",
-      "stdout_tail": "make: Entering directory '/home/user/build/repsynth/.cache/oracles/apcisr/work/APCISR'\ngcc -Wall -Wno-unused -o acii2csr.o -c acii2csr.c\nar -cru libapcisr.a acii2csr.o\nflex -8 -olexyy.c acii2csr.lex\ngcc -Wall -Wno-unused -o acii2csr lexyy.c -lfl -lapcisr -L ./\nmake: Leaving directory '/home/user/build/repsynth/.cache/oracles/apcisr/work/APCISR'",
+      "stdout_tail": "make: Entering directory '<REPO_ROOT>/.cache/oracles/apcisr/work/APCISR'\ngcc -Wall -Wno-unused -o acii2csr.o -c acii2csr.c\nar -cru libapcisr.a acii2csr.o\nflex -8 -olexyy.c acii2csr.lex\ngcc -Wall -Wno-unused -o acii2csr lexyy.c -lfl -lapcisr -L ./\nmake: Leaving directory '<REPO_ROOT>/.cache/oracles/apcisr/work/APCISR'",
       "stderr_tail": "      |                       ^~~\n      |                       |\n      |                       unsigned char *\n/usr/include/string.h:350:34: note: expected ‘const char *’ but argument is of type ‘unsigned char *’\n  350 | extern char *strstr (const char *__haystack, const char *__needle)\n      |                      ~~~~~~~~~~~~^~~~~~~~~~\nacii2csr.c:234:37: warning: pointer targets in passing argument 1 of ‘strlen’ differ in signedness [-Wpointer-sign]\n  234 |           if (lnfnd == 0 && strlen (aci) < l_aci)\n      |                                     ^~~\n      |                                     |\n      |                                     unsigned char *\n/usr/include/string.h:407:35: note: expected ‘const char *’ but argument is of type ‘unsigned char *’\n  407 | extern size_t strlen (const char *__s)\n      |                       ~~~~~~~~~~~~^~~\nar: `u' modifier ignored since `D' is the default (see `U')\nacii2csr.lex: In function ‘yylex’:\nacii2csr.lex:47:17: warning: pointer targets in passing argument 1 of ‘acii2cisr’ differ in signedness [-Wpointer-sign]\n   47 | .*      { dvn=acii2cisr(yytext,1); cisr_printf_con(dvn); }\n      |                 ^~~~~~\n      |                 |\n      |                 char *\nIn file included from acii2csr.lex:41:\nacii2csr.h:50:41: note: expected ‘unsigned char *’ but argument is of type ‘char *’\n   50 |   extern cisr acii2cisr (unsigned char *aci_in, int cpos);\n      |                          ~~~~~~~~~~~~~~~^~~~~~"
     },
     {

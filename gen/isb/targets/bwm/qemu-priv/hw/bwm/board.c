@@ -1,5 +1,5 @@
 /*
- * © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
+ * Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * bwm-board with the RC2 privileged extension: RAM, a 16550 UART, the sifive_test finisher and a CLINT.

@@ -1,8 +1,8 @@
-<!-- © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<!-- Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0 -->
 
 # Licence intake (P0.4)
 
-© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
+Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
 
 Each tool's licence files are read from its upstream repository at the commit recorded (a tree-less shallow clone, then git show of the root licence files), from the Debian copyright file of the installed package, or from the installed Python distribution's licence files. Identifiers are established only from the text of those files (classify_licence).
 

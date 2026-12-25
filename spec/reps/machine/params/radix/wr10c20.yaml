@@ -1,0 +1,14 @@
+_notice: 'Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0'
+# What this file is: an instance of radix 10 in ten's complement (DES-REPR-104; MRD REP-02): 20 decimal digits,
+# range -10^20/2 to 10^20/2 - 1, every 64-bit integer a value. Each digit 4 bits (codes 10 to 15 invalid), 16 per limb.
+id: wr10c20
+parameters:
+  numeric: positional
+  radix: 10
+  digits: 20
+  alphabet: standard
+  interpretation: complement
+  storage_encoding: residue
+  address_bits: 64
+  limb_bits: 64
+  title: "Decimal word machine of 20 digits, ten's complement"

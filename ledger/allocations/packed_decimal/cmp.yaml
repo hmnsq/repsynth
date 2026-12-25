@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: CC0-1.0
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: CC-BY-SA-4.0
 # Allocation ledger entry (ISA-04). The encoding fields are never moved once written; the slice
 # hash records the operation semantics (including the active encoding) last checked against it.
 spec: packed_decimal

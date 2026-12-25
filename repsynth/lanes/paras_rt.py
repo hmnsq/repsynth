@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """P8.4 paras round trip (SPC-08): paras ingests the harness's own tracked sources into every language
 BURP has tables for, and each language must convert back byte for byte. Gaps (untranslated names,
 comments, keywords) are reported from paras's own GAPS output; only the exact round trip is the gate.
@@ -60,7 +60,7 @@ def run(args) -> int:
     pm = re.search(r"(\d+) of (\d+) languages convert back exactly", pp.stdout)
     paras_line = pm.group(0) if pm else "no summary line"
     rep = ROOT / "reports" / "paras_roundtrip.md"
-    rep.write_text("<!-- © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC-BY-SA-4.0 -->\n"
+    rep.write_text("<!-- Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0 -->\n"
                    "# paras and BURP round trip of hmnsq/repsynth (P8.4)\n\n"
                    f"Gate: `burp check <tracked sources> --langs <{len(langs)} languages>`, exit {p.returncode}: "
                    f"{exact} of {total} languages convert back byte for byte.\n\n"
@@ -71,7 +71,7 @@ def run(args) -> int:
                    + "\n".join(table) + "\n```\n")
     if not pm or int(pm.group(2)) != len(langs):
         (ROOT / "reports" / "paras_issue.md").write_text(
-            "<!-- © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC-BY-SA-4.0 -->\n"
+            "<!-- Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0 -->\n"
             "# Issue text for hmnsq/paras\n\n"
             f"Command: `{' '.join(pcmd[:3])} --local --langs <{len(langs)} comma-separated languages from `burp languages`> --work <dir>`\n\n"
             f"Exit code: {pp.returncode}\n\nOutput (summary lines):\n\n```\n"

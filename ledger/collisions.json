@@ -1,5 +1,5 @@
 {
-  "_notice": "© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC0-1.0",
+  "_notice": "Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0",
   "generator": "repsynth.ledger.allocate 0.3.0",
   "databases": {
     "riscv-opcodes": "https://github.com/riscv/riscv-opcodes commit f24ac23ec9fa947011781a09cd6fd25a7c36dc45",

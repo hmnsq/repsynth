@@ -1,4 +1,4 @@
-<!-- © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<!-- Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0 -->
 # Application sensor-fusion: Low-latency sensor fusion (P8.1)
 
 Specification `apps/sensor-fusion.yaml` (sha256 78b49cbbeb6f5c01). 256 units of work, seeded; every program reproduced the outputs computed with Python integers before its count was kept. dynamic instructions per unit of work in QEMU user mode (instruction-count plugin); emulator counts, not hardware speed.

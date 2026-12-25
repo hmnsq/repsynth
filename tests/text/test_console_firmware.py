@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """WP-A4 and WP-A5 acceptance: the generated console font shows code 0x42 as the glyph of A (swap_ab); kbd's setfont
 and loadkeys parse the generated font and keymap; a C program built against the firmware header draws the encoded
 bytes of "AB" exactly as the source font draws "AB"."""

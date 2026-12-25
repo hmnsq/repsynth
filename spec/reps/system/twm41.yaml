@@ -1,0 +1,23 @@
+_notice: 'Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0'
+# What this file is: the system declaration of twm41 (DES-TWM41-101): its components, the representation each port
+# declares, and the links between them with their policies (C-LINK). The core declares balanced ternary of 41 trits;
+# the memory declares two's-complement binary, little-endian; the link between them wraps (docs/build/02_DESIGN.md,
+# Part G; from_ac/Q-014). Filled in phase 5 (9 November 2026).
+# A number encoding is written numeric:storage:digits; "none" means the port carries no characters or instructions.
+system: twm41
+components:
+  - name: core
+    instance: twm41
+    ports:
+      - {port: mem, number_encoding: "balanced_ternary:pair:41", character_encoding: none, instruction_encoding: none, bus_width: 64, order: little}
+      - {port: fetch, number_encoding: "binary_integer:twos:32", character_encoding: none, instruction_encoding: fixed32, bus_width: 32, order: little}
+  - name: memory
+    ports:
+      - {port: data, number_encoding: "binary_integer:twos:64", character_encoding: none, instruction_encoding: none, bus_width: 64, order: little}
+      - {port: code, number_encoding: "binary_integer:twos:32", character_encoding: none, instruction_encoding: fixed32, bus_width: 32, order: little}
+links:
+  # loads: 1, 2, 4 or 8 bytes, signed or unsigned by the instruction, to 41 trits (every 64-bit value is a value);
+  # stores: the register's value modulo 2^(8 x size) (G.1)
+  - {name: core_mem, a: core.mem, b: memory.data, policy: wrap}
+  # instruction fetch: the same fixed 32-bit words on both ends, so no translator (REP-05)
+  - {name: core_fetch, a: core.fetch, b: memory.code}

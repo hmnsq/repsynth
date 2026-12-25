@@ -1,5 +1,5 @@
 {
-  "_notice": "© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC0-1.0",
+  "_notice": "Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://hmnsq.github.io/repsynth/schema/text_encoding.schema.json",
   "title": "repsynth text encoding specification (family text_encoding, WP-A1)",

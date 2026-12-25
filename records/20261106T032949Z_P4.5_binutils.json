@@ -56,7 +56,7 @@
       "xayebt/rv32i/without_extension": {
         "as_exit": 1,
         "first_error": [
-          "/home/user/build/repsynth/gen/binutils/out/balanced_ternary/gas/xayebt.s:9: Error: unrecognized opcode `aye.bt.neg a0,a1', extension `xayebt' required"
+          "<REPO_ROOT>/gen/binutils/out/balanced_ternary/gas/xayebt.s:9: Error: unrecognized opcode `aye.bt.neg a0,a1', extension `xayebt' required"
         ]
       },
       "xayebt/rv64i": {
@@ -78,7 +78,7 @@
       "xayebt/rv64i/without_extension": {
         "as_exit": 1,
         "first_error": [
-          "/home/user/build/repsynth/gen/binutils/out/balanced_ternary/gas/xayebt.s:9: Error: unrecognized opcode `aye.bt.neg a0,a1', extension `xayebt' required"
+          "<REPO_ROOT>/gen/binutils/out/balanced_ternary/gas/xayebt.s:9: Error: unrecognized opcode `aye.bt.neg a0,a1', extension `xayebt' required"
         ]
       },
       "xayepd/rv32i": {
@@ -98,7 +98,7 @@
       "xayepd/rv32i/without_extension": {
         "as_exit": 1,
         "first_error": [
-          "/home/user/build/repsynth/gen/binutils/out/packed_decimal/gas/xayepd.s:9: Error: unrecognized opcode `aye.pd.neg a0,a1', extension `xayepd' required"
+          "<REPO_ROOT>/gen/binutils/out/packed_decimal/gas/xayepd.s:9: Error: unrecognized opcode `aye.pd.neg a0,a1', extension `xayepd' required"
         ]
       },
       "xayepd/rv64i": {
@@ -118,7 +118,7 @@
       "xayepd/rv64i/without_extension": {
         "as_exit": 1,
         "first_error": [
-          "/home/user/build/repsynth/gen/binutils/out/packed_decimal/gas/xayepd.s:9: Error: unrecognized opcode `aye.pd.neg a0,a1', extension `xayepd' required"
+          "<REPO_ROOT>/gen/binutils/out/packed_decimal/gas/xayepd.s:9: Error: unrecognized opcode `aye.pd.neg a0,a1', extension `xayepd' required"
         ]
       }
     }

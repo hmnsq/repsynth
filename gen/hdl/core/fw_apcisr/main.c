@@ -1,5 +1,5 @@
-/* © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
- * SPDX-License-Identifier: GPL-2.0-or-later
+/* Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+ * SPDX-License-Identifier: GPL-3.0-only
  * RC5: Devanagari through APCISR's own acii2cisr() at firmware level on the PicoRV32 soft core (WP-D1).
  * APCISR's source (hindawiai/chintamani APCISR/acii2csr.c, exported, never edited) is compiled for rv32 with the
  * generated tables of the script lane (gen/script/headers/apcisr_devanagari/apcisr.h) and APCISR's own cisr2asc.h.
@@ -7,6 +7,8 @@
  * the output port, one row per line, in the probe's format, so the result is compared byte for byte with the
  * native probe (lanes/script/apcisr_probe.c). No operating system, no heap use by this file. */
 #include "acii2csr.h"
+
+cisr retval;
 
 #define OUT (*(volatile unsigned *) 0x10000000u)
 static void putc_port (char c) { OUT = (unsigned) (unsigned char) c; }

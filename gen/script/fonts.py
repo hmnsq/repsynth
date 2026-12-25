@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """The Noto reference fonts (fonts-noto-core 20201225-2 and fonts-noto-cjk 1:20230817+repack1-3, P6.2):
 an index of every face's character map, read with fontTools 4.55.3, and the choice of a reference face
 for a script (the face covering most of the script's repertoire; ties go to Sans, Regular, then name)."""

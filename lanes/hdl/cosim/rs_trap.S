@@ -1,5 +1,5 @@
-/* © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
- * SPDX-License-Identifier: GPL-3.0-or-later
+/* Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+ * SPDX-License-Identifier: GPL-3.0-only
  * Platform stubs of the co-simulation platform; the harness places this image at 0x800, outside the
  * program. rs_boot plays exec: it takes sp and the entry address from the mailbox at 0xf1000000 and
  * jumps to the program. rs_trap (at 0x1000, mtvec) plays QEMU's user-mode system call layer: it hands

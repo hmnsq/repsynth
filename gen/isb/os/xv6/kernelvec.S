@@ -1,5 +1,7 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
 # SPDX-License-Identifier: MIT
+# Traces: MRD WMS-04 | Design: DES-OS-XV6-008
+# Tested by: tests/isb/test_wmos.py (boot, by the testers)
 # RC4: trap entry while in the kernel: save r1..r15 on the kernel stack, call kerneltrap(), restore, mret.
         .text
         .global kernelvec

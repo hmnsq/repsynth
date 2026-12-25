@@ -1,5 +1,5 @@
-/* © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
- * SPDX-License-Identifier: GPL-3.0-or-later
+/* Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+ * SPDX-License-Identifier: GPL-3.0-only
  * btblas kernels on the xayebt intrinsics (gen/insn/out/balanced_ternary/xayebt.h). With the patched GCC, the
  * builtins __builtin_riscv_aye_bt_add/mul give the same instructions (P4.10). The gemm kernel works in 4x4 blocks
  * so the accumulators stay in registers. */

@@ -1,7 +1,52 @@
-<!-- © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<!-- Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0 -->
+# repsynth 0.4.0rc1 r7: release candidate for seeding (9 December 2026)
+
+Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+
+Built on r6-final (`v0.4.0rc1-r6-final`, commit 439e17bc3ca103d8e8e9e3d13b78c3ceadb99f5c). Not seeded, not pushed,
+not minted: those are the owner's acts (R1-T12, R1-T13).
+
+## Changed since r6-final
+| Item | Files | Check |
+|---|---|---|
+| R1.1 HDL self-test precondition tests the lane environment the runner uses; GCC fixes G-1 to G-9 in the generator (D-031 bwm, D-039) | repsynth/lanes/selftest_hdl.py, gen/isb/gcc/gen_gcc_port.py, tests/isb/test_gcc_port.py | `gen_gcc_port.py --check` equal for bwm, twm, wm64e40; test_gcc_port 9 passed |
+| R1.2a graph commands are repository-relative (no `cd <root>`, `python3` instead of the runner's interpreter) | repsynth/graph.py, repsynth/lanes/graph_{hdl,isb,tiera}.py, tests/test_graph_relative.py | build.ninja byte-identical for two checkout roots; no absolute path |
+| R1.2b generated files regenerated; RESUME.md had drifted from its generator | RESUME.md | a second `gen` and `report` change nothing |
+| R1.2c absolute paths out of code, docs, tests, the SBOM note and the notebook generator; the scripts page writes relative paths | repsynth/lanes/{intake,script}.py, VERIFY.md, sbom.json, tools/make_notebooks.py, notebooks/, tests/isb/ | path scan of non-record files: none |
+| R1.3 (hybrid) runner paths in records, reports and prose rewritten to `<REPO_ROOT>`, `<HOME>`, `<TMP>`, `<HOST_PATH>`; raw logs (byte for byte) and the 0.3.0 intake test output left out of the public tree | tools/scrub_paths.py, ops/curate.sh, release/SCRUB.sha256 (82 files, sha256 before and after), release/EXCLUDE.txt, release/EXCLUDED.sha256 (19 files) | `scrub_paths.py --check`: 0; `curate.sh`: no absolute path in the tracked tree |
+| R1.4 Debian `Maintainer` uses the project's noreply address (the address on every commit); pyproject has no author email | lanes/wmapt.py, spec/packages/ayedrive.yaml, pyproject.toml | email scan: only the noreply address and example.invalid |
+| R1.5 web notices say GPL-3.0-only (GEN-04 upstream licences kept) | docs/quantum/index.html, docs/scripts/index.html | `git grep GPL-3.0-or-later`: GEN-04 and third-party licence facts only |
+| R1.6 privacy scan as a release gate: paths, emails, red/ zone, AI names, Drive ids, caches, inside nested archives; planted self-test; reasoned allow-list | ops/privacy_scan.sh, release/SCAN_ALLOW.txt | `--selftest`: every plant found, no false hit; tree: zero hits (1 allowed, reason recorded) |
+| P7.2 QEMU configured with `--disable-install-blobs`: the pinned `+ds` source strips prebuilt firmware (needs `dtc` on the host) | repsynth/lanes/isb.py | `repsynth isb qemu` exit 0, 1310/1310 |
+
+## Release run (this candidate, a fresh runner)
+| Check | Command | Result |
+|---|---|---|
+| Release gate | `bash ops/verify.sh` | 9 PASS; the only FAIL is `own tests (pytest tests/)`, which is Gate 4 (ruling 2B) |
+| Own tests | `python3 -m pytest -q tests/ -rf` | 626 passed, 19 skipped, 11 failed: exactly test_apt (3), test_selfhost (3), test_virtio_boot (3), test_wmlinux (2), each `NotImplementedError` |
+| Mutation self-test | `python3 -m repsynth selftest` (after `hdl setup`, `isb qemu`, `isb asm`) | planted 37, caught 37, deferred 1 (quantum, ruling 3B), not established 3 (xsc scale factor: needs the sibling `subcore` repository), exit 0 |
+| QEMU | `python3 -m repsynth isb qemu` | exit 0; qemu-system-bwm and qemu-system-twm built (1310/1310) |
+| bwm cc1 | toolkit `difftest.py` against cc1 built from this tree | TOTAL 1178 checks, 0 failures (589 at -O0, 589 at -O2) |
+| GCC generator | `gen_gcc_port.py --check` for bwm, twm, wm64e40; `pytest tests/isb/test_gcc_port.py` | equal, equal, equal; 9 passed |
+| Privacy | `bash ops/privacy_scan.sh`; `--selftest` | zero hits (1 allowed, reason in release/SCAN_ALLOW.txt); every plant found |
+| Regeneration | `python3 -m repsynth gen && python3 -m repsynth report`, twice | no change on the second run (docs/data/wasm.js excepted: host clang) |
+
+Runner: a fresh Linux container (4 CPUs), Python 3.13, Verilator 5.020, GHDL 4.1.0, Yosys 0.33, cocotb 2.1.0 on the
+host and 1.9.2 in the lane, meson 1.9.0, dtc 1.7.0, customasm 0.14.2. Run records of this runner are not committed
+(they carry its paths); they are in the DK replay evidence.
+
+## Not finished (carried, with owner decisions)
+- Gate 4: the 11 guest-boot and cross-toolchain skeletons stay live (ruling 2B), so `ops/verify.sh` has one FAIL.
+  The seed contract's Q5 ("verify.sh exits 0") needs D-R1-GATE4.
+- Git history before r7 still carries the earlier author email in old blobs (pyproject.toml and others). The
+  public tree is clean; a public git deposit of the history needs the owner's history decision.
+- docs/data/wasm.js depends on the host clang (this runner's clang 18.1.3 gives different bytes); the committed copy
+  is kept.
+- R2 to R4 rows of the roadmap and every open D-row in DEFECTS.md (peer verification of D-031 and D-039 open).
+
 # repsynth 0.3.3: the Indic stack at Docker level (8 November 2026)
 
-© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
+Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
 
 ## Run it
 | Where | How |
@@ -44,7 +89,7 @@
 
 # repsynth 0.3.2: full-MRD code, components to be tested
 
-© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
+Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
 
 Released 8 November 2026 (Diwali). This release carries code for every open item of the MRD. The components added
 since 0.3.1 have their paired tests written; those tests have **not been run**. Peers verify them; the author of a

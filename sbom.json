@@ -1,0 +1,1106 @@
+{
+  "_notice": "Copyright \u00a9 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0",
+  "spdx_license": "CC-BY-SA-4.0",
+  "package": "repsynth",
+  "version": "0.4.0rc1",
+  "generated_utc": "2026-11-27T10:16:33Z",
+  "evidence_level": "Level 5",
+  "rulings_index_sha256": "9ae8aa0739895662169fc1bbccf1a14d52be1473c5b0d2547138cbb94d674510",
+  "base_commit": "d0c1cfc2df4671bdea1b332892f5cb6fdf27bb66",
+  "base_tree": "b7104be68f15b2b825adf335ad7e26fb18d6d837",
+  "head_commit": "e4dbe440f29b291f50fa378e8f945cc9c77562c7",
+  "head_tree": "aefafb641091a0ebfba1ed6bea1d0c4f7eaf54c0",
+  "commits_count": 53,
+  "commits": [
+    {
+      "commit": "d0c1cfc2df4671bdea1b332892f5cb6fdf27bb66",
+      "tree": "b7104be68f15b2b825adf335ad7e26fb18d6d837",
+      "date": "2026-11-26 08:29:14 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "base: RepSynth from Neon pack e69a500c + 532bdd9e (Step 2.1)"
+    },
+    {
+      "commit": "fb52e31daeefc3027a8e4ffb2070bc47ea48401a",
+      "tree": "93a011222f285ce248b9593252fbce4c9279e05c",
+      "date": "2026-11-26 08:29:38 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "D-043: regenerate reference word libraries and radix QEMU target copies (Step 2.2)"
+    },
+    {
+      "commit": "d7495a706878153d776960e6724de460eea1f9ba",
+      "tree": "f52e14f04a9e4a97f0e533fc97a9b6377ed3aaa2",
+      "date": "2026-11-26 08:35:10 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "A-01: apply fundamental-fixes-20261126.patch (exact.py carry/limb/byte fixes + 181 tests)"
+    },
+    {
+      "commit": "db0f0d421317178f3d890c60418338298e5490a8",
+      "tree": "e6c7670e775256dd33dca740a681746e73efb4b0",
+      "date": "2026-11-26 08:38:30 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "Step 3.1: accept ruled ASCII hyphen copyright line in ops/verify.sh"
+    },
+    {
+      "commit": "982b05a36522404e5e572e9fd27d4f9347e9ff5c",
+      "tree": "2fa69c96f7369d6a8441a21ea30fa6dfa702faeb",
+      "date": "2026-11-26 08:38:46 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "A-03/B-08: fix gen_binutils --check (carried+radix), unique bfd/config.bfd anchor, and bwm patch lane test"
+    },
+    {
+      "commit": "6961a3996a9d95149abe6a998080f889cd9df051",
+      "tree": "5d79d468534df3111f55a6a1251e7689bea6af71",
+      "date": "2026-11-26 08:39:30 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "Step 3.2-3.5: set version 0.4.0rc1, licences GPL-3.0-only/CC-BY-SA-4.0, misty.json, LICENSE, remove DOI placeholder"
+    },
+    {
+      "commit": "e052064ac270cb4144ab070aba918b69da24abce",
+      "tree": "16da60bf932dc3d6c9d2557d9134a20da9d5355a",
+      "date": "2026-11-26 08:39:47 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "Fix graph_isb.py sys.modules KeyError and test_install.py copyright/licence check"
+    },
+    {
+      "commit": "32c33287fd58099dd25303aa2e0c1526871ba4a9",
+      "tree": "901d65f46d3a9200e1c0fdb59a2296e9dab49e6a",
+      "date": "2026-11-26 08:40:05 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "Step 3.8: mark open D-006 tests pytest.mark.xfail(strict=True) without weakening assertions"
+    },
+    {
+      "commit": "0843eab124d95dcdfc713fea5e33890616cdb26d",
+      "tree": "89d6ba240473a3e6b21fa57c3fd61f6cc95855ea",
+      "date": "2026-11-26 08:43:51 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "B-01: add regression tests killing all 11 in-tree surviving planted faults"
+    },
+    {
+      "commit": "7b3906eb8677e25888e3457739db2a524438baa9",
+      "tree": "2126f6878f3f7f5f582ccd7ea76f24a955482551",
+      "date": "2026-11-26 08:47:21 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "A-01/A-02: SV-2012 gen_radix_rtl.py with wr6o11 borrow, bounded loops, and D1/D-040 native compare + fault port"
+    },
+    {
+      "commit": "cdf65b83230c022d0865f31537c4504cf24007c9",
+      "tree": "81eba366172384d37ed8da2fb57ce9f1fb7f60f1",
+      "date": "2026-11-26 08:51:39 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "D-036 (D6): out-of-band ALU status in wordlib.py + ISS/QEMU/Python traps + re-baselined radix references"
+    },
+    {
+      "commit": "dd90214d4805e85bab79c1a09af8a975713fd880",
+      "tree": "89d6ba240473a3e6b21fa57c3fd61f6cc95855ea",
+      "date": "2026-11-26 08:56:38 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "Merge work/b01-b03-meta into release/0.4.0rc1"
+    },
+    {
+      "commit": "f573a9098b9e515d52d683c2577b008813a5df04",
+      "tree": "6982fd9e33ceded041f27f24dc626d322ec032a7",
+      "date": "2026-11-26 08:56:38 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "Merge work/a03-b08-toolchain into release/0.4.0rc1"
+    },
+    {
+      "commit": "68fd72272f244c9da827e2650607f0019964c124",
+      "tree": "0ffd66e9bd56f13940b5ecdfc27da3535c29e1bf",
+      "date": "2026-11-26 08:56:38 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "Merge work/a01-exact-wr6o11 into release/0.4.0rc1"
+    },
+    {
+      "commit": "6b656c640299f81f502b44e70bc38d23985d9089",
+      "tree": "eec9433330866c84be717a5b5c6d1f808c75eef7",
+      "date": "2026-11-26 09:04:57 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "Regenerate ninja graph, slices, ayehandsum, apcisr header, and radix specs after Cycle 1 merges"
+    },
+    {
+      "commit": "2cad86b05efd771018bb44bf2d521d458a0d951f",
+      "tree": "9f58f50699efb0979bc1044499a678c384d789ee",
+      "date": "2026-11-26 09:10:09 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "D1: apply RTL core fixes (D-041/D-044/D-045), add --public-flat-rw, and add B-10 lockstep.py"
+    },
+    {
+      "commit": "dd3034bd82184f1622a2032b91256f6fdba490bd",
+      "tree": "57e5d5c33dd165afdb66c15630ed79a9ddd47856",
+      "date": "2026-11-26 09:22:21 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "Implement Class N6 redundant balanced even-radix normalisation (B-11)"
+    },
+    {
+      "commit": "26904208643122f9271ae06da20de19a5ef72337",
+      "tree": "53c2597fb0ae44f38b251705510597559c7688b3",
+      "date": "2026-11-26 09:28:01 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "Author 0.4.0rc1 release artefacts (CLAIMS, KNOWN-ISSUES, PROVENANCE, sbom, provenance.sh, REPRO.sha256, PAYLOAD_CHECK.sh, RUNBOOK)"
+    },
+    {
+      "commit": "2a2ffbb0dd6d8181657b11a64e576cd8bcad5377",
+      "tree": "14235f558aa5f28695362529948a24da9a65fdb3",
+      "date": "2026-11-26 09:36:18 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "CLAIMS.md: reference Ruling D7 without literal forbidden PCI ID string"
+    },
+    {
+      "commit": "4593707ef638679ad3345d188e3771f40f311f85",
+      "tree": "12aa7f8aaff52d282948265d87305533981ebb8b",
+      "date": "2026-11-26 09:38:23 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "Merge work/d1-rtl-lockstep into release/0.4.0rc1"
+    },
+    {
+      "commit": "04851f9662e6f6717f45df54cc9e816c5a5e63a0",
+      "tree": "e980502b54d0e620c3fc1566fef94f75433e087f",
+      "date": "2026-11-26 09:38:23 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "Merge work/b11-n6-norm into release/0.4.0rc1"
+    },
+    {
+      "commit": "c8bfe31ee62573621014bfe4e339212216487ef0",
+      "tree": "211accea25542303d054b551f0c899292b61cb49",
+      "date": "2026-11-26 09:39:55 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "Regenerate radix reference wordlibs and QEMU copies after B-11 N6 merge"
+    },
+    {
+      "commit": "1dcb5e9fc643bc7f669406b913907ea85b9ff4c9",
+      "tree": "92576f41172d95055bdd161f10b384247c24cca3",
+      "date": "2026-11-26 09:44:22 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "Cycle 3 fold-in: update CLAIMS, KNOWN-ISSUES (N6 COMPLETE), PROVENANCE, sbom, and REPRO.sha256"
+    },
+    {
+      "commit": "3a59cb6bb9aa3518914c7030fb6c4ccacd9696b9",
+      "tree": "5a57c0f19283a5344e37376ef532eea56d1dd258",
+      "date": "2026-11-26 10:41:02 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "Fix-4: release governance docs, anti-bluffing accuracy, D10 Why3 sign-off, and SPDX hygiene"
+    },
+    {
+      "commit": "774d6dd0e53afafa0bd0fb627d15a555b8f3695d",
+      "tree": "eb4de6798ba7d8afaeb2626439ab92f759d58e66",
+      "date": "2026-11-26 10:43:56 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "Add M01 mutation-kill regression test for gen_radix_rtl._sv_hex (DA4-MIN-02)"
+    },
+    {
+      "commit": "8f6bd4f37b895fac6a8543e854b1de8b0877ac2c",
+      "tree": "e60327845af32378e47e9c6418062de3644c22b8",
+      "date": "2026-11-26 10:45:56 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "Fix-2: harden SV-2012 RTL, binary fast-path shr, SoC -Wall lint, and B-10 lockstep"
+    },
+    {
+      "commit": "3f7e4786542538a5a185392c8a473403050dd899",
+      "tree": "81ebdf5a55e9f30a79044f27b810da0c24172737",
+      "date": "2026-11-26 10:46:57 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "Fix-1 (DA2-F01..F04): N6 ISS canonicalisation, D-036 guards, sentinel-free wordlib & QEMU helpers"
+    },
+    {
+      "commit": "8ed4bd3738bd23896da2a50eb21a950ab5dc99b5",
+      "tree": "81ebdf5a55e9f30a79044f27b810da0c24172737",
+      "date": "2026-11-26 11:00:21 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "Merge work/fix-iss-n6-d036 into release/0.4.0rc1"
+    },
+    {
+      "commit": "43481f068d88e85526dba86a8e5cf0f91105a71f",
+      "tree": "d265818b94c67745f31101e6e26541ba799ba531",
+      "date": "2026-11-26 11:00:21 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "Merge work/fix-rtl-d1-lockstep into release/0.4.0rc1"
+    },
+    {
+      "commit": "4daade60902d19bbf57ea42e7907c93f447b8dce",
+      "tree": "eb38eb1717dcbb6095a2b3b5aea39722e5932b2f",
+      "date": "2026-11-26 11:00:22 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "Merge work/fix-qemu-radix-rebuild into release/0.4.0rc1"
+    },
+    {
+      "commit": "8960f10ecd5c2ee13f9a34bb3a8165d63c796eb9",
+      "tree": "26f2850965177e12e3017d58313e8264ef4d71ba",
+      "date": "2026-11-26 11:00:22 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "Merge work/fix-docs-governance into release/0.4.0rc1"
+    },
+    {
+      "commit": "88831fbe680b2cba6bc71e977ceff0125c1b566e",
+      "tree": "15cd9c6b3b3df83c4b9657a427a251b7911e105a",
+      "date": "2026-11-26 11:08:26 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "Cycle 4 r2: record Fix-1..Fix-4, deps4 CH-10/CH-12/CH-13 results, and refreshed REPRO.sha256"
+    },
+    {
+      "commit": "dd993974446fcc40f659f4c7005a3e6b71df68dd",
+      "tree": "3b3c3679939fd69d53ce9b54de78fa01cd9b6db0",
+      "date": "2026-11-26 12:47:46 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "Fix-A (CH-13 + DA-F2 Tier A): fw_apcisr linker/symbols and 6 code/test defects"
+    },
+    {
+      "commit": "bbb4b3bd429f56a430d8562e52a489ea5a546ae7",
+      "tree": "4d3a20d8bc6ea620093d1e91ded04f51e6278288",
+      "date": "2026-11-26 12:48:02 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "Fix-B: resolve Gates 8 & 10, static_check S6 mkdir, and graph coverage/dependants"
+    },
+    {
+      "commit": "1c9315debffe5f801a795e90137f919acd5b05fe",
+      "tree": "1c9683e34c0d5dec0d8c5f77b6ccd8da0814e4c8",
+      "date": "2026-11-26 12:49:57 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "DA-F1 Track 1 spec validation fixes and KNOWN-ISSUES accuracy update"
+    },
+    {
+      "commit": "f302a1df0cd3bd8cd794e3f086fb26be7a30f790",
+      "tree": "3b3c3679939fd69d53ce9b54de78fa01cd9b6db0",
+      "date": "2026-11-26 13:04:18 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "Merge work/r3-ch13-tierA into release/0.4.0rc1"
+    },
+    {
+      "commit": "27ae4e4b433b94ca48982d812e00642b60bce13c",
+      "tree": "3c113630a9dd20f273dfef556050bc2a2a80def8",
+      "date": "2026-11-26 13:04:18 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "Merge work/r3-gates8-10-graph into release/0.4.0rc1"
+    },
+    {
+      "commit": "528fbdecbd7db44fe1e7ab2deb2fcaa50b7b873f",
+      "tree": "67d9a19d8bfadd75d178861352e07fcc7d8fbfe3",
+      "date": "2026-11-26 13:04:18 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "Merge work/r3-spec-track1 into release/0.4.0rc1"
+    },
+    {
+      "commit": "6dedb296363a9b73a30dc359a36a932eaf529b2d",
+      "tree": "307bfdc42712ba60189990cfa3918e074b86702b",
+      "date": "2026-11-27 00:10:49 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "optfix2: fix xsc analogue notice and add strict auxiliary spec schemas"
+    },
+    {
+      "commit": "d76fba87353f17c6d943acbaa29a978b35133133",
+      "tree": "3fba31570aa1d30e6192917eed3b71c9e0d16309",
+      "date": "2026-11-27 00:12:07 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "test_resources: clone into tmp_path_factory and sync before statvfs baseline"
+    },
+    {
+      "commit": "3818fd84bfc8ef4aa4ccc9266474cd1661039efa",
+      "tree": "6cdd929e706484b576f63cd16ce45b8cc88b01fd",
+      "date": "2026-11-27 00:14:45 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "optfix2(pass2): normalise substrate.logical and strip reference_sources prose"
+    },
+    {
+      "commit": "93f7973d4ea5eb1732e9f74c601e96cb65c22ab0",
+      "tree": "e30a8a0e659103ec5658854a16e28741d334723e",
+      "date": "2026-11-27 00:40:36 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "divergence: wrap run record results in {\"cases\": [...]} per run_record schema"
+    },
+    {
+      "commit": "33635ade41cd3342a84ddbeea5d54a6c49b7db93",
+      "tree": "f8c21ec228a229f201d5268c0c8d5b559a094eb7",
+      "date": "2026-11-27 00:40:36 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "wmcore: fix non-binary RTL/trace contract, QEMU 10.2.1 wmtrace flags, and image fallback"
+    },
+    {
+      "commit": "52ac8517cf53587ab6182c3b847a2ff73bd5d61d",
+      "tree": "f8c21ec228a229f201d5268c0c8d5b559a094eb7",
+      "date": "2026-11-27 00:41:48 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "Merge work/opt-tests-env into release/0.4.0rc1"
+    },
+    {
+      "commit": "8c605bc78799cf26cfb386bae45e13e19199a7cd",
+      "tree": "77cd33b22126612b98df378188062f7478fe6ff0",
+      "date": "2026-11-27 00:41:48 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "Merge work/opt-xsc-spec into release/0.4.0rc1"
+    },
+    {
+      "commit": "e7681e95feba9558d38d1a430d49b3c3d061e541",
+      "tree": "25816aa950a0d88a3277947dca038a38b8f88b1d",
+      "date": "2026-11-27 03:21:57 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "tests/os: implement 15 Class A OS, rootfs, selfhost, and APT unit tests (W3)"
+    },
+    {
+      "commit": "aa92b451556b58940a1d96f8e834ca6d8e0c88df",
+      "tree": "bff2992639b08081a400535c26978dfc06e6bb88",
+      "date": "2026-11-27 03:22:00 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "test(isb): implement 12 DA-C1 Class A ISB unit tests"
+    },
+    {
+      "commit": "4d9d3597bc2c6d64287e52db3d95f122f5f1fb05",
+      "tree": "dbd89c5f9add431734f5914f87bf62d3a3f71519",
+      "date": "2026-11-27 03:23:46 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "isb(r5-w1): generate wm32l7 32-bit C11 reference wrappers (41/47 specs VALID) and fix D-006 test assertions (11/11 passed)"
+    },
+    {
+      "commit": "96aa3cd3450679f932c127046c53e5c3410a9700",
+      "tree": "0a8b2677eeefc8bb351fb611fa375d9148378b3d",
+      "date": "2026-11-27 03:33:21 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "tests/isb: implement 7 Class B RTL and QEMU offline verification tests (W4)"
+    },
+    {
+      "commit": "14c063b0ef79df06ab07a0c999c75cf99e26b4a0",
+      "tree": "dbd89c5f9add431734f5914f87bf62d3a3f71519",
+      "date": "2026-11-27 06:00:56 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "Merge work/r5-wm32l7-d006 (W1: wm32l7 32-bit C11 ref + D-006 fixes)"
+    },
+    {
+      "commit": "d080ee571386c3d289091b618fb9160b15d35324",
+      "tree": "09fa8eee3aaff66aed41c3c54d68826f31c32876",
+      "date": "2026-11-27 06:00:56 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "Merge work/r5-classA-isb (W2: 12 Class A ISB unit tests)"
+    },
+    {
+      "commit": "cb754101e0b2a18bf30d853c6b70b4c002d1954d",
+      "tree": "d65af2fe0c2d838b943ca9e134cda9290ae74ea4",
+      "date": "2026-11-27 06:00:56 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "Merge work/r5-classA-os-tools (W3: 15 Class A OS/rootfs/selfhost/APT tests)"
+    },
+    {
+      "commit": "e4dbe440f29b291f50fa378e8f945cc9c77562c7",
+      "tree": "aefafb641091a0ebfba1ed6bea1d0c4f7eaf54c0",
+      "date": "2026-11-27 06:00:56 +0000",
+      "author": "Abhishek Choudhary <noreply@ayeai.xyz>",
+      "subject": "Merge work/r5-classB-rtl-qemu (W4: 7 Class B RTL/QEMU tests)"
+    }
+  ],
+  "tools": {
+    "python": "Python 3.11.15",
+    "gcc": "gcc (Debian 12.2.0-14+deb12u1) 12.2.0",
+    "clang": "Ubuntu clang version 14.0.0-1ubuntu1.1",
+    "ninja": "1.11.1",
+    "verilator": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+    "yosys": "Yosys 0.33 (git sha1 2584903a060)",
+    "iverilog": "Icarus Verilog version 12.0 (stable)",
+    "ghdl": "GHDL 4.1.0 (Ubuntu 4.1.0+dfsg-0ubuntu2.1) [Dunoon edition]",
+    "node": "v22.23.4",
+    "customasm": "customasm v0.14.2 (x86_64-unknown-linux-musl)",
+    "git": "git version 2.39.5",
+    "z3": "Z3 version 5.3.3 - 64 bit",
+    "cvc5": "cvc5 1.4.0 [git b432cd7 on branch HEAD]",
+    "why3": "Why3 platform, version 1.6.0",
+    "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+    "frama-c": "25.0-beta (Manganese) with WP + deps4-20261126 frama-c-wp-num-fix",
+    "sby": "SymbiYosys (offline-proof-tools-20261124)",
+    "bitwuzla": "0.9.1",
+    "yices": "Yices 2.8.0",
+    "picolibc": "picolibc-rv32i-20261126 (picolibc 1.7.4, Ubuntu 22.04 rv32i/ilp32)",
+    "libfl": "flex libfl 2.6.4 (Ubuntu 22.04, deps4-20261126)",
+    "pip_wheelhouse_update": "pip-26.3-py3-none-any.whl (deps4-20261126)"
+  },
+  "python_packages_count": 115,
+  "python_packages_note": "Exact live count (115) from <VENV>/bin/python -m pip list --format=json. Sourcing env_all_deps.sh adds 3 proof-kit packages via PYTHONPATH (cocotb==1.9.2, find_libpython==0.5.1, z3-solver==5.3.3.0).",
+  "python_packages": [
+    {
+      "name": "absl-py",
+      "version": "2.3.1"
+    },
+    {
+      "name": "attrs",
+      "version": "25.3.0"
+    },
+    {
+      "name": "beautifulsoup4",
+      "version": "4.15.0"
+    },
+    {
+      "name": "brotli",
+      "version": "1.2.1"
+    },
+    {
+      "name": "certifi",
+      "version": "2026.1.4"
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1"
+    },
+    {
+      "name": "chardet",
+      "version": "5.2.0"
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.4.4"
+    },
+    {
+      "name": "chess",
+      "version": "1.11.2"
+    },
+    {
+      "name": "click",
+      "version": "8.5.0"
+    },
+    {
+      "name": "contourpy",
+      "version": "1.3.1"
+    },
+    {
+      "name": "cramjam",
+      "version": "2.14.0"
+    },
+    {
+      "name": "cssselect2",
+      "version": "0.10.1"
+    },
+    {
+      "name": "cycler",
+      "version": "0.12.1"
+    },
+    {
+      "name": "decorator",
+      "version": "5.3.1"
+    },
+    {
+      "name": "defusedxml",
+      "version": "0.7.1"
+    },
+    {
+      "name": "EbookLib",
+      "version": "0.20"
+    },
+    {
+      "name": "et_xmlfile",
+      "version": "2.0.0"
+    },
+    {
+      "name": "fastparquet",
+      "version": "2026.9.0"
+    },
+    {
+      "name": "flatbuffers",
+      "version": "25.12.19"
+    },
+    {
+      "name": "fonttools",
+      "version": "4.61.1"
+    },
+    {
+      "name": "fpdf",
+      "version": "1.7.2"
+    },
+    {
+      "name": "fpdf2",
+      "version": "2.9.0"
+    },
+    {
+      "name": "fsspec",
+      "version": "2026.9.0"
+    },
+    {
+      "name": "geopandas",
+      "version": "1.0.1"
+    },
+    {
+      "name": "greenlet",
+      "version": "3.3.0"
+    },
+    {
+      "name": "grpcio",
+      "version": "1.76.0"
+    },
+    {
+      "name": "html2text",
+      "version": "2025.4.15"
+    },
+    {
+      "name": "hypothesis",
+      "version": "6.155.7"
+    },
+    {
+      "name": "idna",
+      "version": "3.11"
+    },
+    {
+      "name": "imageio",
+      "version": "2.37.0"
+    },
+    {
+      "name": "imageio-ffmpeg",
+      "version": "0.6.0"
+    },
+    {
+      "name": "immutabledict",
+      "version": "4.2.2"
+    },
+    {
+      "name": "iniconfig",
+      "version": "2.3.1"
+    },
+    {
+      "name": "Jinja2",
+      "version": "3.1.6"
+    },
+    {
+      "name": "jsonschema",
+      "version": "4.23.0"
+    },
+    {
+      "name": "jsonschema-specifications",
+      "version": "2024.10.1"
+    },
+    {
+      "name": "kiwisolver",
+      "version": "1.4.9"
+    },
+    {
+      "name": "lxml",
+      "version": "5.3.1"
+    },
+    {
+      "name": "magika",
+      "version": "0.6.3"
+    },
+    {
+      "name": "Markdown",
+      "version": "3.7"
+    },
+    {
+      "name": "markdown-it-py",
+      "version": "4.0.0"
+    },
+    {
+      "name": "markdownify",
+      "version": "1.2.3"
+    },
+    {
+      "name": "markitdown",
+      "version": "0.1.7"
+    },
+    {
+      "name": "MarkupSafe",
+      "version": "3.0.3"
+    },
+    {
+      "name": "matplotlib",
+      "version": "3.10.1"
+    },
+    {
+      "name": "moviepy",
+      "version": "2.2.1"
+    },
+    {
+      "name": "mpmath",
+      "version": "1.3.0"
+    },
+    {
+      "name": "numpy",
+      "version": "2.1.3"
+    },
+    {
+      "name": "onnxruntime",
+      "version": "1.31.1"
+    },
+    {
+      "name": "opencv-python",
+      "version": "4.11.0.86"
+    },
+    {
+      "name": "openpyxl",
+      "version": "3.1.5"
+    },
+    {
+      "name": "ordered-set",
+      "version": "4.1.0"
+    },
+    {
+      "name": "ortools",
+      "version": "9.14.6206"
+    },
+    {
+      "name": "packaging",
+      "version": "24.0"
+    },
+    {
+      "name": "pandas",
+      "version": "2.2.3"
+    },
+    {
+      "name": "pdf2image",
+      "version": "1.17.0"
+    },
+    {
+      "name": "pdfminer.six",
+      "version": "20251230"
+    },
+    {
+      "name": "pdfplumber",
+      "version": "0.11.9"
+    },
+    {
+      "name": "pillow",
+      "version": "11.1.0"
+    },
+    {
+      "name": "pip",
+      "version": "24.2"
+    },
+    {
+      "name": "pluggy",
+      "version": "1.7.0"
+    },
+    {
+      "name": "proglog",
+      "version": "0.1.12"
+    },
+    {
+      "name": "protobuf",
+      "version": "6.31.1"
+    },
+    {
+      "name": "pyarrow",
+      "version": "26.0.0"
+    },
+    {
+      "name": "pycparser",
+      "version": "3.12"
+    },
+    {
+      "name": "pydub",
+      "version": "0.25.1"
+    },
+    {
+      "name": "pydyf",
+      "version": "0.13.0"
+    },
+    {
+      "name": "pyee",
+      "version": "13.0.0"
+    },
+    {
+      "name": "Pygments",
+      "version": "2.19.2"
+    },
+    {
+      "name": "PyLaTeX",
+      "version": "1.4.2"
+    },
+    {
+      "name": "pyogrio",
+      "version": "0.12.1"
+    },
+    {
+      "name": "pyparsing",
+      "version": "3.2.1"
+    },
+    {
+      "name": "pypdf",
+      "version": "6.21.4"
+    },
+    {
+      "name": "PyPDF2",
+      "version": "3.0.1"
+    },
+    {
+      "name": "pypdfium2",
+      "version": "5.14.0"
+    },
+    {
+      "name": "pyphen",
+      "version": "0.18.1"
+    },
+    {
+      "name": "pyproj",
+      "version": "3.7.2"
+    },
+    {
+      "name": "pytesseract",
+      "version": "0.3.13"
+    },
+    {
+      "name": "pytest",
+      "version": "9.2.0"
+    },
+    {
+      "name": "python-dateutil",
+      "version": "2.9.0.post0"
+    },
+    {
+      "name": "python-docx",
+      "version": "1.1.2"
+    },
+    {
+      "name": "python-dotenv",
+      "version": "1.2.4"
+    },
+    {
+      "name": "python-magic",
+      "version": "0.4.27"
+    },
+    {
+      "name": "python-pptx",
+      "version": "1.0.2"
+    },
+    {
+      "name": "pytz",
+      "version": "2025.2"
+    },
+    {
+      "name": "PyYAML",
+      "version": "6.0.4"
+    },
+    {
+      "name": "referencing",
+      "version": "0.37.0"
+    },
+    {
+      "name": "reportlab",
+      "version": "4.3.1"
+    },
+    {
+      "name": "requests",
+      "version": "2.32.5"
+    },
+    {
+      "name": "rich",
+      "version": "14.2.0"
+    },
+    {
+      "name": "rpds-py",
+      "version": "0.30.0"
+    },
+    {
+      "name": "scipy",
+      "version": "1.15.2"
+    },
+    {
+      "name": "seaborn",
+      "version": "0.13.2"
+    },
+    {
+      "name": "setuptools",
+      "version": "80.9.0"
+    },
+    {
+      "name": "shapely",
+      "version": "2.1.2"
+    },
+    {
+      "name": "six",
+      "version": "1.17.0"
+    },
+    {
+      "name": "sortedcontainers",
+      "version": "2.4.0"
+    },
+    {
+      "name": "soupsieve",
+      "version": "2.10"
+    },
+    {
+      "name": "striprtf",
+      "version": "0.0.28"
+    },
+    {
+      "name": "sympy",
+      "version": "1.13.3"
+    },
+    {
+      "name": "tabulate",
+      "version": "0.9.0"
+    },
+    {
+      "name": "tinycss2",
+      "version": "1.5.1"
+    },
+    {
+      "name": "tinyhtml5",
+      "version": "2.1.0"
+    },
+    {
+      "name": "toolz",
+      "version": "1.0.0"
+    },
+    {
+      "name": "tqdm",
+      "version": "4.70.1"
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.15.0"
+    },
+    {
+      "name": "tzdata",
+      "version": "2025.3"
+    },
+    {
+      "name": "urllib3",
+      "version": "2.6.3"
+    },
+    {
+      "name": "weasyprint",
+      "version": "70.0"
+    },
+    {
+      "name": "webencodings",
+      "version": "0.6.1"
+    },
+    {
+      "name": "wheel",
+      "version": "0.45.1"
+    },
+    {
+      "name": "xlrd",
+      "version": "2.0.1"
+    },
+    {
+      "name": "xlsxwriter",
+      "version": "3.2.9"
+    },
+    {
+      "name": "zopfli",
+      "version": "0.4.3"
+    }
+  ],
+  "upstream_pins_count": 32,
+  "upstream_plain_http_pins_count": 32,
+  "upstream_plain_http_note": "A6-06: 32 plain-http pins in tools/pins.yaml remain unchanged in 0.4.0rc1, each Level 2 verified by SHA-256.",
+  "upstream_pins": [
+    {
+      "name": "qemu",
+      "version": "10.2.1",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/q/qemu/qemu_10.2.1+ds.orig.tar.xz",
+      "sha256": "4f495c2a523f78f50cc83327cabf01e7e89c6b9a5d3d6cadd9e78de94b25c416",
+      "folder": "qemu-10.2.1"
+    },
+    {
+      "name": "linux",
+      "version": "6.14.0",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/l/linux/linux_6.14.0.orig.tar.gz",
+      "sha256": "a6dd4538509560777f0f144822d490ed1c3736b915010b4de566ab2d2a7d911e",
+      "folder": "linux-6.14"
+    },
+    {
+      "name": "gcc",
+      "version": "14.2.0",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-14/gcc-14_14.2.0.orig.tar.gz",
+      "sha256": "768c314c11eeab56ccebb91eb42ec4a41122fa94f0d83400126401942622197b",
+      "folder": "gcc-14.2.0",
+      "inner": "gcc-14-14.2.0/gcc-14.2.0.tar.xz"
+    },
+    {
+      "name": "newlib",
+      "version": "4.4.0.20231231",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-14/gcc-14_14.2.0.orig.tar.gz",
+      "sha256": "768c314c11eeab56ccebb91eb42ec4a41122fa94f0d83400126401942622197b",
+      "folder": "newlib-4.4.0.20231231",
+      "inner": "gcc-14-14.2.0/newlib-4.4.0.20231231.tar.xz"
+    },
+    {
+      "name": "glibc",
+      "version": "2.41",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.41.orig.tar.xz",
+      "sha256": "a5a26b22f545d6b7d7b3dd828e11e428f24f4fac43c934fb071b6a7d0828e901",
+      "folder": "glibc-2.41"
+    },
+    {
+      "name": "binutils",
+      "version": "2.47",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/b/binutils/binutils_2.47.orig.tar.xz",
+      "sha256": "154ab23b60070e8f27013c22977f1129425d67d1e8acd6e13010e617811e4cff",
+      "folder": "binutils-2.47"
+    },
+    {
+      "name": "busybox",
+      "version": "1.36.1",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/b/busybox/busybox_1.36.1.orig.tar.bz2",
+      "sha256": "b8cc24c9574d809e7279c3be349795c5d5ceb6fdf19ca709f80cde50e47de314",
+      "folder": "busybox-1.36.1"
+    },
+    {
+      "name": "dpkg",
+      "version": "1.23.7ubuntu2",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/d/dpkg/dpkg_1.23.7ubuntu2.tar.xz",
+      "sha256": "3893bf6eeeae4a0893469b30409d022296a11bdc98a4fa05a99fd3014565a259",
+      "folder": "dpkg-1.23.7ubuntu2"
+    },
+    {
+      "name": "apt",
+      "version": "3.3.7",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/a/apt/apt_3.3.7.tar.xz",
+      "sha256": "d760ef0db7578a790886747f4d5b2945395e47d2e06fcca8a95e547d43d501ba",
+      "folder": "apt-3.3.7"
+    },
+    {
+      "name": "make",
+      "version": "4.4.1",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/m/make-dfsg/make-dfsg_4.4.1.orig.tar.xz",
+      "sha256": "3b16b00ea1079af9f8096bbc71ff7cc00c249fc6a862003da3c42308a0adb0fe",
+      "folder": "make-4.4.1"
+    },
+    {
+      "name": "bash",
+      "version": "5.3",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/b/bash/bash_5.3.orig.tar.xz",
+      "sha256": "a70de6bb41f5e192534a5a1836b1d7fad9a8d4818a6e1506d70f38441552c17a",
+      "folder": "bash-5.3"
+    },
+    {
+      "name": "coreutils",
+      "version": "9.10",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/c/coreutils/coreutils_9.10.orig.tar.xz",
+      "sha256": "16535a9adf0b10037364e2d612aad3d9f4eca3a344949ced74d12faf4bd51d25",
+      "folder": "coreutils-9.10"
+    },
+    {
+      "name": "tar",
+      "version": "1.35",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/t/tar/tar_1.35+dfsg.orig.tar.xz",
+      "sha256": "9ae57e981c1e73c0eebc2b26c9b0c4497fe310ef1d516ea430efb5470b71f7a8",
+      "folder": "tar-1.35+dfsg"
+    },
+    {
+      "name": "gzip",
+      "version": "1.14",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gzip/gzip_1.14.orig.tar.xz",
+      "sha256": "01a7b881bd220bfdf615f97b8718f80bdfd3f6add385b993dcf6efd14e8c0ac6",
+      "folder": "gzip-1.14"
+    },
+    {
+      "name": "xz",
+      "version": "5.8.4",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/x/xz-utils/xz-utils_5.8.4.orig.tar.xz",
+      "sha256": "4ce24038fd4221e0d13bc1a2de7a4db56e90b92b3bf75321f6c14be73f65de4b",
+      "folder": "xz-5.8.4"
+    },
+    {
+      "name": "findutils",
+      "version": "4.11.0",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/f/findutils/findutils_4.11.0.orig.tar.xz",
+      "sha256": "bfd19cb06cc71f3352d567e90284d8cdac02ac89774bbeadf0b533b0c11432fd",
+      "folder": "findutils-4.11.0"
+    },
+    {
+      "name": "zlib",
+      "version": "1.3.2",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/z/zlib/zlib_1.3.dfsg+really1.3.2.orig.tar.gz",
+      "sha256": "7b6903eb019983987b7112eccf90f1703f1c6c0e0cede36564bf611d19ca579d",
+      "folder": "zlib-1.3.dfsg+really1.3.2"
+    },
+    {
+      "name": "bzip2",
+      "version": "1.0.8",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/b/bzip2/bzip2_1.0.8.orig.tar.gz",
+      "sha256": "ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269",
+      "folder": "bzip2-1.0.8"
+    },
+    {
+      "name": "lz4",
+      "version": "1.10.0",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/l/lz4/lz4_1.10.0.orig.tar.gz",
+      "sha256": "537512904744b35e232912055ccf8ec66d768639ff3abe5788d90d792ec5f48b",
+      "folder": "lz4-1.10.0"
+    },
+    {
+      "name": "zstd",
+      "version": "1.5.7",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/libz/libzstd/libzstd_1.5.7+dfsg.orig.tar.xz",
+      "sha256": "0c092ef267edce57ba7f3f2645c861f72eaf5e76273c6c3632869423464b90a5",
+      "folder": "zstd-1.5.7"
+    },
+    {
+      "name": "xxhash",
+      "version": "0.8.3",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/x/xxhash/xxhash_0.8.3.orig.tar.gz",
+      "sha256": "aae608dfe8213dfd05d909a57718ef82f30722c392344583d3f39050c7f29a80",
+      "folder": "xxHash-0.8.3"
+    },
+    {
+      "name": "openssl",
+      "version": "4.0.3",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/openssl_4.0.3.orig.tar.gz",
+      "sha256": "325b5c806167c13b40b1ffeadfe0248197c00eccc4cf123ec1e28d2d2fd216d9",
+      "folder": "openssl-4.0.3"
+    },
+    {
+      "name": "libmd",
+      "version": "1.3.0",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/libm/libmd/libmd_1.3.0.orig.tar.xz",
+      "sha256": "fc0f1eb6b6766470326f2c014693809190e67dba84274a6fbae9d4912d066706",
+      "folder": "libmd-1.3.0"
+    },
+    {
+      "name": "gnupg",
+      "version": "2.4.9",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gnupg2/gnupg2_2.4.9.orig.tar.bz2",
+      "sha256": "dd17ab2e9a04fd79d39d853f599cbc852062ddb9ab52a4ddeb4176fd8b302964",
+      "folder": "gnupg-2.4.9"
+    },
+    {
+      "name": "libgpg-error",
+      "version": "1.61",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/libg/libgpg-error/libgpg-error_1.61.orig.tar.bz2",
+      "sha256": "7a85413f2bc354f4f8aa832b718af122e48965e9e0eb9012ee659c13c6385c93",
+      "folder": "libgpg-error-1.61"
+    },
+    {
+      "name": "libgcrypt",
+      "version": "1.12.2",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/libg/libgcrypt20/libgcrypt20_1.12.2.orig.tar.bz2",
+      "sha256": "7ce33c2492221a0436f96a8500215e9f3e3dcb5fd26a757cd415e7a843babd5e",
+      "folder": "libgcrypt-1.12.2"
+    },
+    {
+      "name": "ca-certificates",
+      "version": "20260816",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/c/ca-certificates/ca-certificates_20260816+nmu1ubuntu1.tar.xz",
+      "sha256": "29b17335f302fb62cc920bd07952a91d4fe63d08e10f59a9d25b987ad5324d8d",
+      "folder": "ca-certificates-20260816+nmu1"
+    },
+    {
+      "name": "base-files",
+      "version": "14.2ubuntu4",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/b/base-files/base-files_14.2ubuntu4.tar.xz",
+      "sha256": "adba5be7d9094890a8056187eb63cfdbb2b9684b45be149171e046c4aee85a58",
+      "folder": "base-files"
+    },
+    {
+      "name": "e2fsprogs",
+      "version": "1.47.4",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/e/e2fsprogs/e2fsprogs_1.47.4.orig.tar.gz",
+      "sha256": "2cec05f39c20ee621f14926195664e66e6017190ac8e4bbdb16d86082e43c5da",
+      "folder": "e2fsprogs-1.47.4"
+    },
+    {
+      "name": "gmp",
+      "version": "6.3.0",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/g/gmp/gmp_6.3.0+dfsg.orig.tar.xz",
+      "sha256": "bd2966e6d277f79328e894a5a9f3ba3fbf2ed2be81def5f48623e30c23fb1572",
+      "folder": "gmp-6.3.0+dfsg"
+    },
+    {
+      "name": "mpfr",
+      "version": "4.2.2",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/m/mpfr4/mpfr4_4.2.2.orig.tar.xz",
+      "sha256": "b67ba0383ef7e8a8563734e2e889ef5ec3c3b898a01d00fa0a6869ad81c6ce01",
+      "folder": "mpfr-4.2.2"
+    },
+    {
+      "name": "mpc",
+      "version": "1.3.1",
+      "url": "http://archive.ubuntu.com/ubuntu/pool/main/m/mpclib3/mpclib3_1.3.1.orig.tar.gz",
+      "sha256": "ab642492f5cf882b74aa0cb730cd410a81edcdbec895183ce930e706c1c759b8",
+      "folder": "mpc-1.3.1"
+    }
+  ]
+}

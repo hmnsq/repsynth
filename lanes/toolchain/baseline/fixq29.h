@@ -1,5 +1,5 @@
-/* © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
- * SPDX-License-Identifier: GPL-3.0-or-later
+/* Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+ * SPDX-License-Identifier: GPL-3.0-only
  *
  * Signed fixed point Q2.29 in int32_t (range [-4, 4), resolution 2^-29).
  * Products use a 64-bit intermediate and round half up before an

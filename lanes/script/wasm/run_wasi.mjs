@@ -1,5 +1,5 @@
-// © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+// SPDX-License-Identifier: GPL-3.0-only
 // Runs a WASI (preview1) build of APCISR's filter under Node.js: node run_wasi.mjs <module.wasm> <stdin file> <stdout file>
 // Uses node:wasi as documented for Node 22 (new WASI({ version, args, stdin, stdout }), wasi.getImportObject(), wasi.start()).
 import { readFileSync, openSync, closeSync } from 'node:fs';

@@ -1,5 +1,5 @@
 {
-  "_notice": "© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC0-1.0",
+  "_notice": "Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0",
   "generator": "repsynth.lanes.oracles 0.3.0",
   "oracle": {
     "repository": "hindawiai/chintamani",
@@ -20,11 +20,11 @@
     },
     "builds": [
       {
-        "command": "gcc -w -O0 -I . -o dump_chart /home/user/build/repsynth/oracles/apcisr/dump_chart.c",
+        "command": "gcc -w -O0 -I . -o dump_chart <REPO_ROOT>/oracles/apcisr/dump_chart.c",
         "exit_code": 0
       },
       {
-        "command": "gcc -w -O0 -I . -o trace_drv /home/user/build/repsynth/oracles/apcisr/trace_drv.c acii2csr.c",
+        "command": "gcc -w -O0 -I . -o trace_drv <REPO_ROOT>/oracles/apcisr/trace_drv.c acii2csr.c",
         "exit_code": 0
       }
     ],

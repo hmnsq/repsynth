@@ -1,4 +1,4 @@
-<!-- © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<!-- Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0 -->
 # paras and BURP round trip of hmnsq/repsynth (P8.4)
 
 Gate: `burp check <tracked sources> --langs <76 languages>`, exit 1: 75 of 76 languages convert back byte for byte.

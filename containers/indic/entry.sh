@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
+# Traces: MRD REL-01 | Design: DES-REL-007
+# Tested by: tests/test_install.py
 # repsynth-indic entry point. Commands: boot, check, tests, wordmachine, export, shell, help.
 set -uo pipefail
 cd /opt/repsynth

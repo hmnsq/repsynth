@@ -1,5 +1,5 @@
-/* © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
- * SPDX-License-Identifier: GPL-3.0-or-later
+/* Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+ * SPDX-License-Identifier: GPL-3.0-only
  * Reference functions for balanced_ternary (SPC-03): restricted C11, pure, fixed-width types,
  * no allocation, no input or output. One uniform signature: uint64_t f(uint64_t a, uint64_t b);
  * unary operations ignore b. Width suffix: 32 trits in a 64-bit register, 16 trits in a 32-bit one. */

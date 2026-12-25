@@ -14,10 +14,10 @@
         "status_clean": true
       },
       "outputs": {
-        "acii2csr": "/home/user/build/repsynth/.cache/script/derived/_legacy_apcisr/native/APCISR/acii2csr",
-        "libapcisr.a": "/home/user/build/repsynth/.cache/script/derived/_legacy_apcisr/native/APCISR/libapcisr.a",
-        "acii2csr.o": "/home/user/build/repsynth/.cache/script/derived/_legacy_apcisr/native/APCISR/acii2csr.o",
-        "apcisr_probe": "/home/user/build/repsynth/.cache/script/derived/_legacy_apcisr/native/apcisr_probe"
+        "acii2csr": "<REPO_ROOT>/.cache/script/derived/_legacy_apcisr/native/APCISR/acii2csr",
+        "libapcisr.a": "<REPO_ROOT>/.cache/script/derived/_legacy_apcisr/native/APCISR/libapcisr.a",
+        "acii2csr.o": "<REPO_ROOT>/.cache/script/derived/_legacy_apcisr/native/APCISR/acii2csr.o",
+        "apcisr_probe": "<REPO_ROOT>/.cache/script/derived/_legacy_apcisr/native/apcisr_probe"
       }
     },
     "apcisr_wasm": {
@@ -34,7 +34,7 @@
         "status_clean": true
       },
       "outputs": {
-        "acii2csr.wasm": "/home/user/build/repsynth/.cache/script/derived/_legacy_apcisr/wasm/APCISR/acii2csr.wasm"
+        "acii2csr.wasm": "<REPO_ROOT>/.cache/script/derived/_legacy_apcisr/wasm/APCISR/acii2csr.wasm"
       }
     },
     "romenagri": {
@@ -51,7 +51,7 @@
         "status_clean": true
       },
       "outputs": {
-        "uni2acii": "/home/user/build/repsynth/.cache/script/derived/_romenagri/Romenagri/uni2acii"
+        "uni2acii": "<REPO_ROOT>/.cache/script/derived/_romenagri/Romenagri/uni2acii"
       }
     }
   },

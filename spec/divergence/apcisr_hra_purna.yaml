@@ -1,4 +1,4 @@
-_notice: '© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC0-1.0'
+_notice: 'Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0'
 # An expected-divergence set (DEP-06, P3.6): a deliberate change to a legacy asset in a derived build, and the
 # differences it is meant to cause against the unmodified oracle. Anything else that differs fails conformance.
 id: apcisr_hra_purna

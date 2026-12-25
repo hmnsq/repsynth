@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """Specification store (component H1): loading, validation, canonical form, paths and slice hashes.
 
 Requirements: SPC-01, SPC-02, SPC-03, SPC-04, SPC-05; packets P1.1 and P1.2.
@@ -16,7 +16,19 @@ from jsonschema import Draft202012Validator
 
 from .records import ROOT
 
-SCHEMA_PATH = ROOT / "spec" / "schema" / "representation.schema.json"
+SCHEMA_DIR = ROOT / "spec" / "schema"
+SCHEMA_PATH = SCHEMA_DIR / "representation.schema.json"
+TEXT_ENCODING_SCHEMA_PATH = SCHEMA_DIR / "text_encoding.schema.json"
+AUX_SCHEMA_PATHS = {
+    "machine_params": SCHEMA_DIR / "machine_params.schema.json",
+    "machine_target": SCHEMA_DIR / "machine_target.schema.json",
+    "machine_abi": SCHEMA_DIR / "machine_abi.schema.json",
+    "machine_codes": SCHEMA_DIR / "machine_codes.schema.json",
+    "machine_device": SCHEMA_DIR / "machine_device.schema.json",
+    "machine_encoding": SCHEMA_DIR / "machine_encoding.schema.json",
+    "machine_extension": SCHEMA_DIR / "machine_extension.schema.json",
+    "system_links": SCHEMA_DIR / "system_links.schema.json",
+}
 
 
 class SpecError(Exception):
@@ -131,8 +143,52 @@ def walk(value, pointer=""):
 # ---------------------------------------------------------------- validation (P1.1)
 
 
-def _schema_errors(spec: dict):
-    schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+def _is_text_encoding(spec: dict) -> bool:
+    ident = spec.get("identity")
+    return isinstance(ident, dict) and ident.get("family") == "text_encoding"
+
+
+def _select_schema(spec: dict, spec_path: Path | None = None) -> tuple[Path, str]:
+    """Select a strict schema by exact family or auxiliary spec/reps directory."""
+    ident = spec.get("identity")
+    if isinstance(ident, dict):
+        fam = ident.get("family")
+        if fam == "text_encoding":
+            return TEXT_ENCODING_SCHEMA_PATH, "text_encoding"
+        if fam == "machine_extension":
+            return AUX_SCHEMA_PATHS["machine_extension"], "machine_extension"
+    if spec_path is not None:
+        reps_root = (ROOT / "spec" / "reps").resolve()
+        try:
+            rel = Path(spec_path).resolve().relative_to(reps_root)
+        except ValueError:
+            rel = None
+        if rel is not None:
+            parts = rel.parts
+            if len(parts) >= 3 and parts[0] == "machine" and parts[1] == "params":
+                return AUX_SCHEMA_PATHS["machine_params"], "machine_params"
+            if len(parts) == 3 and parts[0] == "machine":
+                by_dir = {
+                    "targets": "machine_target",
+                    "abi": "machine_abi",
+                    "codes": "machine_codes",
+                    "devices": "machine_device",
+                    "encodings": "machine_encoding",
+                }
+                kind = by_dir.get(parts[1])
+                if kind is not None:
+                    return AUX_SCHEMA_PATHS[kind], kind
+            if parts == ("machine", "wm_priv.yaml"):
+                return AUX_SCHEMA_PATHS["machine_extension"], "machine_extension"
+            if len(parts) == 2 and parts[0] == "system":
+                return AUX_SCHEMA_PATHS["system_links"], "system_links"
+    return SCHEMA_PATH, "representation"
+
+
+def _schema_errors(spec: dict, schema_path: Path | None = None):
+    if schema_path is None:
+        schema_path, _ = _select_schema(spec)
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))
     v = Draft202012Validator(schema)
     out = []
     for e in sorted(v.iter_errors(spec), key=lambda e: list(e.absolute_path)):
@@ -155,6 +211,7 @@ def _not_established_errors(spec: dict):
 
 
 _DEF_RE = r"^\s*(?:static\s+inline\s+)?uint64_t\s+{name}\s*\("
+_MULTI_LIMB_DEF_RE = r"^\s*(?:static\s+inline\s+)?(?:wm_word_t|int32_t|int|uint64_t)\s+{name}\s*\("
 
 
 def reference_symbols(spec: dict, spec_dir: Path):
@@ -163,17 +220,21 @@ def reference_symbols(spec: dict, spec_dir: Path):
     for i, rel in enumerate(spec.get("semantics", {}).get("reference_sources", []) or []):
         p = (ROOT / rel) if not Path(rel).is_absolute() else Path(rel)
         sources.append((f"/semantics/reference_sources/{i}", p))
-    widths = [w["digits"] for w in spec.get("domain", {}).get("widths", []) if isinstance(w, dict)]
+    width_entries = [w for w in spec.get("domain", {}).get("widths", []) if isinstance(w, dict)]
     out = []
     for i, op in enumerate(spec.get("operations", []) or []):
         pat = (op.get("reference") or {}).get("symbol_pattern")
         if not pat:
             continue
-        for w in widths:
-            sym = pat.replace("{width}", str(w))
+        for w in width_entries:
+            digits = w["digits"]
+            reg_bits = w.get("register_bits", 64)
+            multi_limb = isinstance(reg_bits, int) and reg_bits > 64
+            def_re = _MULTI_LIMB_DEF_RE if multi_limb else _DEF_RE
+            sym = pat.replace("{width}", str(digits))
             found = None
             for _, p in sources:
-                if p.is_file() and re.search(_DEF_RE.format(name=re.escape(sym)), p.read_text(encoding="utf-8"), re.M):
+                if p.is_file() and re.search(def_re.format(name=re.escape(sym)), p.read_text(encoding="utf-8"), re.M):
                     found = p
                     break
             out.append((f"/operations/{i}/reference/symbol_pattern", sym, found))
@@ -182,9 +243,29 @@ def reference_symbols(spec: dict, spec_dir: Path):
 
 def check(spec: dict, spec_path: Path | None = None) -> list[SpecError]:
     """All refusals for a specification; an empty list means it validates."""
-    errors = _schema_errors(spec)
+    schema_path, kind = _select_schema(spec, spec_path)
+    errors = _schema_errors(spec, schema_path)
     errors += _not_established_errors(spec)
     if not errors:
+        if kind == "text_encoding":
+            mapping = (spec.get("encoding") or {}).get("mapping")
+            if isinstance(mapping, str):
+                base_dir = spec_path.parent if spec_path else ROOT
+                mp = Path(mapping) if Path(mapping).is_absolute() else (base_dir / mapping)
+                if not mp.is_file():
+                    errors.append(SpecError("/encoding/mapping", f"mapping file {mp} does not exist"))
+            return errors
+        if kind == "machine_params":
+            params = spec.get("parameters") or {}
+            for key in ("code_table", "system", "encoding"):
+                rel = params.get(key)
+                if isinstance(rel, str):
+                    p = (ROOT / rel) if not Path(rel).is_absolute() else Path(rel)
+                    if not p.is_file():
+                        errors.append(SpecError(f"/parameters/{key}", f"referenced file {p} does not exist"))
+            return errors
+        if kind != "representation":
+            return errors
         refs, sources = reference_symbols(spec, spec_path.parent if spec_path else ROOT)
         for ptr, p in sources:
             if not p.is_file():

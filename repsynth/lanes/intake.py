@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """Intake lane: host profile (P0.6), intake of the author's work (P0.2),
 licence intake (P0.4) and received material (P0.5).
 
@@ -35,7 +35,7 @@ from pathlib import Path
 
 from repsynth.records import ROOT, sha256_file, utc_now, write_record, write_status
 
-NOTICE = "© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI."
+NOTICE = "Copyright © 1993-2026 Abhishek Choudhary. All rights reserved."
 VERSION = "0.3.0"
 CACHE = ROOT / ".cache"
 ASSETS = CACHE / "assets"
@@ -227,7 +227,7 @@ def host_profile(role: str) -> dict:
     cg_mem = _read("/sys/fs/cgroup/memory.max") or _read("/sys/fs/cgroup/memory/memory.limit_in_bytes")
     cg_cpu = _read("/sys/fs/cgroup/cpu.max")
     prof = {
-        "_notice": NOTICE + " SPDX-License-Identifier: CC0-1.0",
+        "_notice": NOTICE + " SPDX-License-Identifier: CC-BY-SA-4.0",
         "generator": f"repsynth.lanes.intake {VERSION}",
         "machine_role": role,
         "label": ("Measured on the reference unit; this run settles RD4." if role == "reference-unit" else
@@ -537,7 +537,7 @@ def cmd_clone(args) -> int:
             out["repositories"].append(entry)
         out["state"] = "found" if out["repositories"] else "not found"
         rows.append(out)
-    reg = {"_notice": NOTICE + " SPDX-License-Identifier: CC0-1.0", "generator": f"repsynth.lanes.intake {VERSION}",
+    reg = {"_notice": NOTICE + " SPDX-License-Identifier: CC-BY-SA-4.0", "generator": f"repsynth.lanes.intake {VERSION}",
            "gh_login": login, "org_listings": listings,
            "listing_note": ("Paginated organisation listing ran through `gh repo list` and its results are in "
                             "org_listings." if all(l["exit_code"] == 0 for l in listings.values()) else
@@ -610,7 +610,7 @@ def cmd_names(args) -> int:
                               "commit": seed.get("_commit")})
         else:
             collisions.append(slug)
-    res = {"_notice": NOTICE + " SPDX-License-Identifier: CC0-1.0", "generator": f"repsynth.lanes.intake {VERSION}",
+    res = {"_notice": NOTICE + " SPDX-License-Identifier: CC-BY-SA-4.0", "generator": f"repsynth.lanes.intake {VERSION}",
            "proposed": PROPOSED_NAMES, "orgs": ALL_ORGS, "checks": out, "collisions": collisions,
            "own_seeds": own_seeds,
            "estate_list_matches": in_estate, "estate_list_source": inv.get("source"),
@@ -816,7 +816,7 @@ def _write_register_md(reg: dict) -> None:
 # P0.5 received material
 # --------------------------------------------------------------------------------------------
 
-PACKAGE = Path(os.environ.get("REPSYNTH_PACKAGE", "/home/user/build/orchestration/package"))
+PACKAGE = Path(os.environ.get("REPSYNTH_PACKAGE", str(ROOT / ".cache" / "package")))   # R1.2c: no runner path as default
 SOURCES = ROOT / "sources"
 JOINERS = {0x200C, 0x200D}  # ZERO WIDTH NON-JOINER / JOINER: meaningful inside many scripts
 
@@ -945,7 +945,7 @@ def receive(files: list[Path], label: str, manifest: dict | None = None, store: 
                   "remaining_after_clean": [x for x in rescan if not x["action"].startswith("kept")],
                   "occurrences": found})
         entries.append(e)
-    report = {"_notice": NOTICE + " SPDX-License-Identifier: CC0-1.0", "generator": f"repsynth.lanes.intake {VERSION}",
+    report = {"_notice": NOTICE + " SPDX-License-Identifier: CC-BY-SA-4.0", "generator": f"repsynth.lanes.intake {VERSION}",
               "label": label, "documents": entries,
               "rules": "Reported: every character of class control (except tab, LF, CR), format, private use, "
                        "unassigned, space variants other than U+0020, variation selectors and blank glyphs. "
@@ -1001,8 +1001,8 @@ def cmd_received(args) -> int:
             "not_in_manifest": [e["name"] for e in rep["documents"] if e.get("sha256_in_manifest") == "not listed"],
             "invisible_total": sum(e["invisible_found"] for e in rep["documents"]),
             "remaining_after_clean": sum(len(e["remaining_after_clean"]) for e in rep["documents"])}
-        _write_json(SOURCES / "received_search.json", {"_notice": NOTICE + " SPDX-License-Identifier: CC0-1.0",
-                                                       "package": str(PACKAGE), "files": search, "found": found})
+        _write_json(SOURCES / "received_search.json", {"_notice": NOTICE + " SPDX-License-Identifier: CC-BY-SA-4.0",
+                                                       "package": "$REPSYNTH_PACKAGE", "files": search, "found": found})
     pt = results.get("package_test", {})
     ok = (not pt) or (pt["all_byte_identical"] and not pt["manifest_mismatches"] and pt["remaining_after_clean"] == 0)
     rec = record("P0.5", "received", "python3 -m repsynth intake received" + (" " + " ".join(args.files) if args.files else ""),
@@ -1358,7 +1358,7 @@ def cmd_licences(args) -> int:
                                else "not established: licence files read but no identifier recognised; see files"),
                      "comparison": _compare(drafter, ids) if established else "not established"})
         print(f"{name}: {', '.join(ids) or 'not established'}", file=sys.stderr)
-    res = {"_notice": NOTICE + " SPDX-License-Identifier: CC0-1.0", "generator": f"repsynth.lanes.intake {VERSION}",
+    res = {"_notice": NOTICE + " SPDX-License-Identifier: CC-BY-SA-4.0", "generator": f"repsynth.lanes.intake {VERSION}",
            "method": "Each tool's licence files are read from its upstream repository at the commit recorded (a "
                      "tree-less shallow clone, then git show of the root licence files), from the Debian copyright "
                      "file of the installed package, or from the installed Python distribution's licence files. "
@@ -1511,7 +1511,7 @@ def cmd_selftest(args) -> int:
 
     ok = all(c["refused"] for c in checks)
     out = REPORTS / "intake_selftest.json"
-    _write_json(out, {"_notice": NOTICE + " SPDX-License-Identifier: CC0-1.0", "generator": f"repsynth.lanes.intake {VERSION}",
+    _write_json(out, {"_notice": NOTICE + " SPDX-License-Identifier: CC-BY-SA-4.0", "generator": f"repsynth.lanes.intake {VERSION}",
                       "checks": checks, "all_refused_or_passed_as_expected": ok})
     rec = record("P0.2", "selftest", "python3 -m repsynth intake selftest", 0 if ok else 1, started_utc=started,
                  outputs=[out], results={"checks": len(checks), "as_expected": sum(c["refused"] for c in checks)},

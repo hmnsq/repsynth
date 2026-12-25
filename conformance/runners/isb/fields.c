@@ -1,5 +1,5 @@
-/* © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
- * SPDX-License-Identifier: GPL-3.0-or-later
+/* Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+ * SPDX-License-Identifier: GPL-3.0-only
  * Exported wrappers of the family's field functions, so the encoding round-trip property can decode
  * with the C reference instead of the Python encoder that produced the words. */
 #include "word_machine_family.h"

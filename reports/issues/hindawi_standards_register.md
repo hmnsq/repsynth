@@ -1,4 +1,4 @@
-<!-- © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<!-- Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0 -->
 # Issue text for hindawiai/hindawi2026.10: the test suite fails its standards-register audit
 
 Found by repsynth P0.3 (oracle run in a `git archive` export at commit b53530f624a0dd3065f9370ff439223a43d49994; the clone unchanged).

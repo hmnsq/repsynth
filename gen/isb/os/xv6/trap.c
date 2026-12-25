@@ -1,7 +1,9 @@
-/* © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
+/* Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
  * SPDX-License-Identifier: MIT
  * G4: trap handling for a word machine (RC2 draft cause numbers). Replaces xv6-riscv kernel/trap.c's
  * machine-dependent parts; the scheduling and system-call logic is xv6's own and unchanged. */
+/* Traces: MRD WMS-04 | Design: DES-OS-XV6-012
+   Tested by: tests/os/xv6/test_timer_devintr.c */
 #include "types.h"
 #include "param.h"
 #include "memlayout.h"

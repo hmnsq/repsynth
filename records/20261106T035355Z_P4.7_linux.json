@@ -19,7 +19,7 @@
       "sha256": "9b0c7fa8e020390ea2e8754489b8be5501e4f0c8b1e15229f74c40e9efe209c8"
     },
     "xayebt/off": {
-      "command": "/home/user/build/repsynth/.cache/qemu-patched/qemu-system-riscv64 -M virt -cpu rv64,x-xayebt=off,x-xayepd=off -m 256M -smp 1 -nographic -no-reboot -bios /home/user/build/repsynth/.cache/qemu-derived/pc-bios/opensbi-riscv64-generic-fw_dynamic.bin -kernel /home/user/build/repsynth/.cache/linux-build/arch/riscv/boot/Image -initrd /home/user/build/repsynth/.cache/tiera/linux/initramfs.cpio -append console=ttyS0 panic=-1 rdinit=/test_xayebt -- --one add",
+      "command": "<REPO_ROOT>/.cache/qemu-patched/qemu-system-riscv64 -M virt -cpu rv64,x-xayebt=off,x-xayepd=off -m 256M -smp 1 -nographic -no-reboot -bios <REPO_ROOT>/.cache/qemu-derived/pc-bios/opensbi-riscv64-generic-fw_dynamic.bin -kernel <REPO_ROOT>/.cache/linux-build/arch/riscv/boot/Image -initrd <REPO_ROOT>/.cache/tiera/linux/initramfs.cpio -append console=ttyS0 panic=-1 rdinit=/test_xayebt -- --one add",
       "kernel": "6.12.0",
       "lines": [],
       "ok": true,
@@ -28,7 +28,7 @@
       "qemu_exit": 0
     },
     "xayebt/on": {
-      "command": "/home/user/build/repsynth/.cache/qemu-patched/qemu-system-riscv64 -M virt -cpu rv64,x-xayebt=on,x-xayepd=on -m 256M -smp 1 -nographic -no-reboot -bios /home/user/build/repsynth/.cache/qemu-derived/pc-bios/opensbi-riscv64-generic-fw_dynamic.bin -kernel /home/user/build/repsynth/.cache/linux-build/arch/riscv/boot/Image -initrd /home/user/build/repsynth/.cache/tiera/linux/initramfs.cpio -append console=ttyS0 panic=-1 rdinit=/test_xayebt -- /v/bt0.v /v/bt1.v /v/bt2.v /v/bt3.v /v/bt4.v /v/bt5.v /v/bt6.v /v/bt7.v /v/bt8.v",
+      "command": "<REPO_ROOT>/.cache/qemu-patched/qemu-system-riscv64 -M virt -cpu rv64,x-xayebt=on,x-xayepd=on -m 256M -smp 1 -nographic -no-reboot -bios <REPO_ROOT>/.cache/qemu-derived/pc-bios/opensbi-riscv64-generic-fw_dynamic.bin -kernel <REPO_ROOT>/.cache/linux-build/arch/riscv/boot/Image -initrd <REPO_ROOT>/.cache/tiera/linux/initramfs.cpio -append console=ttyS0 panic=-1 rdinit=/test_xayebt -- /v/bt0.v /v/bt1.v /v/bt2.v /v/bt3.v /v/bt4.v /v/bt5.v /v/bt6.v /v/bt7.v /v/bt8.v",
       "kernel": "6.12.0",
       "lines": [
         "PASS neg.32 cases 4111 mismatches 0",
@@ -49,7 +49,7 @@
       "qemu_exit": 0
     },
     "xayepd/off": {
-      "command": "/home/user/build/repsynth/.cache/qemu-patched/qemu-system-riscv64 -M virt -cpu rv64,x-xayebt=off,x-xayepd=off -m 256M -smp 1 -nographic -no-reboot -bios /home/user/build/repsynth/.cache/qemu-derived/pc-bios/opensbi-riscv64-generic-fw_dynamic.bin -kernel /home/user/build/repsynth/.cache/linux-build/arch/riscv/boot/Image -initrd /home/user/build/repsynth/.cache/tiera/linux/initramfs.cpio -append console=ttyS0 panic=-1 rdinit=/test_xayepd -- --one add",
+      "command": "<REPO_ROOT>/.cache/qemu-patched/qemu-system-riscv64 -M virt -cpu rv64,x-xayebt=off,x-xayepd=off -m 256M -smp 1 -nographic -no-reboot -bios <REPO_ROOT>/.cache/qemu-derived/pc-bios/opensbi-riscv64-generic-fw_dynamic.bin -kernel <REPO_ROOT>/.cache/linux-build/arch/riscv/boot/Image -initrd <REPO_ROOT>/.cache/tiera/linux/initramfs.cpio -append console=ttyS0 panic=-1 rdinit=/test_xayepd -- --one add",
       "kernel": "6.12.0",
       "lines": [],
       "ok": true,
@@ -58,7 +58,7 @@
       "qemu_exit": 0
     },
     "xayepd/on": {
-      "command": "/home/user/build/repsynth/.cache/qemu-patched/qemu-system-riscv64 -M virt -cpu rv64,x-xayebt=on,x-xayepd=on -m 256M -smp 1 -nographic -no-reboot -bios /home/user/build/repsynth/.cache/qemu-derived/pc-bios/opensbi-riscv64-generic-fw_dynamic.bin -kernel /home/user/build/repsynth/.cache/linux-build/arch/riscv/boot/Image -initrd /home/user/build/repsynth/.cache/tiera/linux/initramfs.cpio -append console=ttyS0 panic=-1 rdinit=/test_xayepd -- /v/pd0.v /v/pd1.v /v/pd2.v /v/pd3.v /v/pd4.v /v/pd5.v /v/pd6.v",
+      "command": "<REPO_ROOT>/.cache/qemu-patched/qemu-system-riscv64 -M virt -cpu rv64,x-xayebt=on,x-xayepd=on -m 256M -smp 1 -nographic -no-reboot -bios <REPO_ROOT>/.cache/qemu-derived/pc-bios/opensbi-riscv64-generic-fw_dynamic.bin -kernel <REPO_ROOT>/.cache/linux-build/arch/riscv/boot/Image -initrd <REPO_ROOT>/.cache/tiera/linux/initramfs.cpio -append console=ttyS0 panic=-1 rdinit=/test_xayepd -- /v/pd0.v /v/pd1.v /v/pd2.v /v/pd3.v /v/pd4.v /v/pd5.v /v/pd6.v",
       "kernel": "6.12.0",
       "lines": [
         "PASS neg.15 cases 4107 mismatches 0",

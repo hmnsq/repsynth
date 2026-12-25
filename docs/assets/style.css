@@ -1,4 +1,4 @@
-/* © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: GPL-3.0-or-later */
+/* Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: GPL-3.0-only */
 :root{--bg:#0f1419;--surface:#1a2332;--border:#2d3a4d;--text:#e7ecf3;--muted:#9aa9c0;--accent:#5b9dff;--ok:#86efac;--okbg:#14532d;
 --warn:#fcd34d;--warnbg:#422006;--bad:#fca5a5;--badbg:#5a1414;--nb:#94a3b8;--nbbg:#1e293b;--code:#0b1220;--radius:10px;
 font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}

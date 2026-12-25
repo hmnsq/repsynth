@@ -1,8 +1,8 @@
-<!-- © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<!-- Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0 -->
 
 # Oracle run: ayehandsum
 
-© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
+Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
 
 Repository ayehandsum/ayehandsum at commit f338cba829c8ab0b1707e7ae25fb9d121356976a (tree f85d4ff421df174815f6f8ea5692073ee20ca464), exported with git archive and run in .cache/oracles/ayehandsum/work/. Driver: ayesha (encode, decode, test, test-all); ayehandsum, ayehandsum-test, ayehandsum-test-all; AyeVDI ost/ayevdi-sfrom-init and utils/ayevdi-sourcefrom.
 
@@ -57,7 +57,7 @@ Standard output, last lines:
                 /__/ \__\   /__/ \__\ 
 [7A
 
-== activation: ayevdi_sourcefrom=/home/user/build/repsynth/.cache/oracles/ayehandsum/scratch/home/.ayevdi/ayevdi-sourcefrom
+== activation: ayevdi_sourcefrom=<REPO_ROOT>/.cache/oracles/ayehandsum/scratch/home/.ayevdi/ayevdi-sourcefrom
 Testing with encoder=https://raw.githubusercontent.com/ayehandsum/ayehandsum/master/ayesha encode hands
 Testing with decoder=https://raw.githubusercontent.com/ayehandsum/ayehandsum/master/ayesha decode hands
 AYETOYSUM:TEST:SUCCESS:t1=t2=66b8f13a39a73cd6288696e7cbba2599774f63f748870b1973fc6614db849d2a

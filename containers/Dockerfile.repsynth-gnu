@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 # repsynth-gnu (MRD 9.7): building binutils 2.47 (and GCC from a pinned release for the patch path, P4.10) with the
 # generated opcode entries, extension registration and gas tests (ISA-08). Sources and build trees stay in the
 # run folder (.cache/binutils-*), never in the image.

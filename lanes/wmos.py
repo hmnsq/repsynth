@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """RC4 WM-OS: xv6-riscv ported to a word machine with the RC2 privileged extension (draft; runs only after the
 author adopts RC2 and RC1/RC3 implement it).
 
@@ -31,7 +31,11 @@ REGMAP = {"zero": "r0", "ra": "r15", "sp": "r14", "a0": "r1", "a1": "r2", "a2": 
 
 
 def translate_asm(text: str) -> str:
-    """Translate the RISC-V subset used by usys.S and trampoline.S. Unknown instructions raise, never pass through."""
+    """Translate the RISC-V subset used by usys.S and trampoline.S. Unknown instructions raise, never pass through.
+
+    Traces: MRD WMS-04 | Design: DES-OS-XV6-001
+    Tested by: tests/isb/test_wmos.py::test_usys_and_trampoline_subset
+    """
     out = []
     for line in text.splitlines():
         s = line.split("#", 1)[0].strip()
@@ -59,6 +63,8 @@ def translate_asm(text: str) -> str:
 
 
 def export() -> Path:
+    """Traces: MRD WMS-04 | Design: DES-OS-XV6-002
+    Tested by: none yet (phase 5 names one)"""
     src, tree = W / "xv6-src", W / "xv6-tree"
     if not src.exists():
         W.mkdir(parents=True, exist_ok=True)
@@ -72,6 +78,8 @@ def export() -> Path:
 
 
 def apply_port(tree: Path) -> list[str]:
+    """Traces: MRD WMS-04 | Design: DES-OS-XV6-003
+    Tested by: none yet (phase 5 names one)"""
     k = tree / "kernel"
     shutil.copy2(PORT / "wm.h", k / "riscv.h")
     for f in ("entry.S", "swtch.S", "kernelvec.S", "trap.c", "start.c", "timer.c", "kernel.ld"):
@@ -86,11 +94,15 @@ def apply_port(tree: Path) -> list[str]:
 
 
 def build(m: str, tree: Path) -> int:
+    """Traces: MRD WMS-04 | Design: DES-OS-XV6-004
+    Tested by: none yet (phase 5 names one)"""
     prefix = ROOT / f".cache/wmtools/{m}-prefix/bin/{m}-elf-"
     return subprocess.run(["make", f"TOOLPREFIX={prefix}", "kernel/kernel", "fs.img"], cwd=tree).returncode
 
 
 def boot(m: str, tree: Path, timeout: int = 300) -> str:
+    """Traces: MRD WMS-04 | Design: DES-OS-XV6-005
+    Tested by: tests/isb/test_wmos.py::test_usys_and_trampoline_subset"""
     qemu = ROOT / f".cache/isb/qemu-build/qemu-system-{m}"
     r = subprocess.run(["timeout", str(timeout), str(qemu), "-M", f"{m},priv=on", "-nographic", "-bios", "none", "-kernel", str(tree / "kernel/kernel"),
                         "-drive", f"file={tree / 'fs.img'},if=none,format=raw,id=x0", "-device", "virtio-blk-device,drive=x0"],
@@ -99,6 +111,8 @@ def boot(m: str, tree: Path, timeout: int = 300) -> str:
 
 
 def main(argv) -> int:
+    """Traces: MRD WMS-04 | Design: DES-OS-XV6-006
+    Tested by: tests/ai/test_tokenizer_harness.py::test_roundtrip_and_reload, tests/debug/test_gdb_cpp.py::test_split, tests/debug/test_gdb_hindawi.py::test_both_forms"""
     m, step = argv[0], (argv[1] if len(argv) > 1 else "all")
     tree = W / "xv6-tree"
     if step in ("export", "all"):

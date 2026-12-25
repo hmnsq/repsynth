@@ -1,0 +1,37 @@
+_notice: 'Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0'
+# What this file is: a code table written by hand for the instance bwmh (bwm with a coded instruction stream),
+# C-CODETABLE (DES-ENC-101, ENC-01). Filled in phase 5 (9 November 2026).
+# The stream is read most significant bit first: stream bit k is bit 7 - (k mod 8) of byte k div 8; a code's first
+# character is the first bit read; an operand field of width w is the next w bits, the first read being its most
+# significant bit. Branch and jump offsets count bits (AD-14). The codes are prefix-free (the Kraft sum is
+# 127/128); the most frequent instructions of the workloads of P7.4 (add, li, ld) have the shortest codes.
+instance: bwmh
+bit_order: msb_first
+codes:
+  add: "00"
+  li: "010"
+  ld: "011"
+  st: "1000"
+  beq: "1001"
+  bne: "1010"
+  jal: "1011"
+  jalr: "11000"
+  sub: "11001"
+  blt: "11010"
+  bge: "11011"
+  cmp: "111000"
+  shl: "111001"
+  shr: "111010"
+  mul: "111011"
+  lb: "111100"
+  sb: "111101"
+  sw: "111110"
+  neg: "1111110"
+# the operand fields of each format, in stream order: [name, width] or [name, width, signed]; each is placed at its
+# position in the fixed 32-bit word of the family (formats of word_machine_family.yaml)
+operands:
+  R: [[rd, 4], [ra, 4], [rb, 4]]
+  U: [[rd, 4], [ra, 4]]
+  I: [[rd, 4], [ra, 4], [imm, 18, signed]]
+  B: [[ra, 4], [rb, 4], [imm, 18, signed]]
+  J: [[rd, 4], [imm, 22, signed]]

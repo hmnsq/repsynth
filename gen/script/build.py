@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """Derived APCISR builds per script (P6.3), in <root>/.cache/script/derived/<id>/ (GOV-03: the clone is
 never touched; its files are exported with git archive and the generated headers replace apcisr.h and
 cisr2asc.h in the export only).
@@ -45,7 +45,8 @@ def build_native(root: Path, sid: str, header_dir: Path | None) -> dict:
     a = d / "APCISR"
     if header_dir is not None:
         for h in ("apcisr.h", "cisr2asc.h"):
-            shutil.copyfile(header_dir / h, a / h)
+            if (header_dir / h).is_file():
+                shutil.copyfile(header_dir / h, a / h)
     rec["make"] = _run(["make", "-C", "APCISR", "all"], d)
     probe = d / "apcisr_probe"
     rec["probe"] = _run(["gcc", "-std=gnu99", "-w", f"-I{a}", "-o", str(probe), str(root / "lanes/script/apcisr_probe.c"),
@@ -62,7 +63,8 @@ def build_wasm(root: Path, sid: str, header_dir: Path | None) -> dict:
     a = d / "APCISR"
     if header_dir is not None:
         for h in ("apcisr.h", "cisr2asc.h"):
-            shutil.copyfile(header_dir / h, a / h)
+            if (header_dir / h).is_file():
+                shutil.copyfile(header_dir / h, a / h)
     rec["flex"] = _run(["flex", "-8", "--noyywrap", "-olexyy.c", "acii2csr.lex"], a)
     w = refs.wasi_sysroot(root)
     pf = refs.prefix(root)

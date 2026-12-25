@@ -10,19 +10,19 @@
   "results": {
     "intake clone": {
       "exit": 0,
-      "tail": "{\n  \"record\": \"/home/user/build/repsynth/records/20261106T032706Z_P0.2_clone.json\",\n  \"failures\": 0,\n  \"found\": 23,\n  \"rows\": 28\n}\n"
+      "tail": "{\n  \"record\": \"<REPO_ROOT>/records/20261106T032706Z_P0.2_clone.json\",\n  \"failures\": 0,\n  \"found\": 23,\n  \"rows\": 28\n}\n"
     },
     "intake locate": {
       "exit": 0,
-      "tail": "{\n  \"record\": \"/home/user/build/repsynth/records/20261106T032800Z_P0.2_locate.json\",\n  \"estate_repos\": 222\n}\n"
+      "tail": "{\n  \"record\": \"<REPO_ROOT>/records/20261106T032800Z_P0.2_locate.json\",\n  \"estate_repos\": 222\n}\n"
     },
     "intake names": {
       "exit": 1,
-      "tail": "{\n  \"record\": \"/home/user/build/repsynth/records/20261106T032818Z_P0.2_names.json\",\n  \"collisions\": [\n    \"hmnsq/repsynth\",\n    \"hmnsq/subcore\",\n    \"hmnsq/mechsim\",\n    \"hmnsq/anasim\"\n  ]\n}\n"
+      "tail": "{\n  \"record\": \"<REPO_ROOT>/records/20261106T032818Z_P0.2_names.json\",\n  \"collisions\": [\n    \"hmnsq/repsynth\",\n    \"hmnsq/subcore\",\n    \"hmnsq/mechsim\",\n    \"hmnsq/anasim\"\n  ]\n}\n"
     },
     "intake verify": {
       "exit": 0,
-      "tail": "{\n  \"record\": \"/home/user/build/repsynth/records/20261106T032828Z_P0.2_verify.json\",\n  \"checked\": 27,\n  \"changed\": []\n}\n"
+      "tail": "{\n  \"record\": \"<REPO_ROOT>/records/20261106T032828Z_P0.2_verify.json\",\n  \"checked\": 27,\n  \"changed\": []\n}\n"
     }
   },
   "started_utc": "2026-11-06T03:24:41Z",

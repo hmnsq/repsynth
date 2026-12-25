@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hmnsq.github.io/repsynth/spec/schema/machine_target.schema.json",
+  "title": "repsynth per-instance QEMU target binding specification (DES-REPR-113)",
+  "$comment": "Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0",
+  "type": "object",
+  "required": ["instance", "qemu_arch_bit"],
+  "additionalProperties": false,
+  "properties": {
+    "_notice": {"type": "string"},
+    "instance": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+    "qemu_arch_bit": {"type": "integer", "minimum": 0, "maximum": 63}
+  }
+}

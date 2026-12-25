@@ -1,0 +1,83 @@
+{
+  "_notice": "Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0",
+  "generator": "repsynth.gen.isb.gen_qemu 0.3.0 (instances of any radix: a QEMU tree of their own)",
+  "qemu": "v10.2.1",
+  "specs": {
+    "wr10c20": {
+      "family_sha256": "82b5aab4b4799de50bace51dda0b16aa2d5e05f0ef0e09f98251c38e1b30a55e",
+      "numeric_sha256": "e1f0e6e127f25ce35c4cb7046869492b537ce2e8154c011b74ad66be01efe716"
+    },
+    "wr2p70x2": {
+      "family_sha256": "82b5aab4b4799de50bace51dda0b16aa2d5e05f0ef0e09f98251c38e1b30a55e",
+      "numeric_sha256": "e1f0e6e127f25ce35c4cb7046869492b537ce2e8154c011b74ad66be01efe716"
+    },
+    "wr7b23": {
+      "family_sha256": "82b5aab4b4799de50bace51dda0b16aa2d5e05f0ef0e09f98251c38e1b30a55e",
+      "numeric_sha256": "e1f0e6e127f25ce35c4cb7046869492b537ce2e8154c011b74ad66be01efe716"
+    },
+    "wr7b23l2": {
+      "family_sha256": "82b5aab4b4799de50bace51dda0b16aa2d5e05f0ef0e09f98251c38e1b30a55e",
+      "numeric_sha256": "e1f0e6e127f25ce35c4cb7046869492b537ce2e8154c011b74ad66be01efe716"
+    }
+  },
+  "anchors": [
+    {
+      "file": "target/meson.build",
+      "anchor": "subdir('avr')\n",
+      "where": "after",
+      "text": "subdir('wr10c20')\nsubdir('wr2p70x2')\nsubdir('wr7b23')\nsubdir('wr7b23l2')\n"
+    },
+    {
+      "file": "target/Kconfig",
+      "anchor": "source avr/Kconfig\n",
+      "where": "after",
+      "text": "source wr10c20/Kconfig\nsource wr2p70x2/Kconfig\nsource wr7b23/Kconfig\nsource wr7b23l2/Kconfig\n"
+    },
+    {
+      "file": "hw/meson.build",
+      "anchor": "subdir('avr')\n",
+      "where": "after",
+      "text": "subdir('wr10c20')\nsubdir('wr2p70x2')\nsubdir('wr7b23')\nsubdir('wr7b23l2')\n"
+    },
+    {
+      "file": "hw/Kconfig",
+      "anchor": "source avr/Kconfig\n",
+      "where": "after",
+      "text": "source wr10c20/Kconfig\nsource wr2p70x2/Kconfig\nsource wr7b23/Kconfig\nsource wr7b23l2/Kconfig\n"
+    },
+    {
+      "file": "include/system/arch_init.h",
+      "anchor": "    QEMU_ARCH_LOONGARCH = (1 << 23),\n",
+      "where": "after",
+      "text": "    QEMU_ARCH_WR10C20 = (1 << 24),\n    QEMU_ARCH_WR2P70X2 = (1 << 25),\n    QEMU_ARCH_WR7B23 = (1 << 26),\n    QEMU_ARCH_WR7B23L2 = (1 << 27),\n"
+    },
+    {
+      "file": "qapi/machine.json",
+      "anchor": "  'data' : [ 'aarch64', 'alpha', 'arm', 'avr', ",
+      "where": "after",
+      "text": "'wr10c20', 'wr2p70x2', 'wr7b23', 'wr7b23l2', "
+    }
+  ],
+  "copy": [
+    {
+      "from": "gen/isb/targets/wr10c20/qemu",
+      "to": ".",
+      "pattern": "**/*"
+    },
+    {
+      "from": "gen/isb/targets/wr2p70x2/qemu",
+      "to": ".",
+      "pattern": "**/*"
+    },
+    {
+      "from": "gen/isb/targets/wr7b23/qemu",
+      "to": ".",
+      "pattern": "**/*"
+    },
+    {
+      "from": "gen/isb/targets/wr7b23l2/qemu",
+      "to": ".",
+      "pattern": "**/*"
+    }
+  ]
+}

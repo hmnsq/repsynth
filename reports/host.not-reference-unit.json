@@ -1,5 +1,5 @@
 {
-  "_notice": "© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC0-1.0",
+  "_notice": "Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0",
   "generator": "repsynth.lanes.intake 0.3.0",
   "machine_role": "not-reference-unit",
   "label": "Measured on a machine whose processor is not the reference unit's. It does not settle RD4.",
@@ -19,7 +19,7 @@
     "machine": "x86_64"
   },
   "disk": {
-    "path": "/home/user/build/repsynth",
+    "path": "<REPO_ROOT>",
     "total_bytes": 270553174016,
     "used_bytes": 32943046656,
     "free_bytes": 8340488192,

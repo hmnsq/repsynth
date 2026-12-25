@@ -1,8 +1,8 @@
-<!-- © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<!-- Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0 -->
 
 # Draft reading record of the 9-grid model (P1.6, for P6.1)
 
-© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
+Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
 
 State: draft, read from source only. It awaits the author's confirmation at P6.1 (SCR-01); nothing here is assumed
 beyond what the cited lines say. Source: hindawiai/chintamani at commit cf614ff2dd8da9e23f2f98c49686640e2ec2e181, folder APCISR/. The author's paper

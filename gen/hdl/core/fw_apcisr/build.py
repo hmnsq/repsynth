@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """RC5 build: APCISR firmware for the PicoRV32 soft core.
 
 Usage: python3 gen/hdl/core/fw_apcisr/build.py [--text नमस्ते]
@@ -40,7 +40,9 @@ def build_fw(text: str) -> Path:
     (OUT / "sample.h").write_text("static const char SAMPLE[] = \"" + "".join(f"\\x{b:02x}" for b in acii(text)) + "\";\n")
     elf = OUT / "fw_apcisr.elf"
     subprocess.run(["riscv64-unknown-elf-gcc", "-march=rv32i", "-mabi=ilp32", "--specs=picolibc.specs", "-O1", "-nostartfiles",
-                    f"-I{a}", f"-I{OUT}", "-Wl,-Ttext=0", "-o", str(elf), str(ROOT / ".cache/core/start.S"),
+                    "-ffunction-sections", "-fdata-sections", "-Wl,--no-relax",
+                    "-T", str(Path(__file__).parent / "fw.ld"),
+                    f"-I{a}", f"-I{OUT}", "-o", str(elf), str(ROOT / ".cache/core/start.S"),
                     str(Path(__file__).parent / "main.c"), str(a / "acii2csr.c")], check=True)
     bin_ = OUT / "fw_apcisr.bin"
     subprocess.run(["riscv64-unknown-elf-objcopy", "-O", "binary", str(elf), str(bin_)], check=True)

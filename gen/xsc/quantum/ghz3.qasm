@@ -1,4 +1,3 @@
-// © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
 OPENQASM 3.0;
 include "stdgates.inc";
 qubit[3] q;

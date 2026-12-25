@@ -1,7 +1,7 @@
 {
   "_type": "https://in-toto.io/Statement/v1",
   "predicate": {
-    "command": "python3 -m repsynth.lanes.baseline --check --table /home/user/build/repsynth/reports/baseline/baseline.json",
+    "command": "python3 -m repsynth.lanes.baseline --check --table <REPO_ROOT>/reports/baseline/baseline.json",
     "exit_code": 0,
     "finished_utc": "2026-11-06T03:44:22Z",
     "image_digests": {},

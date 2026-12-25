@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """CV-X-IF coprocessor generator (HDL-05, P5.5).
 
 Writes one SystemVerilog coprocessor that attaches the generated 16-trit balanced ternary units to a
@@ -14,7 +14,7 @@ one instruction in flight at a time (issue_ready is low while one is held)."""
 from __future__ import annotations
 
 GENERATOR = "repsynth.gen.hdl.xif 0.3.0"
-NOTICE = "© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI."
+NOTICE = "Copyright © 1993-2026 Abhishek Choudhary. All rights reserved."
 
 
 def generate(entries: list[dict], unit_digits: int, ledger_hashes: dict) -> str:

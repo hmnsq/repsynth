@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """repsynth run --iteration N (CLI-01, CLI-03): runs the steps of ops/iterations/<N>.steps in order,
 shows live progress, records every step, and resumes without repeating completed steps.
 

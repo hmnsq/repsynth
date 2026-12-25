@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """RC3 WM-TOOLS: build <m>-elf binutils, GCC (stage 1 and libgcc) and newlib from the generated ports, then the
 monitor (ARCHITECTURE_SPINE.md, RC3).
 
@@ -23,70 +23,80 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 W = ROOT / ".cache/wmtools"
-# binutils: the same 2.47 release tarball as Tier A (repsynth/lanes/tiera.py), which the generator's anchors were read from
-BINUTILS_TAR = ("http://archive.ubuntu.com/ubuntu/pool/main/b/binutils/binutils_2.47.orig.tar.xz",
-                "154ab23b60070e8f27013c22977f1129425d67d1e8acd6e13010e617811e4cff", "binutils-2.47")
-PINS = {"binutils": ("tar", "binutils-2.47"),
-        "gcc": ("https://github.com/gcc-mirror/gcc.git", "releases/gcc-14.2.0"),
-        "newlib": ("https://github.com/bminor/newlib.git", "newlib-4.4.0")}
+# DES-LANE-TOOLS-101: the URL and SHA-256 of every source are in tools/pins.yaml (binutils 2.47, the same release
+# tarball as Tier A, which the generator's anchors were read from; GCC 14.2.0 and newlib 4.4.0.20231231 from the
+# archive's gcc-14 source). BINUTILS_TAR, which held the binutils URL and checksum here, is removed: one table of pins.
+# PINS keeps only the kind of each source ("tar": an unpacked archive, copied by export) and its folder.
+PINS = {"binutils": ("tar", "binutils-2.47"),   # every source is a pinned archive (tools/pins.yaml, DES-LANE-TOOLS-101)
+        "gcc": ("tar", "gcc-14.2.0"),
+        "newlib": ("tar", "newlib-4.4.0.20231231")}
 
 
 @dataclass
 class Stage:
+    """Traces: MRD TCH-02, TCH-03, WMS-02 | Design: DES-LANE-TOOLS-001
+    Tested by: none yet (phase 5 names one)"""
     name: str
     m: str
     triple: str = "elf"          # "elf" (newlib, bare machine) or "linux-gnu" (glibc, Linux; G6)
 
     @property
     def src(self) -> Path:
+        """Traces: MRD TCH-02, TCH-03, WMS-02 | Design: DES-LANE-TOOLS-002
+        Tested by: none yet (phase 5 names one)"""
         return W / f"{self.name}-src"
 
     @property
     def tree(self) -> Path:
+        """Traces: MRD TCH-02, TCH-03, WMS-02 | Design: DES-LANE-TOOLS-003
+        Tested by: none yet (phase 5 names one)"""
         return W / f"{self.m}-{self.name}-tree" if self.triple == "elf" else W / f"{self.m}-{self.triple}-{self.name}-tree"
 
     @property
     def build(self) -> Path:
+        """Traces: MRD TCH-02, TCH-03, WMS-02 | Design: DES-LANE-TOOLS-004
+        Tested by: none yet (phase 5 names one)"""
         return W / f"{self.m}-{self.name}-build" if self.triple == "elf" else W / f"{self.m}-{self.triple}-{self.name}-build"
 
     @property
     def prefix(self) -> Path:
+        """Traces: MRD TCH-02, TCH-03, WMS-02 | Design: DES-LANE-TOOLS-005
+        Tested by: none yet (phase 5 names one)"""
         return W / f"{self.m}-prefix" if self.triple == "elf" else W / f"{self.m}-{self.triple}-prefix"
 
     def log(self) -> Path:
+        """Traces: MRD TCH-02, TCH-03, WMS-02 | Design: DES-LANE-TOOLS-006
+        Tested by: none yet (phase 5 names one)"""
         return W / f"{self.m}-{self.name}.log"
 
     def sh(self, cmd, cwd) -> int:
+        """Traces: MRD TCH-02, TCH-03, WMS-02 | Design: DES-LANE-TOOLS-007
+        Tested by: none yet (phase 5 names one)"""
         with open(self.log(), "a") as f:
             f.write(f"$ {cmd}\n")
             f.flush()
             return subprocess.run(cmd, cwd=cwd, shell=isinstance(cmd, str), stdout=f, stderr=subprocess.STDOUT).returncode
 
     def fetch(self) -> None:
-        if PINS[self.name][0] == "tar":
-            if self.src.exists():
-                return
-            W.mkdir(parents=True, exist_ok=True)
-            url, sha, top = BINUTILS_TAR
-            tar = ROOT / ".cache/binutils-dl" / url.rsplit("/", 1)[1]
-            if not tar.exists():
-                tar.parent.mkdir(parents=True, exist_ok=True)
-                if self.sh(["curl", "-sSfL", "-o", str(tar), url], W):
-                    raise RuntimeError(f"{self.name}: download failed, see {self.log()}")
-            import hashlib
-            if hashlib.sha256(tar.read_bytes()).hexdigest() != sha:
-                raise RuntimeError(f"{self.name}: {tar} does not match the pinned SHA-256")
-            if self.sh(["tar", "-xf", str(tar), "-C", str(W)], W):
-                raise RuntimeError(f"{self.name}: unpack failed, see {self.log()}")
-            (W / top).rename(self.src)
+        """Changed in phase 5 (DES-LANE-TOOLS-101): the source comes from tools/pins.yaml through tools/upstream.py, verified
+        by its SHA-256, and self.src is a link to the unpacked pinned tree, which is never written to.
+        A source left at self.src by an earlier round (a git clone, or a link to another tree) is not used and not
+        removed: the lane refuses and names it, so a tree outside the pins is never built by mistake.
+        Traces: MRD TCH-02, TCH-03, WMS-02 | Design: DES-LANE-TOOLS-008, DES-LANE-TOOLS-101
+        Tested by: tests/isb/test_wmtools.py::test_fetch_uses_pins"""
+        sys.path.insert(0, str(ROOT / "tools"))
+        import upstream
+        pinned = upstream.tree(self.name)
+        if self.src.is_symlink() and self.src.resolve() == pinned.resolve():
             return
-        url, tag = PINS[self.name]
-        if not self.src.exists():
-            W.mkdir(parents=True, exist_ok=True)
-            if self.sh(["git", "clone", "-q", "--depth", "1", "--branch", tag, url, str(self.src)], W):
-                raise RuntimeError(f"{self.name}: clone failed, see {self.log()}")
+        if self.src.exists() or self.src.is_symlink():
+            raise RuntimeError(f"{self.name}: {self.src} is not the pinned tree {pinned}; move it aside (it is not deleted)")
+        W.mkdir(parents=True, exist_ok=True)
+        self.src.symlink_to(pinned, target_is_directory=True)
 
     def export(self) -> None:
+        """Traces: MRD TCH-02, TCH-03, WMS-02 | Design: DES-LANE-TOOLS-009
+        Tested by: none yet (phase 5 names one)"""
         if self.tree.exists():
             shutil.rmtree(self.tree)
         self.tree.mkdir(parents=True)
@@ -97,6 +107,8 @@ class Stage:
         subprocess.run(["tar", "-x", "-C", str(self.tree)], input=ar.stdout, check=True)
 
     def apply(self, files_root: Path, insertions: list[dict]) -> list[dict]:
+        """Traces: MRD TCH-02, TCH-03, WMS-02 | Design: DES-LANE-TOOLS-010
+        Tested by: none yet (phase 5 names one)"""
         done = []
         for f in files_root.rglob("*"):
             rel = f.relative_to(files_root)
@@ -116,16 +128,22 @@ class Stage:
         return done
 
     def configure(self, args: list[str]) -> None:
+        """Traces: MRD TCH-02, TCH-03, WMS-02 | Design: DES-LANE-TOOLS-011
+        Tested by: none yet (phase 5 names one)"""
         self.build.mkdir(parents=True, exist_ok=True)
         if self.sh([str(self.tree / "configure"), f"--target={self.m}-{self.triple}", f"--prefix={self.prefix}", "--disable-nls", "--disable-werror", *args], self.build):
             raise RuntimeError(f"{self.name}: configure failed, see {self.log()}")
 
     def make(self, *targets: str) -> None:
+        """Traces: MRD TCH-02, TCH-03, WMS-02 | Design: DES-LANE-TOOLS-012
+        Tested by: none yet (phase 5 names one)"""
         if self.sh(["make", "-j3", *targets], self.build):
             raise RuntimeError(f"{self.name}: make {' '.join(targets)} failed, see {self.log()}")
 
 
 def binutils(m: str, triple: str = "elf") -> Stage:
+    """Traces: MRD TCH-02, TCH-03, WMS-02 | Design: DES-LANE-TOOLS-013
+    Tested by: none yet (phase 5 names one)"""
     s = Stage("binutils", m, triple)
     s.fetch()
     s.export()
@@ -139,7 +157,12 @@ def binutils(m: str, triple: str = "elf") -> Stage:
     return s
 
 
-def gcc_stage1(m: str, triple: str = "elf", extra: list | None = None) -> Stage:
+def _prepare_gcc_tree(m: str, triple: str) -> Stage:
+    """The preparation steps of the carried gcc_stage1 (DES-LANE-TOOLS-014), moved here in phase 5 without change.
+
+    Traces: MRD TCH-02, ISB-04 | Design: DES-LANE-TOOLS-103
+    Tested by: tests/isb/test_wmtools.py::test_prepare_gcc_tree_applies_port
+    """
     s = Stage("gcc", m, triple)
     s.fetch()
     s.export()
@@ -163,6 +186,26 @@ def gcc_stage1(m: str, triple: str = "elf", extra: list | None = None) -> Stage:
         raise RuntimeError("anchor | moxie not found in config.sub")
     lines.insert(hits[0] + 1, f"\t\t\t| {m} \\\n")
     cs.write_text("".join(lines))
+    return s
+
+
+def prepare_gcc_tree(m: str, triple: str = "elf") -> Stage:
+    """→ the GCC tree of the stage with the port applied, config.gcc, libgcc/config.host and config.sub taught the
+    machine, nothing configured
+
+    Errors and invariants: the steps moved out of gcc_stage1, unchanged; gcc_stage1 calls it
+    Why a function of its own: the static check of the GCC port and the build need the same prepared tree
+    (DES-PRC-STATIC-113)
+    Traces: MRD TCH-02, ISB-04 | Design: DES-LANE-TOOLS-103
+    Tested by: tests/isb/test_wmtools.py::test_prepare_gcc_tree_applies_port
+    """
+    return _prepare_gcc_tree(m, triple)
+
+
+def gcc_stage1(m: str, triple: str = "elf", extra: list | None = None) -> Stage:
+    """Traces: MRD TCH-02, TCH-03, WMS-02 | Design: DES-LANE-TOOLS-014
+    Tested by: none yet (phase 5 names one)"""
+    s = prepare_gcc_tree(m, triple)
     s.configure(["--enable-languages=c", "--without-headers", "--with-newlib", "--disable-shared", "--disable-threads", "--disable-libssp",
                  "--with-insnemit-partitions=1",   # GCC 14 splits genemit output into 10 files by default; a small port yields fewer
                  *(extra or [])])
@@ -172,6 +215,8 @@ def gcc_stage1(m: str, triple: str = "elf", extra: list | None = None) -> Stage:
 
 
 def newlib(m: str) -> Stage:
+    """Traces: MRD TCH-02, TCH-03, WMS-02 | Design: DES-LANE-TOOLS-015
+    Tested by: none yet (phase 5 names one)"""
     s = Stage("newlib", m)
     s.fetch()
     s.export()
@@ -183,6 +228,8 @@ def newlib(m: str) -> Stage:
 
 
 def monitor(m: str) -> Path:
+    """Traces: MRD TCH-02, TCH-03, WMS-02 | Design: DES-LANE-TOOLS-016
+    Tested by: tests/isb/test_wmtools.py::test_assembler_round_trip"""
     prefix = W / f"{m}-prefix"
     out = W / f"{m}-monitor.elf"
     gen = ROOT / "gen/isb/gcc/out" / m
@@ -194,7 +241,11 @@ def monitor(m: str) -> Path:
 
 
 def run_on_qemu(m: str, elf: Path, lines: list[str], timeout: int = 120) -> str:
-    """Send the lines to the monitor on the word machine's QEMU target and return the serial transcript."""
+    """Send the lines to the monitor on the word machine's QEMU target and return the serial transcript.
+
+    Traces: MRD TCH-02, TCH-03, WMS-02 | Design: DES-LANE-TOOLS-017
+    Tested by: tests/isb/test_wmtools.py::test_assembler_round_trip
+    """
     qemu = ROOT / f".cache/isb/qemu-build/qemu-system-{m}"
     r = subprocess.run([str(qemu), "-M", m, "-nographic", "-bios", "none", "-kernel", str(elf)], input="\n".join(lines) + "\n",
                        capture_output=True, text=True, timeout=timeout)
@@ -202,6 +253,8 @@ def run_on_qemu(m: str, elf: Path, lines: list[str], timeout: int = 120) -> str:
 
 
 def main(argv) -> int:
+    """Traces: MRD TCH-02, TCH-03, WMS-02 | Design: DES-LANE-TOOLS-018
+    Tested by: tests/ai/test_tokenizer_harness.py::test_roundtrip_and_reload, tests/debug/test_gdb_cpp.py::test_split, tests/debug/test_gdb_hindawi.py::test_both_forms"""
     m, step = argv[0], (argv[1] if len(argv) > 1 else "all")
     steps = ["binutils", "gcc", "newlib", "monitor"] if step == "all" else [step]
     for s in steps:

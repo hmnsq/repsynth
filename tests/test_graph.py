@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """P3.1: a generator reading an undeclared path fails its own test, naming the path.
 P3.2: touching one slice rebuilds only its dependants, judged by output hashes.
 P3.3: every artefact has an implements or validates edge; the rendering regenerates from the list.
@@ -73,13 +73,14 @@ def test_touching_one_slice_rebuilds_only_dependants(clone):
         subprocess.run([sys.executable, "-m", "repsynth", "gen"], cwd=clone, capture_output=True)
     changed = {k for k in before if before[k] != after.get(k)}
     # the dependants of the touched slice, read from the graph itself (any lane's nodes included)
-    r = _py(clone, "import json; from repsynth.graph import all_nodes; "
-                   "print(json.dumps(sorted(o for n in all_nodes() if n.spec == 'balanced_ternary' and "
-                   "any(p in ('/operations', '/operations/3') or p.startswith('/operations/3/') for p in n.reads) for o in n.outputs)))")
+    r = _py(clone, "import json; from repsynth.graph import all_nodes, slice_dependants; "
+                   "print(json.dumps(sorted(slice_dependants(all_nodes(), 'balanced_ternary', '/operations/3'))))")
     import json
     dependants = set(json.loads(r.stdout))
     assert {"conformance/vectors/balanced_ternary/mul.32.vec", "conformance/vectors/balanced_ternary/mul.16.vec"} <= changed, changed
     assert changed <= dependants, sorted(changed - dependants)
+    assert "conformance/vectors/balanced_ternary/add.32.vec" not in changed
+    assert "spec/reps/machine/bwm.yaml" not in changed
 
 
 def test_edges_cover_every_artefact_and_render_regenerates(clone):

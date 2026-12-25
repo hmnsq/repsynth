@@ -11,16 +11,16 @@
       "ok": true,
       "clone_unchanged": true,
       "outputs": {
-        "acii2csr": "/home/user/build/repsynth/.cache/script/derived/apcisr_devanagari/native/APCISR/acii2csr",
-        "libapcisr.a": "/home/user/build/repsynth/.cache/script/derived/apcisr_devanagari/native/APCISR/libapcisr.a",
-        "acii2csr.o": "/home/user/build/repsynth/.cache/script/derived/apcisr_devanagari/native/APCISR/acii2csr.o",
-        "apcisr_probe": "/home/user/build/repsynth/.cache/script/derived/apcisr_devanagari/native/apcisr_probe"
+        "acii2csr": "<REPO_ROOT>/.cache/script/derived/apcisr_devanagari/native/APCISR/acii2csr",
+        "libapcisr.a": "<REPO_ROOT>/.cache/script/derived/apcisr_devanagari/native/APCISR/libapcisr.a",
+        "acii2csr.o": "<REPO_ROOT>/.cache/script/derived/apcisr_devanagari/native/APCISR/acii2csr.o",
+        "apcisr_probe": "<REPO_ROOT>/.cache/script/derived/apcisr_devanagari/native/apcisr_probe"
       }
     },
     "wasm": {
       "ok": true,
       "outputs": {
-        "acii2csr.wasm": "/home/user/build/repsynth/.cache/script/derived/apcisr_devanagari/wasm/APCISR/acii2csr.wasm"
+        "acii2csr.wasm": "<REPO_ROOT>/.cache/script/derived/apcisr_devanagari/wasm/APCISR/acii2csr.wasm"
       }
     },
     "ok": true

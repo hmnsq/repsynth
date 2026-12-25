@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """Boot a Tier B test image on its QEMU target and judge it (P7.4, T-27).
 
   python3 conformance/runners/isb/run_image.py --qemu QEMU_SYSTEM_BINARY --machine NAME-board IMAGE [--plugin SO]

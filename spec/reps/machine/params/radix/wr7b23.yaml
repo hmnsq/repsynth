@@ -1,0 +1,15 @@
+_notice: 'Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0'
+# What this file is: an instance of radix 7 (DES-REPR-104; MRD REP-02, D18): 23 balanced septits, digits -3 to +3.
+# 7^23 > 2^64 and (7^23 - 1)/2 > 2^63 - 1: every 64-bit integer is a value, as for twm41. Each digit takes 3 bits
+# (its residue modulo 7; the code 7 is invalid), 21 digits in a 64-bit limb: 2 limbs, no digit straddling.
+id: wr7b23
+parameters:
+  numeric: positional
+  radix: 7
+  digits: 23
+  alphabet: balanced
+  interpretation: positional
+  storage_encoding: residue
+  address_bits: 64
+  limb_bits: 64
+  title: "Balanced septenary word machine of 23 digits"

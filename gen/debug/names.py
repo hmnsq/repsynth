@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """RC6: finding names inside any debugger text and presenting them in both forms (extends WP-B1 without changing it).
 
 split_identifiers(text)   [(start, end, name)] for every C/C++ identifier, skipping keywords, numbers, string
@@ -21,6 +21,8 @@ TOKEN = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|[A-Za-z_][A-Za-z0-9_
 
 
 def split_identifiers(text: str) -> list[tuple[int, int, str]]:
+    """Traces: MRD DBG-01, DBG-02, DBG-03 | Design: DES-DBG-001
+    Tested by: tests/debug/test_gdb_cpp.py::test_split"""
     out = []
     for m in TOKEN.finditer(text):
         t = m.group(0)
@@ -31,6 +33,8 @@ def split_identifiers(text: str) -> list[tuple[int, int, str]]:
 
 
 def annotate(text: str) -> str:
+    """Traces: MRD DBG-01, DBG-02, DBG-03 | Design: DES-DBG-002
+    Tested by: none yet (phase 5 names one)"""
     ids = split_identifiers(text)
     forms = translit.native_batch([n for _, _, n in ids])
     res, last = [], 0
@@ -44,6 +48,8 @@ def annotate(text: str) -> str:
 
 
 def demangle_both(sym: str) -> str:
+    """Traces: MRD DBG-01, DBG-02, DBG-03 | Design: DES-DBG-003
+    Tested by: none yet (phase 5 names one)"""
     if sym.startswith("_Z"):
         r = subprocess.run(["c++filt", sym], capture_output=True, text=True)
         sym = r.stdout.strip() or sym

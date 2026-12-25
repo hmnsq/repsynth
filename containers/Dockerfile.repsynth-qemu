@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 # repsynth-qemu (MRD 9.7): what building the pinned QEMU (hmnsq/qemu v10.2.4, the paras fork, TCH-02) with the
 # generated Tier A patches and TCG plugins needs. The sources live in the run folder (.cache/qemu-src) and the
 # build tree in .cache/qemu-build; this image holds only the build tools (bounded build cache, PRF-03).

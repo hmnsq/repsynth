@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """Script-lane generators as nodes of the dependency graph (DEP-01 to DEP-03; P6.3, DEP-05 case (b)).
 
 One node per script specification (the P1.6 extraction of APCISR's Devanagari chart and every candidate the
@@ -46,8 +46,10 @@ def nodes(root: Path = ROOT):
         sid = spec["identity"]["id"]
         cand = "candidates" in p.parts
         nid = f"script:{sid}:headers"
-        out.append(Node(nid, sid, list(READS), [GEN_FILE, LANE_FILE, str(p.relative_to(root))], _outputs(sid, cand),
-                        ["python3", "-m", "repsynth", "gen-one", nid], kind="script"))
+        outs = _outputs(sid, cand)
+        out.append(Node(nid, sid, list(READS), [GEN_FILE, LANE_FILE, str(p.relative_to(root))], outs,
+                        ["python3", "-m", "repsynth", "gen-one", nid], kind="script",
+                        edges=[("implements", o, f"{sid}#/encoding") for o in outs]))
     return out
 
 

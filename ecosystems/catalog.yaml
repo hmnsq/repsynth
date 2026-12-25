@@ -1,0 +1,735 @@
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: CC-BY-SA-4.0
+{
+  "schema_version": 1,
+  "title": "RepSynth systems ecosystem reference library",
+  "policy": {
+    "upstream_is_authoritative": true,
+    "copy_upstream_sources": false,
+    "versioning": "exact-version-and-checksum-per-execution",
+    "no_unpinned_latest": true,
+    "test_profiles": [
+      "metadata-only",
+      "compile-smoke",
+      "upstream-suite",
+      "hardware-or-accelerator"
+    ]
+  },
+  "categories": [
+    "language-implementations",
+    "compiler-infrastructure",
+    "runtimes-and-platforms",
+    "scientific-and-accelerated-computing",
+    "build-and-package-systems"
+  ],
+  "systems": [
+    {
+      "id": "v8",
+      "name": "V8",
+      "category": "language-implementations",
+      "upstream": "https://v8.dev/",
+      "role": "JavaScript parser, bytecode, tiered JIT, deoptimisation and GC",
+      "interfaces": [
+        "ECMAScript",
+        "embedder-api",
+        "bytecode",
+        "jit"
+      ],
+      "profile": "compile-smoke"
+    },
+    {
+      "id": "spidermonkey",
+      "name": "SpiderMonkey",
+      "category": "language-implementations",
+      "upstream": "https://spidermonkey.dev/",
+      "role": "JavaScript interpreter, Baseline and optimizing JIT, GC",
+      "interfaces": [
+        "ECMAScript",
+        "embedding-api",
+        "jit"
+      ],
+      "profile": "compile-smoke"
+    },
+    {
+      "id": "javascriptcore",
+      "name": "JavaScriptCore",
+      "category": "language-implementations",
+      "upstream": "https://webkit.org/",
+      "role": "JavaScript bytecode, LLInt, DFG and FTL JIT",
+      "interfaces": [
+        "ECMAScript",
+        "C-api",
+        "jit"
+      ],
+      "profile": "compile-smoke"
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "category": "language-implementations",
+      "upstream": "https://www.typescriptlang.org/",
+      "role": "Typed JavaScript compiler and language service",
+      "interfaces": [
+        "typescript-ast",
+        "declaration-files",
+        "module-resolution"
+      ],
+      "profile": "compile-smoke"
+    },
+    {
+      "id": "rustc",
+      "name": "rustc and Cargo",
+      "category": "language-implementations",
+      "upstream": "https://www.rust-lang.org/",
+      "role": "Ownership, borrow checking, MIR, traits and monomorphisation",
+      "interfaces": [
+        "Rust-ABI",
+        "MIR",
+        "Cargo",
+        "FFI"
+      ],
+      "profile": "compile-smoke"
+    },
+    {
+      "id": "julia",
+      "name": "Julia",
+      "category": "language-implementations",
+      "upstream": "https://julialang.org/",
+      "role": "Multiple dispatch, inference, specialization and LLVM codegen",
+      "interfaces": [
+        "Julia-IR",
+        "dispatch",
+        "package-environments",
+        "C-ABI"
+      ],
+      "profile": "compile-smoke"
+    },
+    {
+      "id": "cpython",
+      "name": "CPython",
+      "category": "language-implementations",
+      "upstream": "https://github.com/python/cpython",
+      "role": "Python AST, bytecode, C API, reference counting and cyclic GC",
+      "interfaces": [
+        "Python-C-API",
+        "bytecode",
+        "extension-ABI"
+      ],
+      "profile": "compile-smoke"
+    },
+    {
+      "id": "pypy",
+      "name": "PyPy",
+      "category": "language-implementations",
+      "upstream": "https://www.pypy.org/",
+      "role": "Python implementation with tracing JIT",
+      "interfaces": [
+        "Python-language",
+        "cffi",
+        "RPython"
+      ],
+      "profile": "compile-smoke"
+    },
+    {
+      "id": "go",
+      "name": "Go",
+      "category": "language-implementations",
+      "upstream": "https://go.dev/",
+      "role": "Compiler, goroutine scheduler, channels, stack growth and GC",
+      "interfaces": [
+        "Go-ABI",
+        "runtime",
+        "cgo"
+      ],
+      "profile": "compile-smoke"
+    },
+    {
+      "id": "openjdk-hotspot",
+      "name": "OpenJDK and HotSpot",
+      "category": "language-implementations",
+      "upstream": "https://openjdk.org/",
+      "role": "JVM bytecode, class loading, JIT and GC",
+      "interfaces": [
+        "JVM-bytecode",
+        "JNI",
+        "JVMTI"
+      ],
+      "profile": "compile-smoke"
+    },
+    {
+      "id": "dotnet-roslyn",
+      "name": ".NET CLR and Roslyn",
+      "category": "language-implementations",
+      "upstream": "https://dotnet.microsoft.com/",
+      "role": "C# compiler, IL, JIT, GC, async state machines and interop",
+      "interfaces": [
+        "CLI-IL",
+        "CLR",
+        "PInvoke",
+        "metadata"
+      ],
+      "profile": "compile-smoke"
+    },
+    {
+      "id": "swift",
+      "name": "Swift",
+      "category": "language-implementations",
+      "upstream": "https://swift.org/",
+      "role": "SIL, ownership, ARC, generics, ABI and LLVM backend",
+      "interfaces": [
+        "Swift-ABI",
+        "SIL",
+        "C-interop"
+      ],
+      "profile": "compile-smoke"
+    },
+    {
+      "id": "kotlin",
+      "name": "Kotlin",
+      "category": "language-implementations",
+      "upstream": "https://kotlinlang.org/",
+      "role": "FIR and compiler IR with JVM, JS, Wasm and Native backends",
+      "interfaces": [
+        "Kotlin-IR",
+        "JVM",
+        "JS",
+        "Wasm",
+        "Native"
+      ],
+      "profile": "compile-smoke"
+    },
+    {
+      "id": "beam",
+      "name": "Erlang/Elixir BEAM and OTP",
+      "category": "language-implementations",
+      "upstream": "https://www.erlang.org/",
+      "role": "Lightweight processes, messaging, supervision and hot code loading",
+      "interfaces": [
+        "BEAM-bytecode",
+        "OTP",
+        "NIF"
+      ],
+      "profile": "compile-smoke"
+    },
+    {
+      "id": "lua",
+      "name": "Lua and LuaJIT",
+      "category": "language-implementations",
+      "upstream": "https://www.lua.org/",
+      "role": "Compact VM, bytecode, tracing JIT and embedding",
+      "interfaces": [
+        "Lua-C-API",
+        "bytecode",
+        "FFI"
+      ],
+      "profile": "compile-smoke"
+    },
+    {
+      "id": "ruby",
+      "name": "Ruby MRI and YJIT",
+      "category": "language-implementations",
+      "upstream": "https://www.ruby-lang.org/",
+      "role": "Object model, interpreter, JIT, GC and native extensions",
+      "interfaces": [
+        "Ruby-C-API",
+        "bytecode",
+        "extension-ABI"
+      ],
+      "profile": "compile-smoke"
+    },
+    {
+      "id": "llvm",
+      "name": "LLVM",
+      "category": "compiler-infrastructure",
+      "upstream": "https://llvm.org/",
+      "role": "Compiler backends, optimizers, code generation and libraries",
+      "interfaces": [
+        "LLVM-IR",
+        "target-description",
+        "pass-pipeline"
+      ],
+      "profile": "upstream-suite"
+    },
+    {
+      "id": "mlir",
+      "name": "MLIR",
+      "category": "compiler-infrastructure",
+      "upstream": "https://mlir.llvm.org/",
+      "role": "Multi-level IR and progressive lowering infrastructure",
+      "interfaces": [
+        "dialects",
+        "operations",
+        "conversion-patterns"
+      ],
+      "profile": "upstream-suite"
+    },
+    {
+      "id": "gcc",
+      "name": "GCC",
+      "category": "compiler-infrastructure",
+      "upstream": "https://gcc.gnu.org/",
+      "role": "Compiler frontends, middle-end, machine descriptions and target backends",
+      "interfaces": [
+        "GIMPLE",
+        "RTL",
+        "target-hooks",
+        "plugins"
+      ],
+      "profile": "upstream-suite"
+    },
+    {
+      "id": "cranelift",
+      "name": "Cranelift",
+      "category": "compiler-infrastructure",
+      "upstream": "https://cranelift.dev/",
+      "role": "JIT and ahead-of-time code generation",
+      "interfaces": [
+        "CLIF",
+        "codegen-api"
+      ],
+      "profile": "compile-smoke"
+    },
+    {
+      "id": "qemu",
+      "name": "QEMU",
+      "category": "compiler-infrastructure",
+      "upstream": "https://www.qemu.org/",
+      "role": "System and user emulation, TCG and device models",
+      "interfaces": [
+        "TCG",
+        "decodetree",
+        "QMP",
+        "machine-model"
+      ],
+      "profile": "upstream-suite"
+    },
+    {
+      "id": "webassembly",
+      "name": "WebAssembly toolchain and runtimes",
+      "category": "compiler-infrastructure",
+      "upstream": "https://webassembly.org/",
+      "role": "Portable validated binary instruction format and execution ecosystem",
+      "interfaces": [
+        "Wasm-binary",
+        "WAT",
+        "component-model"
+      ],
+      "profile": "compile-smoke"
+    },
+    {
+      "id": "node",
+      "name": "Node.js",
+      "category": "runtimes-and-platforms",
+      "upstream": "https://nodejs.org/",
+      "role": "Server-side JavaScript runtime using V8 and libuv",
+      "interfaces": [
+        "ECMAScript",
+        "Node-API",
+        "event-loop"
+      ],
+      "profile": "compile-smoke"
+    },
+    {
+      "id": "deno",
+      "name": "Deno",
+      "category": "runtimes-and-platforms",
+      "upstream": "https://deno.com/",
+      "role": "Secure JavaScript and TypeScript runtime",
+      "interfaces": [
+        "ECMAScript",
+        "TypeScript",
+        "Web-APIs"
+      ],
+      "profile": "compile-smoke"
+    },
+    {
+      "id": "bun",
+      "name": "Bun",
+      "category": "runtimes-and-platforms",
+      "upstream": "https://bun.sh/",
+      "role": "JavaScript runtime, bundler, test runner and package manager",
+      "interfaces": [
+        "ECMAScript",
+        "Web-APIs",
+        "package-resolution"
+      ],
+      "profile": "compile-smoke"
+    },
+    {
+      "id": "graalvm",
+      "name": "GraalVM",
+      "category": "runtimes-and-platforms",
+      "upstream": "https://www.graalvm.org/",
+      "role": "JVM and polyglot runtime with optimizing compiler",
+      "interfaces": [
+        "JVM",
+        "Truffle",
+        "polyglot-interop"
+      ],
+      "profile": "compile-smoke"
+    },
+    {
+      "id": "wasi",
+      "name": "WASI and Component Model",
+      "category": "runtimes-and-platforms",
+      "upstream": "https://wasi.dev/",
+      "role": "Capability-oriented system interface and portable components",
+      "interfaces": [
+        "WASI",
+        "WIT",
+        "component-model"
+      ],
+      "profile": "compile-smoke"
+    },
+    {
+      "id": "linux",
+      "name": "Linux",
+      "category": "runtimes-and-platforms",
+      "upstream": "https://kernel.org/",
+      "role": "Kernel interfaces, drivers, scheduling, memory and syscalls",
+      "interfaces": [
+        "syscall-ABI",
+        "ELF",
+        "device-model",
+        "kernel-modules"
+      ],
+      "profile": "hardware-or-accelerator"
+    },
+    {
+      "id": "freebsd",
+      "name": "FreeBSD",
+      "category": "runtimes-and-platforms",
+      "upstream": "https://www.freebsd.org/",
+      "role": "Unix-like kernel and base operating system",
+      "interfaces": [
+        "syscall-ABI",
+        "kqueue",
+        "kernel-modules"
+      ],
+      "profile": "hardware-or-accelerator"
+    },
+    {
+      "id": "sel4",
+      "name": "seL4",
+      "category": "runtimes-and-platforms",
+      "upstream": "https://sel4.systems/",
+      "role": "Formally verified microkernel and capability system",
+      "interfaces": [
+        "capability-ABI",
+        "CAmkES",
+        "verification"
+      ],
+      "profile": "upstream-suite"
+    },
+    {
+      "id": "zephyr",
+      "name": "Zephyr",
+      "category": "runtimes-and-platforms",
+      "upstream": "https://www.zephyrproject.org/",
+      "role": "Embedded real-time operating system",
+      "interfaces": [
+        "device-tree",
+        "Kconfig",
+        "drivers",
+        "RTOS-API"
+      ],
+      "profile": "upstream-suite"
+    },
+    {
+      "id": "freertos",
+      "name": "FreeRTOS",
+      "category": "runtimes-and-platforms",
+      "upstream": "https://www.freertos.org/",
+      "role": "Small-footprint real-time kernel",
+      "interfaces": [
+        "task-API",
+        "queue-API",
+        "port-layer"
+      ],
+      "profile": "compile-smoke"
+    },
+    {
+      "id": "postgresql",
+      "name": "PostgreSQL",
+      "category": "runtimes-and-platforms",
+      "upstream": "https://www.postgresql.org/",
+      "role": "Database query planner, executor, storage and extension APIs",
+      "interfaces": [
+        "SQL",
+        "wire-protocol",
+        "extension-ABI"
+      ],
+      "profile": "upstream-suite"
+    },
+    {
+      "id": "numpy",
+      "name": "NumPy",
+      "category": "scientific-and-accelerated-computing",
+      "upstream": "https://numpy.org/",
+      "role": "Array computing, ufunc dispatch and native extension boundary",
+      "interfaces": [
+        "ndarray",
+        "ufunc",
+        "array-protocol"
+      ],
+      "profile": "compile-smoke"
+    },
+    {
+      "id": "scipy",
+      "name": "SciPy",
+      "category": "scientific-and-accelerated-computing",
+      "upstream": "https://scipy.org/",
+      "role": "Scientific algorithms and numerical kernels",
+      "interfaces": [
+        "Python-API",
+        "BLAS",
+        "LAPACK"
+      ],
+      "profile": "compile-smoke"
+    },
+    {
+      "id": "jax",
+      "name": "JAX",
+      "category": "scientific-and-accelerated-computing",
+      "upstream": "https://jax.dev/",
+      "role": "Transformable array computation and XLA compilation",
+      "interfaces": [
+        "jaxpr",
+        "XLA",
+        "device-backends"
+      ],
+      "profile": "compile-smoke"
+    },
+    {
+      "id": "pytorch",
+      "name": "PyTorch",
+      "category": "scientific-and-accelerated-computing",
+      "upstream": "https://pytorch.org/",
+      "role": "Tensor runtime, autograd and accelerator dispatch",
+      "interfaces": [
+        "ATen",
+        "dispatcher",
+        "torch-compile"
+      ],
+      "profile": "compile-smoke"
+    },
+    {
+      "id": "julia-sciml",
+      "name": "Julia SciML",
+      "category": "scientific-and-accelerated-computing",
+      "upstream": "https://sciml.ai/",
+      "role": "Differential equations and scientific machine learning",
+      "interfaces": [
+        "SciMLBase",
+        "solver-interface",
+        "Julia-Pkg"
+      ],
+      "profile": "compile-smoke"
+    },
+    {
+      "id": "arrow",
+      "name": "Apache Arrow",
+      "category": "scientific-and-accelerated-computing",
+      "upstream": "https://arrow.apache.org/",
+      "role": "Columnar in-memory data interchange and IPC",
+      "interfaces": [
+        "Arrow-memory-format",
+        "IPC",
+        "Flight"
+      ],
+      "profile": "compile-smoke"
+    },
+    {
+      "id": "cuda",
+      "name": "CUDA",
+      "category": "scientific-and-accelerated-computing",
+      "upstream": "https://developer.nvidia.com/cuda-toolkit",
+      "role": "NVIDIA GPU programming and runtime stack",
+      "interfaces": [
+        "CUDA-C++",
+        "PTX",
+        "driver-API"
+      ],
+      "profile": "hardware-or-accelerator"
+    },
+    {
+      "id": "rocm",
+      "name": "ROCm",
+      "category": "scientific-and-accelerated-computing",
+      "upstream": "https://rocm.docs.amd.com/",
+      "role": "AMD GPU compiler, runtime and math libraries",
+      "interfaces": [
+        "HIP",
+        "LLVM",
+        "HSA"
+      ],
+      "profile": "hardware-or-accelerator"
+    },
+    {
+      "id": "triton",
+      "name": "Triton",
+      "category": "scientific-and-accelerated-computing",
+      "upstream": "https://triton-lang.org/",
+      "role": "GPU kernel language and compiler",
+      "interfaces": [
+        "Triton-IR",
+        "GPU-kernel-DSL"
+      ],
+      "profile": "hardware-or-accelerator"
+    },
+    {
+      "id": "tvm",
+      "name": "Apache TVM",
+      "category": "scientific-and-accelerated-computing",
+      "upstream": "https://tvm.apache.org/",
+      "role": "ML compiler stack and tensor program lowering",
+      "interfaces": [
+        "TensorIR",
+        "Relax",
+        "runtime-ABI"
+      ],
+      "profile": "upstream-suite"
+    },
+    {
+      "id": "cmake",
+      "name": "CMake",
+      "category": "build-and-package-systems",
+      "upstream": "https://cmake.org/",
+      "role": "Cross-platform build configuration and generation",
+      "interfaces": [
+        "CMake-language",
+        "toolchain-files",
+        "presets"
+      ],
+      "profile": "compile-smoke"
+    },
+    {
+      "id": "meson",
+      "name": "Meson",
+      "category": "build-and-package-systems",
+      "upstream": "https://mesonbuild.com/",
+      "role": "Declarative build configuration",
+      "interfaces": [
+        "Meson-language",
+        "introspection"
+      ],
+      "profile": "compile-smoke"
+    },
+    {
+      "id": "ninja",
+      "name": "Ninja",
+      "category": "build-and-package-systems",
+      "upstream": "https://ninja-build.org/",
+      "role": "Low-overhead build execution engine",
+      "interfaces": [
+        "build.ninja",
+        "depfiles"
+      ],
+      "profile": "compile-smoke"
+    },
+    {
+      "id": "bazel",
+      "name": "Bazel",
+      "category": "build-and-package-systems",
+      "upstream": "https://bazel.build/",
+      "role": "Hermetic and remote-cache capable build system",
+      "interfaces": [
+        "Starlark",
+        "action-graph",
+        "remote-execution"
+      ],
+      "profile": "compile-smoke"
+    },
+    {
+      "id": "cargo",
+      "name": "Cargo, rustup and crates.io",
+      "category": "build-and-package-systems",
+      "upstream": "https://doc.rust-lang.org/cargo/",
+      "role": "Rust package, workspace and toolchain management",
+      "interfaces": [
+        "Cargo-manifest",
+        "lockfile",
+        "crates-index"
+      ],
+      "profile": "compile-smoke"
+    },
+    {
+      "id": "npm",
+      "name": "npm, pnpm and Yarn",
+      "category": "build-and-package-systems",
+      "upstream": "https://docs.npmjs.com/",
+      "role": "JavaScript package and workspace management",
+      "interfaces": [
+        "package-json",
+        "lockfiles",
+        "workspaces"
+      ],
+      "profile": "compile-smoke"
+    },
+    {
+      "id": "julia-pkg",
+      "name": "Julia Pkg",
+      "category": "build-and-package-systems",
+      "upstream": "https://pkgdocs.julialang.org/",
+      "role": "Julia environment, dependency and artifact management",
+      "interfaces": [
+        "Project.toml",
+        "Manifest.toml"
+      ],
+      "profile": "compile-smoke"
+    },
+    {
+      "id": "python-packaging",
+      "name": "pip, uv and Poetry",
+      "category": "build-and-package-systems",
+      "upstream": "https://packaging.python.org/",
+      "role": "Python packaging, environment and dependency resolution",
+      "interfaces": [
+        "pyproject.toml",
+        "wheel",
+        "sdist",
+        "lockfiles"
+      ],
+      "profile": "compile-smoke"
+    },
+    {
+      "id": "java-build",
+      "name": "Maven and Gradle",
+      "category": "build-and-package-systems",
+      "upstream": "https://maven.apache.org/",
+      "role": "JVM dependency resolution and build lifecycle",
+      "interfaces": [
+        "pom-xml",
+        "Gradle-DSL",
+        "dependency-locking"
+      ],
+      "profile": "compile-smoke"
+    },
+    {
+      "id": "nix",
+      "name": "Nix and Guix",
+      "category": "build-and-package-systems",
+      "upstream": "https://nixos.org/",
+      "role": "Declarative reproducible package and environment construction",
+      "interfaces": [
+        "Nix-expressions",
+        "derivations",
+        "Guix-packages"
+      ],
+      "profile": "compile-smoke"
+    },
+    {
+      "id": "native-packaging",
+      "name": "Conan and vcpkg",
+      "category": "build-and-package-systems",
+      "upstream": "https://conan.io/",
+      "role": "C/C++ dependency and binary package management",
+      "interfaces": [
+        "conanfile",
+        "vcpkg-manifest",
+        "triplets"
+      ],
+      "profile": "compile-smoke"
+    }
+  ]
+}

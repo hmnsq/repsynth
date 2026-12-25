@@ -1,5 +1,5 @@
-/* © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
- * SPDX-License-Identifier: GPL-3.0-or-later
+/* Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+ * SPDX-License-Identifier: GPL-3.0-only
  * Reference functions for binary_integer, the performance baseline (RD5, NUM-06).
  * Two's complement on 64-bit and 32-bit registers; arithmetic on unsigned types so wrapping is defined. */
 #include "binary_integer.h"

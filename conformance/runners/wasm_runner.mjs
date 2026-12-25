@@ -1,5 +1,5 @@
-// © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+// SPDX-License-Identifier: GPL-3.0-only
 // WebAssembly conformance runner: node wasm_runner.mjs <module.wasm> <symbol> <file.vec>
 import { readFileSync } from 'node:fs';
 const [wasmPath, sym, vecPath] = process.argv.slice(2);

@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """Data pipeline and training harness on the redesigned stack (WP-F2).
 
 Usage: python3 lanes/ai/harness.py --spec spec/reps/text/swap_ab.yaml --corpus <dir> --out <dir> [--steps N]

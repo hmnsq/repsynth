@@ -1,0 +1,24 @@
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# What this file is: the constructs every C- and C++-emitting generator template keeps, each with the guidelines it
+# serves (DES-PRC-MISRA-102): compliance by construction (AD-10). Guidelines numbered as in guidelines.yaml (to confirm).
+rules:
+  - {id: TR-01, construct: 'every if, else, for, while and do body is a compound statement', guidelines: ['Rule 15.6'], checked_by: [cppcheck-misra]}
+  - {id: TR-02, construct: 'every switch has a default label, first or last', guidelines: ['Rule 16.4', 'Rule 16.5'], checked_by: [cppcheck-misra, -Wswitch-default]}
+  - {id: TR-03, construct: 'every switch clause ends with break', guidelines: ['Rule 16.3'], checked_by: [cppcheck-misra, -Wimplicit-fallthrough]}
+  - {id: TR-04, construct: 'integer types from stdint.h only (uint32_t, int64_t and their kin)', guidelines: ['Dir 4.6'], checked_by: [cppcheck-misra]}
+  - {id: TR-05, construct: 'conversions between essential types are explicit casts; no implicit narrowing', guidelines: ['Rule 10.1', 'Rule 10.3', 'Rule 10.4', 'Rule 10.8'], checked_by: [cppcheck-misra, -Wconversion, -Wsign-conversion]}
+  - {id: TR-06, construct: 'every object is initialised where it is defined', guidelines: ['Rule 9.1'], checked_by: [cppcheck-misra]}
+  - {id: TR-07, construct: 'no unused parameter; an unused one is cast to void with a comment saying why', guidelines: ['Rule 2.7'], checked_by: [cppcheck-misra, -Wunused-parameter]}
+  - {id: TR-08, construct: 'no goto, except under an approved deviation record', guidelines: ['Rule 15.1'], checked_by: [cppcheck-misra]}
+  - {id: TR-09, construct: 'prototypes with named parameters; static for internal linkage', guidelines: ['Rule 8.2', 'Rule 8.4', 'Rule 8.7', 'Rule 8.8'], checked_by: [cppcheck-misra, -Wstrict-prototypes, -Wmissing-prototypes]}
+  - {id: TR-10, construct: 'a function, not a function-like macro, wherever a function will do', guidelines: ['Dir 4.9'], checked_by: [cppcheck-misra]}
+  - {id: TR-11, construct: 'the value of every non-void call is used or cast to void', guidelines: ['Rule 17.7'], checked_by: [cppcheck-misra]}
+  - {id: TR-12, construct: 'controlling expressions are comparisons or Boolean values', guidelines: ['Rule 14.4'], checked_by: [cppcheck-misra]}
+  - {id: TR-13, construct: 'no variable-length arrays', guidelines: ['Rule 18.8'], checked_by: [cppcheck-misra, -Wvla]}
+  - {id: TR-14, construct: 'every identifier in #if is defined first', guidelines: ['Rule 20.9'], checked_by: [cppcheck-misra, -Wundef]}
+  - {id: TR-15, construct: 'unsigned constants carry U; no octal constants', guidelines: ['Rule 7.1', 'Rule 7.2'], checked_by: [cppcheck-misra]}
+  - {id: TR-16, construct: 'shift amounts are checked to be below the operand width', guidelines: ['Rule 12.2'], checked_by: [cppcheck-misra]}
+  - {id: TR-17, construct: 'no identifier hides another', guidelines: ['Rule 5.3'], checked_by: [cppcheck-misra, -Wshadow]}
+  - {id: TR-18, construct: 'casts keep const and volatile', guidelines: ['Rule 11.8'], checked_by: [cppcheck-misra, -Wcast-qual]}
+  - {id: TR-19, construct: 'inline assembly only inside named static inline functions or .S files', guidelines: ['Dir 4.3', 'Rule 1.2'], checked_by: [cppcheck-misra, -Wpedantic]}

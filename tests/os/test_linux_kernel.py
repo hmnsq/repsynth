@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """Linux arch part 2 (gen/os/linux_kernel.py), written, not run. The build is the laptop step
 `python3 lanes/wmlinux.py bwm --step kernel`. Run: python3 -m unittest tests/os/test_linux_kernel.py -v"""
 import sys
@@ -55,3 +55,74 @@ class LinuxKernel(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_one_producer_per_file():
+    """Verifies: (the element) | Design: DES-OS-LINUX-101 | MRD WMS-03
+
+    Behaviour checked: the contract → every file of arch/<m>/, each from exactly one function
+    Command: python3 -m pytest tests/os/test_linux_kernel.py::test_one_producer_per_file
+    Not run by the implementer (BUILD_PROTOCOL.md section 5).
+    """
+    import sys
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[2]
+    sys.path[:0] = [str(root / "gen" / "os"), str(root / "gen" / "isb")]
+    import contract
+    import linux
+    import ports
+    for m in ("bwm", "twm"):
+        mc = contract.machine_contract(m)
+        new = linux.arch_files(mc)
+        assert len(new) == len(linux.PRODUCERS) and all(isinstance(v, str) and v for v in new.values())
+        # every file the carried composition wrote has a producer, and the three new files are the only additions
+        carried = {k[len("arch/%s/" % m):] for k in ports.linux_arch(mc)}
+        assert set(linux.PRODUCERS) - carried == {"kernel/pic.c", "kernel/platform.c", "configs/defconfig"}
+        assert carried <= set(linux.PRODUCERS)
+    assert len({fn for fn in linux.PRODUCERS.values()}) == len(linux.PRODUCERS)   # no function writes two files
+
+
+def test_unchanged_files_identical():
+    """Verifies: (the element) | Design: DES-OS-LINUX-101 | MRD WMS-03
+
+    Behaviour checked: the contract → every file of arch/<m>/, each from exactly one function
+    Command: python3 -m pytest tests/os/test_linux_kernel.py::test_unchanged_files_identical
+    Not run by the implementer (BUILD_PROTOCOL.md section 5).
+    """
+    import sys
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[2]
+    sys.path[:0] = [str(root / "gen" / "os"), str(root / "gen" / "isb")]
+    import contract
+    import linux
+    import ports
+    changed = {"kernel/traps.c", "kernel/irq.c", "kernel/serial.c", "kernel/Makefile", "Kconfig", "kernel/pic.c",
+               "kernel/platform.c", "configs/defconfig"}   # DES-OS-LINUX-103 to 110
+    for m in ("bwm", "twm"):
+        mc = contract.machine_contract(m)
+        old, new, a = ports.linux_arch(mc), linux.arch_files(mc), "arch/%s/" % m
+        assert {k[len(a):] for k in new if old.get(k) != new[k]} == changed
+
+
+def test_each_emitter_has_tags():
+    """Verifies: (the element) | Design: DES-OS-LINUX-102 | MRD WMS-03, GEN-04
+
+    Behaviour checked: → one file each
+    Command: python3 -m pytest tests/os/test_linux_kernel.py::test_each_emitter_has_tags
+    Not run by the implementer (BUILD_PROTOCOL.md section 5).
+    """
+    import sys
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[2]
+    sys.path[:0] = [str(root / "gen" / "os"), str(root / "gen" / "isb")]
+    import contract
+    import linux
+    for path, fn in linux.PRODUCERS.items():
+        doc = fn.__doc__ or ""
+        assert "Traces: MRD" in doc and "Design: DES-OS-LINUX-" in doc and "Tested by:" in doc, path
+    mc = contract.machine_contract("bwm")
+    for path, text in linux.arch_files(mc).items():
+        assert "Abhishek Choudhary" in text.split("\n", 4)[0] + text.split("\n", 4)[1], path
+        assert "SPDX-License-Identifier: GPL-2.0" in text[:400], path
+        if "/include/uapi/" in path and path.endswith(".h"):
+            assert "Linux-syscall-note" in text[:400], path

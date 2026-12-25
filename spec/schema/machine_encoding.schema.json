@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hmnsq.github.io/repsynth/spec/schema/machine_encoding.schema.json",
+  "title": "repsynth word-machine instruction encoding specification (C-ENCODING)",
+  "$comment": "Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0",
+  "type": "object",
+  "required": ["id", "class", "word_bits", "byte_order", "instruction_set", "formats"],
+  "additionalProperties": false,
+  "properties": {
+    "_notice": {"type": "string"},
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+    "class": {"enum": ["fixed", "variable"]},
+    "word_bits": {"type": "integer", "minimum": 1},
+    "byte_order": {"enum": ["little", "big"]},
+    "instruction_set": {"type": "string", "minLength": 1},
+    "formats": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"pattern": "^[A-Z][A-Z0-9_]*$"},
+      "additionalProperties": {
+        "type": "object",
+        "minProperties": 1,
+        "propertyNames": {"pattern": "^[a-z][a-z0-9_]*$"},
+        "additionalProperties": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 3,
+          "prefixItems": [
+            {"type": "integer", "minimum": 0},
+            {"type": "integer", "minimum": 0},
+            {"enum": ["signed", "unsigned"]}
+          ],
+          "items": false
+        }
+      }
+    }
+  }
+}

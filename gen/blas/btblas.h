@@ -1,5 +1,5 @@
-/* © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
- * SPDX-License-Identifier: GPL-3.0-or-later
+/* Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+ * SPDX-License-Identifier: GPL-3.0-only
  * btblas: BLAS-shaped kernels over balanced ternary words (WP-C5), on the xayebt instructions.
  * Element type: bt_t, one 32-trit balanced ternary word in the active encoding (pair) in a 64-bit register.
  * Arithmetic wraps modulo 3^32 exactly as the specification's add and mul do. OpenBLAS has no ternary type, so

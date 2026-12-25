@@ -1,0 +1,4 @@
+# © 1993-2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC-BY-SA-4.0
+# Per-instance QEMU target binding. The bit is allocated against the pinned QEMU 10.2.1 enum.
+instance: wm32l7
+qemu_arch_bit: 27

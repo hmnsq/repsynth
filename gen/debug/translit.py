@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """Name presentation through Romenagri (shared by the GDB and OpenOCD layers).
 
 native(names) runs the author's own reverse chain once for a batch of names:
@@ -21,6 +21,8 @@ _warned = []
 
 
 def _tools() -> str | None:
+    """Traces: MRD DBG-01, DBG-02, DBG-03 | Design: DES-DBG-004
+    Tested by: none yet (phase 5 names one)"""
     d = os.environ.get("ROMENAGRI")
     if d and all(os.access(os.path.join(d, t), os.X_OK) for t in ("rmn2acii", "acii2uni")):
         return d
@@ -29,6 +31,8 @@ def _tools() -> str | None:
 
 
 def native_batch(names: list[str]) -> dict[str, str]:
+    """Traces: MRD DBG-01, DBG-02, DBG-03 | Design: DES-DBG-005
+    Tested by: none yet (phase 5 names one)"""
     todo = [n for n in dict.fromkeys(names) if ASCII_NAME.match(n) and n not in _cache]
     d = _tools()
     if todo and d:
@@ -49,6 +53,10 @@ _cache: dict[str, str] = {}
 
 
 def both(name: str) -> str:
-    """'gina_tee [गिनती]', or the name alone when it has no other form."""
+    """'gina_tee [गिनती]', or the name alone when it has no other form.
+
+    Traces: MRD DBG-01, DBG-02, DBG-03 | Design: DES-DBG-006
+    Tested by: none yet (phase 5 names one)
+    """
     n = native_batch([name])[name]
     return f"{name} [{n}]" if n and n != name else name

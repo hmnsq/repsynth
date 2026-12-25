@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """The GCC patch path (P4.10, SHOULD) and the Sail and LLVM paths (P4.11, MAY).
 
 Usage: python3 -m repsynth toolchain <gcc|llvm|sail> <fetch|apply|build|check> [--spec balanced_ternary]

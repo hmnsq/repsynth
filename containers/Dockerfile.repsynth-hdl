@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 # repsynth-hdl (MRD 9.7): Verilator, GHDL, cocotb, Yosys, nextpnr-ice40 with icestorm, iverilog, and the
 # RISC-V bare-metal cross tools for the co-simulation program. Upstream image: docker.io/library/ubuntu:24.04.
 # Pinned to the versions the hardware lane was measured with: Verilator 5.020, GHDL 4.1, Yosys 0.33,

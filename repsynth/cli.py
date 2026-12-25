@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """repsynth command-line tool (H13, CLI-01). Subcommands: doctor, intake, spec, gen, vectors, impact,
 run, conform, report, selftest, and the lanes registered in repsynth/lanes/__init__.py."""
 from __future__ import annotations

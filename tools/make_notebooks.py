@@ -1,12 +1,12 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """Writes the build-demonstration notebooks (notebooks/0*.ipynb). Each notebook runs the same lane commands a laptop
 runs, in bash cells, so Colab and a local Jupyter give the same result. Usage: python3 tools/make_notebooks.py"""
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-N = "© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI."
+N = "Copyright © 1993-2026 Abhishek Choudhary. All rights reserved."
 
 SETUP = r"""%%bash
 # Source: the public repository once seeded; set REPO to the private channel (with a token) before that.
@@ -25,17 +25,33 @@ pip -q install pyyaml jsonschema hypothesis
 """
 
 
-def md(t): return {"cell_type": "markdown", "metadata": {}, "source": t}
-def code(t): return {"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": t}
+def md(t):
+    """A markdown cell holding the text t.
+
+    Traces: MRD REL-02 | Design: DES-REL-008
+    Tested by: tests/test_site.py::test_notebooks_parse
+    """
+    return {"cell_type": "markdown", "metadata": {}, "source": t}
+def code(t):
+    """A code cell holding the command t, never executed here (outputs empty).
+
+    Traces: MRD REL-02 | Design: DES-REL-009
+    Tested by: tests/test_site.py::test_notebooks_parse
+    """
+    return {"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": t}
 
 
 def nb(cells):
+    """Traces: MRD REL-01, REL-02, REL-03, REL-04 | Design: DES-REL-010
+    Tested by: none yet (phase 5 names one)"""
     return {"cells": cells, "metadata": {"kernelspec": {"name": "python3", "display_name": "Python 3"},
                                          "language_info": {"name": "python"}, "colab": {"provenance": []}},
             "nbformat": 4, "nbformat_minor": 5}
 
 
 def head(title, body):
+    """Traces: MRD REL-01, REL-02, REL-03, REL-04 | Design: DES-REL-011
+    Tested by: none yet (phase 5 names one)"""
     return md(f"<!-- {N} SPDX-License-Identifier: CC-BY-SA-4.0 -->\n# {title}\n\n{N}\n\n{body}")
 
 
@@ -65,9 +81,9 @@ BOOKS = {
         code("%%bash\ncd repsynth && python3 lanes/wmtools.py bwm gcc 2>&1 | tail -5"),
         code("%%bash\ncd repsynth && python3 lanes/wmtools.py bwm newlib 2>&1 | tail -5 && python3 lanes/wmtools.py bwm monitor 2>&1 | tail -5"),
         md("## Compile and run a program"),
-        code("%%bash\ncd repsynth && P=.cache/wmtools/bwm-prefix/bin\ncat > /tmp/hello.c <<'EOF'\n#include <stdio.h>\nint main (void) { int s = 0; for (int i = 1; i <= 10; i++) s += i; printf (\"bwm says %d\\n\", s); return 0; }\nEOF\n"
-             "$P/bwm-elf-gcc -O2 -o /tmp/hello.elf /tmp/hello.c && $P/bwm-elf-objdump -d /tmp/hello.elf | head -30"),
-        code("%%bash\ncd repsynth && timeout 60 .cache/isb/qemu-build/qemu-system-bwm -M bwm-board -nographic -bios none -kernel /tmp/hello.elf || true"),
+        code("%%bash\ncd repsynth && P=.cache/wmtools/bwm-prefix/bin && T=.cache/tmp/nb && mkdir -p $T\ncat > $T/hello.c <<'EOF'\n#include <stdio.h>\nint main (void) { int s = 0; for (int i = 1; i <= 10; i++) s += i; printf (\"bwm says %d\\n\", s); return 0; }\nEOF\n"
+             "$P/bwm-elf-gcc -O2 -o $T/hello.elf $T/hello.c && $P/bwm-elf-objdump -d $T/hello.elf | head -30"),
+        code("%%bash\ncd repsynth && timeout 60 .cache/isb/qemu-build/qemu-system-bwm -M bwm-board -nographic -bios none -kernel .cache/tmp/nb/hello.elf || true"),
     ]),
     "03_linux_first_login.ipynb": nb([
         head("First login on a new processor",
@@ -93,6 +109,31 @@ BOOKS = {
         code("%%bash\ncd repsynth && pip -q install ruff && python3 tools/static_check.py && head -20 reports/static_analysis.md"),
     ]),
 }
+
+
+# ---------------------------------------------------------------- design elements of phases 3 and 4 (docs/build/02_DESIGN.md)
+def notebook_05_selfhost_apt():
+    """→ notebooks/05_self_hosting_and_apt.ipynb: the commands of D.5, E.7 and E.8, folded behind explanations
+
+    Errors and invariants: the same commands as the laptop (REL-02)
+    Why a function of its own: one function per notebook
+    Traces: MRD REL-02, D17 | Design: DES-REL-102
+    Tested by: tests/test_site.py::test_notebooks_parse
+    """
+    return [install_cell(), code(f"%%bash\nset -euo pipefail\ncd repsynth && python3 lanes/wmlinux.py {m} --step all && python3 lanes/wmselfhost.py {m} && python3 lanes/wmrootfs.py {m} && echo gcc hello.c")]
+
+
+def notebook_06_any_width():
+    """→ notebooks/06_any_width_on_any_host.ipynb: the commands of C.2, C.3 and C.6 for wm128, wm32l7 and twm41
+
+    Errors and invariants: every cell runs the same command as the laptop steps (REL-02); the notebook parses as JSON
+    Why a function of its own: one function per notebook
+    Traces: MRD REL-02, D18 | Design: DES-REL-103
+    Tested by: none named in the design
+    """
+    raise NotImplementedError("DES-REL-103: phase 4 stub")
+
+
 
 if __name__ == "__main__":
     for name, book in BOOKS.items():

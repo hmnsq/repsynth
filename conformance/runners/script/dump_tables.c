@@ -1,5 +1,5 @@
-/* © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
- * SPDX-License-Identifier: GPL-2.0-or-later
+/* Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+ * SPDX-License-Identifier: GPL-3.0-only
  *
  * Dumps APCISR's tables as the C compiler sees them, so that a generated apcisr.h and cisr2asc.h can be
  * compared with APCISR's own without parsing C by hand (P6.3 gate). Compiled once against APCISR's

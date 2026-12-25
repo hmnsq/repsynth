@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """P4.13 binary performance baseline (NUM-06, D14, T-28).
 
 Builds the Embench-IoT 1.0 kernels and the CMS-03 continuous models (exponential
@@ -28,7 +28,7 @@ from pathlib import Path
 from repsynth.records import ROOT, sha256_file, utc_now, write_record, write_status
 
 GENERATOR = "repsynth.lanes.baseline 0.3.0"
-NOTICE = "© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC0-1.0"
+NOTICE = "Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0"
 CACHE = ROOT / ".cache"
 EMBENCH = CACHE / "embench-iot"
 SUPPORT = ROOT / "lanes" / "toolchain" / "baseline"
@@ -214,7 +214,7 @@ def write_tables(table: dict, versions: dict) -> list[Path]:
     by = {}
     for r in table["rows"]:
         by.setdefault(r["workload"], {})[r["profile"]] = r
-    md = ["<!-- " + NOTICE.replace("CC0-1.0", "CC-BY-SA-4.0") + " -->", "",
+    md = ["<!-- " + NOTICE.replace("CC-BY-SA-4.0", "CC-BY-SA-4.0") + " -->", "",
           "# Binary performance baseline (P4.13, D14)", "",
           "Dynamic instruction counts in QEMU user mode, counted by the pinned tree's own plugin "
           "(tests/tcg/plugins/insn.c, inline). These are emulator counts, never hardware speed. "

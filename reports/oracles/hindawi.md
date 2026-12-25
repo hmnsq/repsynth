@@ -1,8 +1,8 @@
-<!-- © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<!-- Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0 -->
 
 # Oracle run: hindawi
 
-© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
+Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
 
 Repository hindawiai/hindawi2026.10 at commit b53530f624a0dd3065f9370ff439223a43d49994 (tree 0a1dd02d62d07b96eb87b294f21409d1d7730e64), exported with git archive and run in .cache/oracles/hindawi/work/. Driver: README.md 'Start here'; VERIFY.md steps 1 to 3; scripts/build.sh; scripts/fetch.sh.
 
@@ -42,9 +42,9 @@ build: soochee   ok
 build: wyaaka    ok
 build: shabda    ok
 == the commands
-  /home/user/build/repsynth/.cache/oracles/hindawi/prefix/bin/hindawi -> /home/user/build/repsynth/.cache/oracles/hindawi/work/bin/hindawi
-  /home/user/build/repsynth/.cache/oracles/hindawi/prefix/bin/hindawicc -> /home/user/build/repsynth/.cache/oracles/hindawi/work/lang/hindawi/hindawicc
-  /home/user/build/repsynth/.cache/oracles/hindawi/prefix/share/man/man1/hindawi.1
+  <REPO_ROOT>/.cache/oracles/hindawi/prefix/bin/hindawi -> <REPO_ROOT>/.cache/oracles/hindawi/work/bin/hindawi
+  <REPO_ROOT>/.cache/oracles/hindawi/prefix/bin/hindawicc -> <REPO_ROOT>/.cache/oracles/hindawi/work/lang/hindawi/hindawicc
+  <REPO_ROOT>/.cache/oracles/hindawi/prefix/share/man/man1/hindawi.1
 == proof: a GATE program compiled from Urdu and from Telugu, run, and compared with English
 hindawi 2026.10.4
   ok    python3      
@@ -61,7 +61,7 @@ hindawi 2026.10.4
 doctor: ready
   urdu: quick_sort.c compiles from urdu and prints: 1 3 8 14 29 40 55 72 
   telugu: quick_sort.c compiles from telugu and prints: 1 3 8 14 29 40 55 72 
-install.sh: add /home/user/build/repsynth/.cache/oracles/hindawi/prefix/bin to PATH, for example: echo 'export PATH="/home/user/build/repsynth/.cache/oracles/hindawi/prefix/bin:$PATH"' >> ~/.bashrc
+install.sh: add <REPO_ROOT>/.cache/oracles/hindawi/prefix/bin to PATH, for example: echo 'export PATH="<REPO_ROOT>/.cache/oracles/hindawi/prefix/bin:$PATH"' >> ~/.bashrc
 install.sh: installed. Start with: hindawi --help, man hindawi, and docs/hindawi/MANUAL.md
 ```
 
@@ -188,9 +188,9 @@ test_full_corpus_run_is_repeatable_and_keeps_all_records (test_observed_form_boo
 Ran 26 tests in 2.616s
 
 OK (skipped=1)
-+ /usr/local/bin/python3 /home/user/build/repsynth/.cache/oracles/hindawi/work/tests/check_standards_register.py
-+ /usr/local/bin/python3 /home/user/build/repsynth/.cache/oracles/hindawi/work/tests/fundamental.py
-+ /usr/local/bin/python3 /home/user/build/repsynth/.cache/oracles/hindawi/work/tests/check_notebooks.py
++ /usr/local/bin/python3 <REPO_ROOT>/.cache/oracles/hindawi/work/tests/check_standards_register.py
++ /usr/local/bin/python3 <REPO_ROOT>/.cache/oracles/hindawi/work/tests/fundamental.py
++ /usr/local/bin/python3 <REPO_ROOT>/.cache/oracles/hindawi/work/tests/check_notebooks.py
 ```
 
 ## chintamani_others
@@ -201,14 +201,14 @@ Standard output, last lines:
 
 ```
 == fasm
-make: Entering directory '/home/user/build/repsynth/.cache/oracles/hindawi/work/.build/chintamani/Hindawi/others/fasm'
+make: Entering directory '<REPO_ROOT>/.cache/oracles/hindawi/work/.build/chintamani/Hindawi/others/fasm'
 make: Nothing to be done for 'all'.
-make: Leaving directory '/home/user/build/repsynth/.cache/oracles/hindawi/work/.build/chintamani/Hindawi/others/fasm'
+make: Leaving directory '<REPO_ROOT>/.cache/oracles/hindawi/work/.build/chintamani/Hindawi/others/fasm'
 == qb2c
-make: Entering directory '/home/user/build/repsynth/.cache/oracles/hindawi/work/.build/chintamani/Hindawi/others/qb2c'
+make: Entering directory '<REPO_ROOT>/.cache/oracles/hindawi/work/.build/chintamani/Hindawi/others/qb2c'
 gcc -std=gnu89 -c -ansi -w -O2 x11int.c rotated.c gifencode.c gifdecode.c pickpalette.c
 ar -cr libqbX11.a x11int.o rotated.o gifencode.o gifdecode.o pickpalette.o
-make: Leaving directory '/home/user/build/repsynth/.cache/oracles/hindawi/work/.build/chintamani/Hindawi/others/qb2c'
+make: Leaving directory '<REPO_ROOT>/.cache/oracles/hindawi/work/.build/chintamani/Hindawi/others/qb2c'
 ```
 
 Standard error, last lines:

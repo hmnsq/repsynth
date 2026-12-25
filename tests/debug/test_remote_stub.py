@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """WP-B2 acceptance (stand-in): the Hindawi layer works through GDB's remote protocol, the protocol OpenOCD serves for
 JTAG targets. A RISC-V program with Hindawi compile-level names runs under QEMU's GDB stub; gdb-multiarch attaches
 remotely and hbt and hlocals show both name forms. The OpenOCD configuration itself needs a JTAG target (WP-D2)."""

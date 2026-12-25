@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """Load and validate a text_encoding specification (WP-A1).
 
 The result is a Table: char -> code and code -> char, both total over the listed characters and one-to-one. A mapping
@@ -18,11 +18,15 @@ import yaml
 
 
 class EncodingError(ValueError):
+    """Traces: MRD INT-19, TXT-01, TXT-02, TXT-03 | Design: DES-TXT-001
+    Tested by: none yet (phase 5 names one)"""
     pass
 
 
 @dataclass
 class Table:
+    """Traces: MRD INT-19, TXT-01, TXT-02, TXT-03 | Design: DES-TXT-002
+    Tested by: none yet (phase 5 names one)"""
     id: str
     version: str
     charset_name: str
@@ -34,6 +38,8 @@ class Table:
     substitute: int | None = None
 
     def encode(self, text: str) -> bytes:
+        """Traces: MRD INT-19, TXT-01, TXT-02, TXT-03 | Design: DES-TXT-003
+        Tested by: tests/ai/test_tokenizer_harness.py::test_roundtrip_and_reload, tests/isb/test_dynlink.py::test_backend_hooks_in_elf64_only, tests/isb/test_wmcore.py::test_decode_table_equals_reference"""
         if self.width > 8:
             raise EncodingError("encode() covers 7- and 8-bit encodings; 16-bit tables are generated, not byte-encoded here")
         out = bytearray()
@@ -48,6 +54,8 @@ class Table:
         return bytes(out)
 
     def decode(self, data: bytes) -> str:
+        """Traces: MRD INT-19, TXT-01, TXT-02, TXT-03 | Design: DES-TXT-004
+        Tested by: tests/ai/test_tokenizer_harness.py::test_roundtrip_and_reload, tests/isb/test_wmcore.py::test_decode_table_equals_reference, tests/test_site.py::test_site_works_from_disk"""
         try:
             return "".join(self.to_char[b] for b in data)
         except KeyError as e:
@@ -55,6 +63,8 @@ class Table:
 
 
 def _num(text: str) -> int:
+    """Traces: MRD INT-19, TXT-01, TXT-02, TXT-03 | Design: DES-TXT-005
+    Tested by: none yet (phase 5 names one)"""
     t = text.strip()
     if t.upper().startswith("U+"):
         return int(t[2:], 16)
@@ -65,6 +75,8 @@ BASES = {"identity_ascii": range(0x00, 0x80), "identity_latin1": range(0x00, 0x1
 
 
 def load(spec_path: str | Path) -> Table:
+    """Traces: MRD INT-19, TXT-01, TXT-02, TXT-03 | Design: DES-TXT-006
+    Tested by: tests/ai/test_tokenizer_harness.py::test_roundtrip_and_reload, tests/debug/test_openocd_names.py::test_tcl_text, tests/isb/test_priv.py::test_base_family_unchanged"""
     spec_path = Path(spec_path)
     spec = yaml.safe_load(spec_path.read_text(encoding="utf-8"))
     ident, enc = spec["identity"], spec["encoding"]

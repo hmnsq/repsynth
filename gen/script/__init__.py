@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """Script lane generators (component H9; MRD 10.11, SCR-01 to SCR-06).
 
 refs      locates and hashes the pinned script references (P6.2)
@@ -10,4 +10,4 @@ derive    candidate grid tables for scripts outside the author's canon (GEN-05, 
 build     derived APCISR builds per script, native (APCISR's Makefile) and WebAssembly (wasi-libc)
 """
 GENERATOR_VERSION = "repsynth.gen.script 0.3.0"
-NOTICE = "© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI."
+NOTICE = "Copyright © 1993-2026 Abhishek Choudhary. All rights reserved."

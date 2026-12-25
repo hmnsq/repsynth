@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """Candidate grid tables for scripts outside the author's canon (SCR-02, GEN-05; packets P6.3 and P6.5).
 
 What is derived, and from what (nothing else is assumed; anything not derivable is written as
@@ -240,7 +240,7 @@ def derive(script: str, ucd, *, items: list[str], locale: str | None, chintamani
     entries = [entries[i] for i in order]
     title = f"Candidate 9-grid table for {long or script} ({script})" + (f", CLDR locale {locale}" if locale else "")
     return {
-        "_notice": "© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC0-1.0",
+        "_notice": "Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0",
         "identity": {"id": f"grid_{script.lower()}_candidate", "version": "0.3.0", "family": "script_structure",
                      "title": title,
                      "equality": "Two tables are equal when their entries (input bytes, purna, nine cells) and glyph tables are equal, in order.",

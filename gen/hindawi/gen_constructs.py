@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """Construct list of new mnemonics for Hindawi (ISA-11, GOV-17, P4.9).
 
 The form is the one Hindawi's construct tables take (hindawiai/hindawi2026.10,
@@ -21,7 +21,7 @@ def render_spec(ctx: dict, root=None) -> dict:
     meaning = {o["name"]: o["meaning"] for _, o in ctx["ops"]}
     tokens = [e["mnemonic"] for e in ctx["entries"]]
     doc = {
-        "_notice": "© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC0-1.0",
+        "_notice": "Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0",
         "_generator": GENERATOR,
         "_source": {"spec": sid, "version": ctx["version"], "slice_sha256": ctx["slice_sha256"],
                     "active_encoding": ctx["encoding"], "extension": ext},

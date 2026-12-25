@@ -1,4 +1,4 @@
-/* © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
+/* Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * Observation driver for APCISR (P6.4). It calls APCISR's own entry point acii2cisr(aci, cpos)

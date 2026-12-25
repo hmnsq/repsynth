@@ -1,0 +1,27 @@
+_notice: 'Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0'
+# The first declared device (design DES-DEV-201; architecture AD-22; stack/schemas/device.schema.json): the 16550
+# compatible UART that every word machine has at the family's memory map (word_machine_family.yaml, memory_map.uart:
+# "register shift 0, byte access"). This file states what the family's prose stated, so that the board map, the QEMU
+# target, the Linux port and AyeDrive's device table derive it. Its base address and interrupt line are the board's
+# (wm_priv.yaml), never this file's.
+#
+# FILL-IN (contract J1 item 3): make priv.board_map read this file for the uart region's size (8 registers at shift 0
+# = 8 bytes, which is the 8 it holds today), then declare the finisher, the CLINT, the PIC and the virtio slots the
+# same way. bwm's and twm's generated outputs must not change by one byte; the identity check says so.
+device: uart16550
+version: "1"
+model: serial-mm (16550 compatible UART of the pinned QEMU)
+primitives: [state_cell, ring_queue]
+register_shift: 0
+registers:
+  - {name: RBR_THR_DLL, offset: 0, bits: 8, access: rw, primitive: ring_queue, meaning: "receive buffer (read), transmit holding (write); divisor low when DLAB"}
+  - {name: IER_DLM, offset: 1, bits: 8, access: rw, primitive: state_cell, meaning: "interrupt enable; divisor high when DLAB"}
+  - {name: IIR_FCR, offset: 2, bits: 8, access: rw, primitive: state_cell, meaning: "interrupt identification (read), FIFO control (write)"}
+  - {name: LCR, offset: 3, bits: 8, access: rw, primitive: state_cell, reset: 0, meaning: "line control; bit 7 is DLAB"}
+  - {name: MCR, offset: 4, bits: 8, access: rw, primitive: state_cell, reset: 0, meaning: "modem control"}
+  - {name: LSR, offset: 5, bits: 8, access: ro, primitive: state_cell, reset: 0x60, meaning: "line status; bit 5 transmit holding empty, bit 6 transmitter empty"}
+  - {name: MSR, offset: 6, bits: 8, access: ro, primitive: state_cell, meaning: "modem status"}
+  - {name: SCR, offset: 7, bits: 8, access: rw, primitive: state_cell, reset: 0, meaning: "scratch"}
+size: 8
+interrupts:
+  - {name: irq, level: true, meaning: "receive data available, transmit holding empty, line status, per IER"}

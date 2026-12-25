@@ -1,0 +1,92 @@
+_notice: "Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0"
+identity:
+  id: positional
+  version: 0.1.0
+  family: numeric
+  title: Positional integers of any radix, alphabet and interpretation, on any binary host (REP-01, REP-02, D18; Q-016 point 9)
+  equality: Two words are equal when their values are equal; a valid word in canonical form has exactly one pattern per value.
+  canonical_form: Each stored unit holds the residue modulo r of its digit (or of its group, packed:k); padding bits are zero.
+domain:
+  description: >-
+    For radix r >= 2, n digits and the alphabet [lo, lo + r - 1] containing 0: the integers V = sum d_i r^i
+    (positional), or the radix-complement range [-(r^n div 2), (r^n - 1) div 2] (complement), or [0, r^n - 1]
+    (unsigned), or [-(r^n - 1), r^n - 1] with a stored sign (sign_magnitude); plus words holding an invalid code.
+  finite: true
+  enumerator: Every digit vector over the alphabet; exhaustive checks enumerate words of at most 250 values.
+  widths: []
+structure:
+  digits: Digit i has weight r^i, i from 0 (least significant) to n - 1.
+  parameters: [radix, digits, alphabet, interpretation, storage_encoding, sign_codes]
+  definition: gen/isb/representation.py (class Representation), executable; this file states it in words.
+encoding:
+  active: residue
+  encodings:
+    residue:
+      description: Each digit as its residue modulo r in b = ceil(log2 r) bits, digit i at bits b i to b i + b - 1. At r = 2 this is two's complement; at r = 3 with the balanced alphabet it is the pair encoding of balanced_ternary, bit for bit.
+      invalid_codes: "r to 2^b - 1"
+    packed:
+      description: "packed:k, k digits per group, the group's residues as one base-r integer in ceil(log2 r^k) bits (five trits in a byte, AD-07)."
+      invalid_codes: "r^k to 2^b - 1"
+    sign_trailing:
+      description: sign_magnitude only. A sign unit of b bits below the digits, holding one of two declared codes (packed_decimal's trailing sign).
+  host_placement: >-
+    gen/isb/wordlib.py. A unit narrower than a limb (b <= L): floor(L / b) units per limb, none straddling. A unit wider
+    than a limb (b > L): ceil(b / L) limbs per unit, low part first. Padding bits are zero.
+  invalid_word: Every operation that receives an operand holding an invalid code returns false and the word of 0.
+decoding:
+  rule: The value is the sum of digit_i times r^i, then the interpretation (complement subtracts r^n above the range; sign_magnitude applies the sign).
+  error_behaviour: An invalid code, a set padding bit or a sign code outside the two declared has no value.
+semantics:
+  statement: >-
+    Arithmetic is integer arithmetic on the represented values. positional, complement and unsigned wrap modulo r^n
+    into the range (the unique value of the range congruent to the true result); sign_magnitude keeps the low n
+    digits of the magnitude with the sign of the true result (NUM-01's truncation). Conversion from a host
+    two's complement integer wraps the same way.
+  reference_sources:
+    - gen/isb/wordlib.py
+  oracle: The digit-serial oracle repsynth/oracles_num/positional.py, which never forms the value to compute (NUM-04).
+operations:
+  - {name: neg, arity: 1, meaning: "-a, by the overflow policy", reference: {symbol_pattern: "pw_neg{width}"}, candidate: true}
+  - {name: add, arity: 2, meaning: "a + b, by the overflow policy", reference: {symbol_pattern: "pw_add{width}"}, candidate: true}
+  - {name: sub, arity: 2, meaning: "a - b, by the overflow policy", reference: {symbol_pattern: "pw_sub{width}"}, candidate: true}
+  - {name: mul, arity: 2, meaning: "a * b, by the overflow policy", reference: {symbol_pattern: "pw_mul{width}"}, candidate: true}
+  - {name: cmp, arity: 2, meaning: "-1, 0 or +1 by comparing values", reference: {symbol_pattern: "pw_cmp{width}"}, candidate: true}
+  - {name: shl, arity: 2, meaning: "a times r^k by the overflow policy; k >= n gives 0", reference: {symbol_pattern: "pw_shl{width}"}, candidate: true}
+  - {name: shr, arity: 2, meaning: "drop the low k digits: the value of the remaining digits (balanced: to nearest; complement and unsigned: floor; sign_magnitude: the magnitude truncated); k >= n gives 0", reference: {symbol_pattern: "pw_shr{width}"}, candidate: true}
+  - {name: from_int, arity: 1, meaning: "a host two's complement integer, by the overflow policy", reference: {symbol_pattern: "pw_from_int{width}"}, candidate: true}
+  - {name: to_int, arity: 1, meaning: "the value modulo 2^64 as a host two's complement integer", reference: {symbol_pattern: "pw_to_int{width}"}, candidate: true}
+composition:
+  words: A word wider than any host word is carried on limbs (host_placement); its digits may themselves be wider than a limb.
+transformations:
+  - {name: to_twos_complement, to: binary_integer, preserves: "value modulo 2^64"}
+  - {name: from_twos_complement, to: binary_integer, preserves: "value by the overflow policy"}
+constraints:
+  - {name: zero_word, statement: "The alphabet contains 0, so the all-zero digit vector is the value 0"}
+  - {name: valid, statement: "Every unit below r^k, every padding bit zero, the sign unit one of its two codes"}
+substrate:
+  logical: other
+  register_widths: []
+interfaces:
+  imports: []
+  exports: [binary_integer conversions]
+verification:
+  properties:
+    - {name: round_trip, method: "decode(encode(v)) = v for every v of the range; exhaustive for words of at most 250 values"}
+    - {name: homomorphism, method: "every operation equals the digit-serial oracle; the generated C equals representation.py on the limbs"}
+    - {name: carried, method: "the residue rule equals the pair encoding, two's complement and packed decimal against their own oracles"}
+generation:
+  software: {targets: [native]}
+  word_library: {generator: gen/isb/wordlib.py, output: "spec/ref/machine_<instance>/wm_word.{h,c}"}
+evolution:
+  changes:
+    - {version: 0.1.0, class: initial, summary: "Any radix, alphabet, interpretation and storage; the carried encodings are its cases"}
+  ordering: Operations are addressed by index in stable paths; a new operation is appended.
+  retirement: An interpretation or storage is retired only by a breaking version.
+provenance:
+  oracle:
+    value: repsynth/oracles_num/positional.py
+    evidence: derived
+    source: gen/isb/representation.py
+  extraction: Written from REP-01, REP-02, D18 and Q-016 point 9; checked against the digit-serial oracle repsynth/oracles_num/positional.py and carried encodings.
+  evidence_state: decided
+  decided_by: Q-016 point 9 (any radix, alphabet, interpretation and storage on any binary host)

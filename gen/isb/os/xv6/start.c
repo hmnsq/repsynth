@@ -1,7 +1,9 @@
-/* © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
+/* Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
  * SPDX-License-Identifier: MIT
  * G4: start() for a word machine with M and U modes only (RC2 draft). xv6-riscv's start.c drops from M to S mode;
  * here the kernel stays in M mode: set the trap vector, enable the timer interrupt, arm the first tick, run main. */
+/* Traces: MRD WMS-04 | Design: DES-OS-XV6-010
+   Tested by: tests/isb/test_xv6_kernel_c.py */
 #include "types.h"
 #include "param.h"
 #include "memlayout.h"

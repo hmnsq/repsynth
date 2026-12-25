@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """RC6 paired tests (written, not run). Run: python3 -m unittest tests/debug/test_gdb_cpp.py -v
 1. split_identifiers skips keywords, numbers, strings and register names.
 2. A C++ program with a namespace, a template, a class and a struct whose names are Hindawi compile-level forms is

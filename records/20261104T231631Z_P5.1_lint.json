@@ -181,9 +181,9 @@
       }
     },
     "planted_defect_check": {
-      "ghdl_message": "/home/user/build/repsynth/.cache/hdl/lint-planted/bt_add16.vhd:94:14:error: can't match \"a\" with type STD_ULOGIC",
+      "ghdl_message": "<REPO_ROOT>/.cache/hdl/lint-planted/bt_add16.vhd:94:14:error: can't match \"a\" with type STD_ULOGIC",
       "ghdl_refused": true,
-      "verilator_message": "%Warning-WIDTHTRUNC: /home/user/build/repsynth/.cache/hdl/lint-planted/bt_add16.sv:75:16: Operator ASSIGNW expects 4 bits on the Assign RHS, but Assign RHS's VARREF 'a' generates 32 bits.",
+      "verilator_message": "%Warning-WIDTHTRUNC: <REPO_ROOT>/.cache/hdl/lint-planted/bt_add16.sv:75:16: Operator ASSIGNW expects 4 bits on the Assign RHS, but Assign RHS's VARREF 'a' generates 32 bits.",
       "verilator_refused": true
     }
   },

@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """Completion reports (MRD section 13) for the spine's packets, composed from the packet's row in the
 Build Plan, its status file and its run records, plus the implementer's notes in plan/notes/<packet>.yaml."""
 from __future__ import annotations
@@ -20,7 +20,7 @@ def compose(packet: str, root: Path = ROOT) -> str:
     notes_p = root / "plan" / "notes" / f"{packet}.yaml"
     notes = yaml.safe_load(notes_p.read_text(encoding="utf-8")) if notes_p.exists() else {}
     recs = sorted((root / "records").glob(f"*_{packet}_*.json"))
-    lines = [f"<!-- © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC-BY-SA-4.0 -->",
+    lines = [f"<!-- Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0 -->",
              f"# Completion report {packet}: {r['title']}", "",
              f"State: **{st['state']}**. {st.get('summary','')}", "",
              "## Intent, as written", "", f"Produces: {r['produces']}", "", f"Accepted when: {r['accepted_when']}", "",

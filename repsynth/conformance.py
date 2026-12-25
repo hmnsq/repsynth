@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """Conformance engine (H5): vector generation (P2.1) and the differential runner (P2.3).
 
 Runners: native C (dlopen), WebAssembly (Node.js), Python (cffi) and the independent oracle.

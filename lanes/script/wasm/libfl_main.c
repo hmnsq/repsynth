@@ -1,4 +1,4 @@
-/* © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
+/* Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * Build glue for the WebAssembly build of APCISR's acii2csr filter (P6.3). The native build links flex's

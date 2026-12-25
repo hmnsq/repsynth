@@ -3,11 +3,11 @@ name: spine-first-build
 description: The author's build process for large multi-component systems (repsynth and its companions). Use whenever a request says build, fill, complete or extend components. Spine first, design second, code with paired unrun tests third, checkpoint fourth, testing handed to other agents fifth.
 ---
 
-<!-- © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<!-- Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0 -->
 
 # Spine-first build
 
-© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
+Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
 
 Taught by Abhishek Choudhary on 8 November 2026, after a round in which components were built and tested one at a
 time with no written architecture. That habit wastes the author's allowance and disk on trial and error, hides the

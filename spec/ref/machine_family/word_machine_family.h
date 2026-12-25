@@ -1,5 +1,5 @@
-/* © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
- * SPDX-License-Identifier: GPL-3.0-or-later
+/* Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+ * SPDX-License-Identifier: GPL-3.0-only
  * Field access of the word machine family's fixed 32-bit encoding (spec/reps/machine/word_machine_family.yaml,
  * /encoding/encodings/fixed32). Restricted C11: pure, fixed-width types, no allocation, no input or output.
  * Used by the encoding round-trip property, independently of the Python encoder. */

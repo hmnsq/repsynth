@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """One cocotb test for every hardware unit (HDL-02, P5.3): it reads the shared vector file named by the
 environment and drives the unit on whichever simulator cocotb runs (Verilator, GHDL).
 

@@ -1,5 +1,5 @@
 {
-  "_notice": "\u00a9 1993\u20132026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC0-1.0",
+  "_notice": "\u00a9 1993\u20132026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC-BY-SA-4.0",
   "generator": "repsynth.lanes.tiera benefit 0.3.0",
   "metric": "dynamic instructions per operation, QEMU insn plugin, (count at K passes - count at 0 passes) / (K x cases); emulator counts, never hardware speed",
   "threshold": "promote when base/extension >= 2.0 on RV64 and RV32 (working value, ISA-03); hardware resources join the rule from M5",

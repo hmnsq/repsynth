@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """Recording accessor (DEP-01, P3.1): generators read specifications only through it; a read outside
 the generator's declaration fails, naming the path."""
 from __future__ import annotations

@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """The four changes of DEP-05 (demonstrator D2), applied to the working tree and always restored.
 
 (a) one AyeHandSum encoding rule: needs the AyeHandSum specification (P1.7);

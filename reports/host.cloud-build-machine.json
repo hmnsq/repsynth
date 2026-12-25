@@ -1,5 +1,5 @@
 {
-  "_notice": "© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC0-1.0",
+  "_notice": "Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0",
   "generator": "repsynth.lanes.intake 0.3.0",
   "machine_role": "cloud-build-machine",
   "label": "Measured on the cloud build machine used for this iteration. It is NOT the reference unit.",
@@ -19,7 +19,7 @@
     "machine": "x86_64"
   },
   "disk": {
-    "path": "/home/user/build/repsynth",
+    "path": "<REPO_ROOT>",
     "total_bytes": 270553174016,
     "used_bytes": 12728778752,
     "free_bytes": 28554756096,

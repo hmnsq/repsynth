@@ -23,7 +23,7 @@
       "exit_code": 0,
       "tail": "VALID spec/reps/machine/word_machine_family.yaml\nVALID spec/reps/machine/bwm.yaml\nVALID spec/reps/machine/twm.yaml\n"
     },
-    "conformance/runners/isb/properties.py --json /home/user/build/repsynth/reports/isb/properties.json": {
+    "conformance/runners/isb/properties.py --json <REPO_ROOT>/reports/isb/properties.json": {
       "exit_code": 0,
       "tail": "bwm instance_derivation: PASS {\"detail\": \"equal spec/reps/machine/bwm.yaml\"}\nbwm encoding_round_trip: PASS {\"cases\": 48160, \"random_legal_words\": 37513, \"failures\": []}\nbwm homomorphism: PASS {\"cases\": 97878, \"failures\": []}\ntwm instance_derivation: PASS {\"detail\": \"equal spec/reps/machine/twm.yaml\"}\ntwm encoding_round_trip: PASS {\"cases\": 48672, \"random_legal_words\": 37513, \"failures\": []}\ntwm homomorphism: PASS {\"cases\": 107460, \"failures\": []}\nALL PROPERTIES HOLD\n"
     },

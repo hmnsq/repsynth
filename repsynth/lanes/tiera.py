@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """Tier A lane driver (milestone M4): allocation ledger, generators, patched QEMU, tests.
 
   python3 -m repsynth.lanes.tiera <step> [options]
@@ -288,8 +288,8 @@ def bench_source(sid: str, ext: str, op: dict, mode: str, ref_prefix: str, digit
     else:
         call = f"(unsigned long){ref_prefix}_{name}{digits}(A[i], B[i])"
         inc = f"#include <stdint.h>\nuint64_t {ref_prefix}_{name}{digits}(uint64_t a, uint64_t b);\n"
-    return f"""/* © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
- * SPDX-License-Identifier: GPL-3.0-or-later
+    return f"""/* Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+ * SPDX-License-Identifier: GPL-3.0-only
  * P4.4 measurement harness ({mode}): {sid}.{name} over the operands of a vector file, K passes. */
 #include "repsynth_platform.h"
 {inc}
@@ -428,7 +428,7 @@ def step_benefit(args) -> int:
         p["promoted"] = p["measured"] and all(v is not None and v >= PROMOTION_THRESHOLD for v in p["ratios"].values())
     out = ROOT / "reports" / "promotion"
     out.mkdir(parents=True, exist_ok=True)
-    doc = {"_notice": "© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC0-1.0",
+    doc = {"_notice": "Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0",
            "generator": "repsynth.lanes.tiera benefit 0.3.0",
            "metric": "dynamic instructions per operation, QEMU insn plugin, (count at K passes - count at 0 passes) / "
                      "(K x cases); emulator counts, never hardware speed",
@@ -436,7 +436,7 @@ def step_benefit(args) -> int:
                         "hardware resources join the rule from M5",
            "K": BENCH_K, "rows": rows, "promotion": promo}
     (out / "promotion.json").write_text(json.dumps(doc, indent=2) + "\n")
-    md = ["<!-- © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC-BY-SA-4.0 -->", "",
+    md = ["<!-- Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0 -->", "",
           "# Tier A benefit and promotion (P4.4)", "",
           "Dynamic instructions per operation in QEMU user mode (patched v10.2.4, insn plugin). Emulator counts, "
           "not hardware speed. The binary column is the binary_integer reference function on the base ISA "
@@ -546,8 +546,8 @@ def step_mutate(args) -> int:
     ok = ok0 and planted == caught and planted == 6
     rep = ROOT / "reports" / "mutation" / "tiera.json"
     rep.parent.mkdir(parents=True, exist_ok=True)
-    rep.write_text(json.dumps({"_notice": "© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. "
-                                          "SPDX-License-Identifier: CC0-1.0",
+    rep.write_text(json.dumps({"_notice": "Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. "
+                                          "SPDX-License-Identifier: CC-BY-SA-4.0",
                                "lane": "Tier A (P4.12, T-21)", "planted": planted, "caught": caught,
                                "results": results}, indent=2) + "\n")
     rec = write_record("P4.12", "mutate", "python3 -m repsynth.lanes.tiera mutate", 0 if ok else 1, started_utc=started,

@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """The Hindawi path (P4.9; ISA-11, GOV-17).
 
 Usage: python3 -m repsynth hindawi [--lang hindi] [--profile rv64]
@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -67,7 +68,7 @@ def _env(home: Path) -> dict:
 def _issue(sid: str, step: dict, what: str) -> Path:
     ISSUES.mkdir(parents=True, exist_ok=True)
     p = ISSUES / f"hindawi_{sid}.md"
-    p.write_text(f"""<!-- © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC-BY-SA-4.0 -->
+    p.write_text(f"""<!-- Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0 -->
 # Issue text for hindawiai/hindawi2026.10: {what}
 
 Found while compiling a program that uses new instructions ({sid}) through Hindawi's front end (repsynth P4.9).
@@ -137,7 +138,67 @@ def path_for(sid: str, ext: str, prop: str, lang: str, prof: str, home: Path, en
     row["ok"] = r.returncode == 0
     if not row["ok"]:
         row["failed_at"] = "vectors in QEMU"
+        step = {
+            "command": " ".join(map(str, cmd)),
+            "exit_code": r.returncode,
+            "stdout": r.stdout or "",
+            "stderr": r.stderr or "",
+        }
+        row["issue"] = str(_issue(sid, step, "the vector test program fails in QEMU").relative_to(ROOT))
     return row
+
+
+def _prerequisite_blockers(root: Path = ROOT) -> list[str]:
+    """P4.9 depends on both the P4.3 toolchain and the P0.3 oracle run being accepted."""
+    blockers = []
+    for packet in ("P4.3", "P0.3"):
+        path = root / "reports" / "status" / f"{packet}.json"
+        try:
+            state = json.loads(path.read_text(encoding="utf-8")).get("state")
+        except (OSError, json.JSONDecodeError):
+            state = None
+        if state != "done":
+            blockers.append(f"{packet} is {state or 'missing'}; required state is done")
+    return blockers
+
+
+def _has_issue_evidence(issue: str, root: Path) -> bool:
+    """Require a non-empty command, numeric exit and both retained output sections."""
+    path = root / issue
+    try:
+        content = path.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        return False
+    command = re.search(r"Command \(run[^\n]*\):([\s\S]*?)\n\nExit code:", content)
+    exit_code = re.search(r"Exit code:\s*(-?\d+)\s*(?:\n|$)", content)
+    command_text = command.group(1).replace(chr(96), "").strip() if command else ""
+    return bool(command_text and exit_code and "Standard error (tail):" in content
+                and "Standard output (tail):" in content)
+
+
+def _accepted(rows: list[dict], state: dict, root: Path = ROOT) -> bool:
+    """Accept only a non-empty target set, unchanged oracle, and a result or complete retained issue per target."""
+    if not rows or state.get("before") != state.get("after"):
+        return False
+    for row in rows:
+        if row.get("ok"):
+            continue
+        issue = row.get("issue")
+        if not issue or not _has_issue_evidence(issue, root):
+            return False
+    return True
+
+
+def _record_setup_failure(started: str, error: Exception) -> int:
+    """Retain failures that prevent the Hindawi lane from reaching per-target execution."""
+    detail = {"type": type(error).__name__, "message": str(error)}
+    rec = write_record("P4.9", "hindawi", "python3 -m repsynth hindawi", 1,
+                       started_utc=started, results={"setup_error": detail}, state="failed",
+                       notes="P4.9 setup failed before the Hindawi path could be exercised.")
+    write_status("P4.9", "failed", [str(rec.relative_to(ROOT))],
+                 "P4.9 setup failed before per-target execution; see the retained run record.")
+    print(f"P4.9 setup failed: {detail['type']}: {detail['message']}", file=sys.stderr)
+    return 1
 
 
 def run(ctx) -> int:
@@ -147,11 +208,23 @@ def run(ctx) -> int:
     ap.add_argument("--profile", default="rv64", choices=["rv64", "rv32"])
     a = ap.parse_args(getattr(ctx, "argv", None) or [])
     t0 = utc_now()
-    if not CLONE.exists():
-        print("the hindawiai/hindawi2026.10 clone is absent: run repsynth intake clone")
-        return 2
-    home, state = _export()
-    env = _env(home)
+    blockers = _prerequisite_blockers()
+    if blockers:
+        rec = write_record("P4.9", "hindawi", "python3 -m repsynth hindawi", 1,
+                           started_utc=t0, results={"blocked_by": blockers}, state="wired_unproven",
+                           notes="P4.9 was not run because its declared prerequisites are not accepted.")
+        write_status("P4.9", "wired_unproven", [str(rec.relative_to(ROOT))],
+                     "Hindawi path not run; prerequisite packets must be done first.", blockers)
+        for blocker in blockers:
+            print(f"blocked: {blocker}")
+        return 1
+    try:
+        if not CLONE.exists():
+            raise FileNotFoundError("the hindawiai/hindawi2026.10 clone is absent: run repsynth intake clone")
+        home, state = _export()
+        env = _env(home)
+    except Exception as exc:
+        return _record_setup_failure(t0, exc)
     rows = []
     for sid in g.tier_a_specs():
         ext = g.extension(sid)
@@ -161,9 +234,8 @@ def run(ctx) -> int:
             rows.append({"sid": sid, "ok": False, "failed_at": f"{type(e).__name__}: {e}"[:400]})
     out = ROOT / "reports" / "hindawi_path.json"
     out.write_text(json.dumps({"clone": state, "language": a.lang, "rows": rows}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    ok_run = all(r.get("ok") for r in rows)
-    ok_issue = all(r.get("ok") or r.get("issue") for r in rows)
-    accepted = (ok_run or ok_issue) and state["before"] == state["after"]
+    ok_run = bool(rows) and all(r.get("ok") for r in rows)
+    accepted = _accepted(rows, state)
     rec = write_record("P4.9", "hindawi", "python3 -m repsynth hindawi", 0 if accepted else 1, started_utc=t0, outputs=[out], results=rows, state="done" if accepted else "failed")
     write_status("P4.9", "done" if accepted else "failed", [str(rec.relative_to(ROOT))],
                  ("The vector test programs, written in a Hindawi language and lowered by Hindawi's front end, pass their vectors in QEMU." if ok_run else

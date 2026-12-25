@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """RC8: turn tests/registry.yaml into one task file per verifier, in the Brigade protocol's form.
 
 load(path)                       the registry
@@ -37,7 +37,7 @@ def emit_tasks(plan: dict, out_dir: Path, artifact_sha: str, protocol: str) -> l
         slug = re.sub(r"[^a-z0-9]+", "-", who.lower()).strip("-")
         p = out_dir / slug / "verify-darkknight-round3.md"
         p.parent.mkdir(parents=True, exist_ok=True)
-        lines = ["<!-- © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC-BY-SA-4.0 -->",
+        lines = ["<!-- Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0 -->",
                  f"# verify-darkknight-round3: tests for {who}", "", f"Protocol: {protocol}", "Author: Darkknight (not a verifier of these)",
                  f"Artifact: ghonchu/darkknight, round-3 checkpoint ZIP SHA-256 {artifact_sha}", "Status: POSTED", "",
                  "| Test | Command | Requirements | Expected |", "|---|---|---|---|"]

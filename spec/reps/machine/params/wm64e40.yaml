@@ -1,0 +1,14 @@
+_notice: 'Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0'
+# What this file is: the parameters of the instance wm64e40, the only hand-written part of it (DES-WM-INST-101): the
+# 64-bit binary word machine with its instructions in the 40-bit encoding (AD-15, DES-ENC-201). Its data path is the
+# binary one; only the encoding differs, so every difference in its generated files comes from the encoding.
+id: wm64e40
+parameters:
+  numeric: binary_integer
+  radix: 2
+  digits: 64
+  storage_encoding: twos
+  address_bits: 64
+  limb_bits: 64
+  encoding: spec/reps/machine/encodings/fixed40.yaml   # C-ENCODING: a fixed width that is not 32 bits
+  title: "Binary word machine of 64 bits with 40-bit instruction words"

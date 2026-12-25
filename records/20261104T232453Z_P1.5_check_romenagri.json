@@ -25,9 +25,9 @@
     ],
     "planted_refused": true,
     "spec_check": {
-      "command": "/usr/local/bin/python3 -m repsynth spec check /home/user/build/repsynth/spec/reps/transliteration/romenagri_devanagari.yaml",
+      "command": "/usr/local/bin/python3 -m repsynth spec check <REPO_ROOT>/spec/reps/transliteration/romenagri_devanagari.yaml",
       "exit_code": 0,
-      "output": "VALID /home/user/build/repsynth/spec/reps/transliteration/romenagri_devanagari.yaml"
+      "output": "VALID <REPO_ROOT>/spec/reps/transliteration/romenagri_devanagari.yaml"
     }
   },
   "started_utc": "2026-11-04T23:24:52Z",

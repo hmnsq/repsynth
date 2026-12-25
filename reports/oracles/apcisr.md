@@ -1,8 +1,8 @@
-<!-- © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<!-- Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0 -->
 
 # Oracle run: apcisr
 
-© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
+Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
 
 Repository hindawiai/chintamani at commit cf614ff2dd8da9e23f2f98c49686640e2ec2e181 (tree c3f5dfa69d513c3f9afa0351a573731fcf41c3af), exported with git archive and run in .cache/oracles/apcisr/work/. Driver: APCISR/Makefile (targets all, libapcisr, filters); APCISR/test.aci.
 
@@ -20,12 +20,12 @@ Clones unchanged after the run: hindawiai/chintamani: True.
 Standard output, last lines:
 
 ```
-make: Entering directory '/home/user/build/repsynth/.cache/oracles/apcisr/work/APCISR'
+make: Entering directory '<REPO_ROOT>/.cache/oracles/apcisr/work/APCISR'
 gcc -Wall -Wno-unused -o acii2csr.o -c acii2csr.c
 ar -cru libapcisr.a acii2csr.o
 flex -8 -olexyy.c acii2csr.lex
 gcc -Wall -Wno-unused -o acii2csr lexyy.c -lfl -lapcisr -L ./
-make: Leaving directory '/home/user/build/repsynth/.cache/oracles/apcisr/work/APCISR'
+make: Leaving directory '<REPO_ROOT>/.cache/oracles/apcisr/work/APCISR'
 ```
 
 Standard error, last lines:

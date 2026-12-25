@@ -1,12 +1,11 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """customasm instruction definitions generated from each machine specification (P7.3, ISB-02).
 
   python3 gen/isb/gen_asm.py [--check] [NAME ...]
 
-Writes gen/isb/targets/<name>/<name>.cpu.asm (a #subruledef for registers, a #ruledef with one rule per
-instruction of the specification's encoding table, and the memory bank of the family's memory map) and
-gen/isb/targets/<name>/roundtrip.asm with its expected words roundtrip.expect (the encoding round trip).
+Writes gen/isb/targets/<name>/<name>.cpu.asm and the encoding round-trip sources.
+Instruction geometry and instruction bytes are taken from the generated codec definition.
 """
 from __future__ import annotations
 
@@ -14,47 +13,74 @@ import argparse
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import isa  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from gen.isb import codec, datamodel, isa  # noqa: E402
+
+
+COPYRIGHT_NOTICE = "Copyright © 1993-2026 Abhishek Choudhary. All rights reserved."
 
 
 def _field_expr(fmt: dict, f: str, var: str) -> str:
-    hi, lo, _ = isa.field_spec(fmt, f)
-    return f"{var}`{hi - lo + 1}"
+    field = fmt[f]
+    return f"{var}`{field['bits']}"
+
+
+def _require_supported(m: dict) -> None:
+    """Require the fixed instruction and data-word geometries this consumer emits."""
+    codec.require(m, "customasm instruction generator", "WI-ASM-01", insn_bits=(32, 40))
+    datamodel.require(
+        m,
+        "customasm instruction generator",
+        "WI-ASM-01",
+        word_bytes=(8,),
+        abis=(datamodel.DEFAULT_ABI,),
+    )
 
 
 def rules(m: dict) -> list[str]:
+    """Traces: MRD ISB-02, REP-02, ENC-01 | Design: DES-ENC-210
+    Tested by: tests/isb/test_gen_asm.py::test_assembler_uses_codec_geometry_and_bytes
+    """
+    code = m["code"]
+    if code["class"] != "fixed":
+        raise codec.EncodingError(f"{m['name']}: customasm rules require a fixed-width encoding")
     out = []
+    scale = code["branch_scale"]
     for ins in m["instructions"]:
-        fmt = m["formats"][ins["format"]]
-        op = f"{ins['opcode']}`6"
+        fmt = code["formats"][ins["format"]]
+        op = f"{ins['opcode']}`{fmt['op']['bits']}"
         name = ins["name"]
         f = ins["format"]
-        zero = lambda k: f"0`{fmt['zero'][0] - fmt['zero'][1] + 1}"  # noqa: E731
+        zero = lambda: f"0`{fmt['zero']['bits']}"  # noqa: E731
         if f == "R":
-            out.append(f"    {name} {{rd: reg}}, {{ra: reg}}, {{rb: reg}} => $le({op} @ rd @ ra @ rb @ {zero('zero')})")
+            out.append(f"    {name} {{rd: reg}}, {{ra: reg}}, {{rb: reg}} => $le({op} @ rd @ ra @ rb @ {zero()})")
         elif f == "U":
-            out.append(f"    {name} {{rd: reg}}, {{ra: reg}} => $le({op} @ rd @ ra @ {zero('zero')})")
+            out.append(f"    {name} {{rd: reg}}, {{ra: reg}} => $le({op} @ rd @ ra @ {zero()})")
         elif f == "I":
-            w = fmt["imm"][0] - fmt["imm"][1] + 1
-            if name == "jalr":
-                out.append(f"    {name} {{rd: reg}}, {{imm: s{w}}}({{ra: reg}}) => $le({op} @ rd @ ra @ imm`{w})")
-            else:
-                out.append(f"    {name} {{rd: reg}}, {{imm: s{w}}}({{ra: reg}}) => $le({op} @ rd @ ra @ imm`{w})")
+            w = fmt["imm"]["bits"]
+            out.append(f"    {name} {{rd: reg}}, {{imm: s{w}}}({{ra: reg}}) => $le({op} @ rd @ ra @ imm`{w})")
         elif f == "B":
-            w = fmt["imm"][0] - fmt["imm"][1] + 1
+            w = fmt["imm"]["bits"]
+            lo, hi = fmt["imm"]["min"], fmt["imm"]["max"]
+            bound = (f"off >= -(1 << {w - 1}) && off < (1 << {w - 1})"
+                     if lo == -(1 << (w - 1)) and hi == (1 << (w - 1)) - 1
+                     else f"off >= {lo} && off <= {hi}")
             out.append(f"    {name} {{ra: reg}}, {{rb: reg}}, {{target}} => {{\n"
-                       f"        $assert((target - $) % 4 == 0, \"branch target not aligned\")\n"
-                       f"        off = (target - $) / 4\n"
-                       f"        $assert(off >= -(1 << {w - 1}) && off < (1 << {w - 1}), \"branch out of range\")\n"
+                       f"        $assert((target - $) % {scale} == 0, \"branch target not aligned\")\n"
+                       f"        off = (target - $) / {scale}\n"
+                       f"        $assert({bound}, \"branch out of range\")\n"
                        f"        $le({op} @ ra @ rb @ off`{w})\n    }}")
         elif f == "J":
-            w = fmt["imm"][0] - fmt["imm"][1] + 1
+            w = fmt["imm"]["bits"]
             if name == "jal":
+                lo, hi = fmt["imm"]["min"], fmt["imm"]["max"]
+                bound = (f"off >= -(1 << {w - 1}) && off < (1 << {w - 1})"
+                         if lo == -(1 << (w - 1)) and hi == (1 << (w - 1)) - 1
+                         else f"off >= {lo} && off <= {hi}")
                 out.append(f"    {name} {{rd: reg}}, {{target}} => {{\n"
-                           f"        $assert((target - $) % 4 == 0, \"jump target not aligned\")\n"
-                           f"        off = (target - $) / 4\n"
-                           f"        $assert(off >= -(1 << {w - 1}) && off < (1 << {w - 1}), \"jump out of range\")\n"
+                           f"        $assert((target - $) % {scale} == 0, \"jump target not aligned\")\n"
+                           f"        off = (target - $) / {scale}\n"
+                           f"        $assert({bound}, \"jump out of range\")\n"
                            f"        $le({op} @ rd @ off`{w})\n    }}")
             else:
                 out.append(f"    {name} {{rd: reg}}, {{imm: s{w}}} => $le({op} @ rd @ imm`{w})")
@@ -64,18 +90,32 @@ def rules(m: dict) -> list[str]:
 
 
 def render(name: str, root: Path = isa.ROOT) -> dict:
+    """Traces: MRD ISB-02, REP-02, ENC-01 | Design: DES-ENC-210
+    Tested by: tests/isb/test_gen_asm_instances.py::test_supported_instances_round_trip_from_their_definitions
+    """
     m = isa.derive(name, root)
+    _require_supported(m)
+    code = m["code"]
+    if code["class"] != "fixed":
+        raise codec.EncodingError(f"{name}: customasm round-trip requires a fixed-width encoding")
     ram = m["memory_map"]["ram"]
-    head = (f"; {isa.NOTICE}\n; SPDX-License-Identifier: GPL-3.0-or-later\n"
-            f"; customasm instruction definition of {name}, generated by repsynth.gen.isb.gen_asm "
-            f"{isa.GENERATOR_VERSION} from {isa.instance_path(name)} (family sha256 {m['family_sha256'][:16]}). Do not edit.\n")
+    # Preserve the two pre-existing base-machine outputs byte-for-byte; their licence migration is outside WI-ASM-01.
+    legacy_output = name in ("bwm", "twm")
+    if legacy_output:
+        head = f"; {isa.NOTICE}\n; SPDX-License-Identifier: GPL-3.0-only\n"
+    else:
+        head = f"; {COPYRIGHT_NOTICE}\n; SPDX-License-Identifier: GPL-3.0-only\n"
+    head += (
+        f"; customasm instruction definition of {name}, generated by repsynth.gen.isb.gen_asm "
+        f"{isa.GENERATOR_VERSION} from {isa.instance_path(name)} (family sha256 {m['family_sha256'][:16]}). Do not edit.\n")
     cpu = head + ("#subruledef reg\n{\n    r{n: u4} => n`4\n}\n\n#ruledef\n{\n" + "\n".join(rules(m)) + "\n}\n\n"
                   f"#bankdef ram {{ #addr {ram['base']:#x}, #size {ram['size']:#x}, #outp 0 }}\n")
-    # round trip: every instruction over chosen operands
+    # Round trip: every instruction over chosen operands, using the codec as the byte-level oracle.
     lines, words = [], []
     pc = 0
+    step, scale = code["pc_step"], code["branch_scale"]
     for ins in m["instructions"]:
-        fmt = m["formats"][ins["format"]]
+        fmt = code["formats"][ins["format"]]
         for k, regs in enumerate([(0, 0, 0), (1, 2, 3), (15, 14, 13), (7, 8, 9)]):
             rd, ra, rb = regs
             n = ins["name"]
@@ -85,26 +125,53 @@ def render(name: str, root: Path = isa.ROOT) -> dict:
             elif f == "U":
                 fields, text = {"rd": rd, "ra": ra}, f"{n} r{rd}, r{ra}"
             elif f == "I":
-                hi, lo, _ = isa.field_spec(fmt, "imm")
-                imm = [0, -8, (1 << (hi - lo)) - 1, -(1 << (hi - lo))][k]
+                imm = [0, -8, fmt["imm"]["max"], fmt["imm"]["min"]][k]
                 fields, text = {"rd": rd, "ra": ra, "imm": imm}, f"{n} r{rd}, {imm}(r{ra})"
             elif f == "B":
-                off = [0, -1, 3, -(pc // 4)][k]
-                fields, text = {"ra": ra, "rb": rb, "imm": off}, f"{n} r{ra}, r{rb}, {pc + 4 * off:#x}"
+                off = [0, -1, 3, -(pc // scale)][k]
+                fields, text = {"ra": ra, "rb": rb, "imm": off}, f"{n} r{ra}, r{rb}, {pc + scale * off:#x}"
             elif n == "jal":
-                off = [0, 1, -2, 5][k] if pc >= 8 else [0, 1, 2, 5][k]
-                fields, text = {"rd": rd, "imm": off}, f"{n} r{rd}, {pc + 4 * off:#x}"
+                off = [0, 1, -2, 5][k] if pc >= 2 * scale else [0, 1, 2, 5][k]
+                fields, text = {"rd": rd, "imm": off}, f"{n} r{rd}, {pc + scale * off:#x}"
             else:
-                hi, lo, _ = isa.field_spec(fmt, "imm")
-                imm = [0, -1, (1 << (hi - lo)) - 1, -(1 << (hi - lo))][k]
+                imm = [0, -1, fmt["imm"]["max"], fmt["imm"]["min"]][k]
                 fields, text = {"rd": rd, "imm": imm}, f"{n} r{rd}, {imm}"
             lines.append(f"    {text}")
-            words.append(f"{isa.encode(m, n, **fields):08x} {n} " + " ".join(f"{a}={b}" for a, b in sorted(fields.items())))
-            pc += 4
+            encoded = codec.encode(code, f, {"op": ins["opcode"], **fields})
+            word = int.from_bytes(encoded, code["byte_order"])
+            words.append(f"{word:0{code['insn_bytes'] * 2}x} {n} " + " ".join(f"{a}={b}" for a, b in sorted(fields.items())))
+            pc += step
     rt = head.replace("instruction definition of", "encoding round-trip source of") + f"#include \"{name}.cpu.asm\"\n#bank ram\n" + "\n".join(lines) + "\n"
-    expect = "\n".join(words) + "\n"
+    if legacy_output:
+        expect = "\n".join(words) + "\n"
+    else:
+        expect_rows = list(words)
+        expect_rows[0] += f" # {COPYRIGHT_NOTICE}; SPDX-License-Identifier: CC-BY-SA-4.0"
+        expect = "\n".join(expect_rows) + "\n"
     d = f"gen/isb/targets/{name}"
     return {f"{d}/{name}.cpu.asm": cpu, f"{d}/roundtrip.asm": rt, f"{d}/roundtrip.expect": expect}
+
+
+def _default_names(root: Path) -> list[str]:
+    """Return only instances whose instruction and data models this generator supports."""
+    names = list(isa.instances(root)) + list(isa.param_instances(root))
+    supported = []
+    for name in names:
+        machine = isa.derive(name, root)
+        code = machine.get("code", {})
+        if code.get("class") != "fixed":
+            continue
+        # Minimal test doubles may expose only the encoding class. Production derivations are complete;
+        # render() always rechecks both contracts before emitting any output.
+        if "insn_bits" not in code or "data" not in machine:
+            supported.append(name)
+            continue
+        try:
+            _require_supported(machine)
+        except (codec.UnsupportedEncoding, datamodel.UnsupportedDataModel):
+            continue
+        supported.append(name)
+    return supported
 
 
 def main(argv=None) -> int:
@@ -115,7 +182,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     root = Path(a.root)
     bad = 0
-    for n in a.names or list(isa.instances(root)):
+    for n in a.names or _default_names(root):
         for rel, text in render(n, root).items():
             p = root / rel
             if a.check:

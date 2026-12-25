@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """Tier B generators as nodes of the dependency graph (DEP-01 to DEP-03; P7.1 to P7.4).
 
 Per instance <n> of the word machine family:
@@ -33,6 +33,7 @@ def _mod(name: str, root: Path = ROOT):
         sys.path.insert(0, str(root / GEN))
     s = importlib.util.spec_from_file_location(f"repsynth_isb_{name}", p)
     m = importlib.util.module_from_spec(s)
+    sys.modules[s.name] = m
     s.loader.exec_module(m)
     return m
 
@@ -61,7 +62,7 @@ def _outputs(kind: str, n: str | None, root: Path) -> dict:
 def nodes(root: Path = ROOT):
     from repsynth.graph import Node
     out = []
-    py = [sys.executable, "-m", "repsynth", "gen-one"]
+    py = ["python3", "-m", "repsynth", "gen-one"]
     isa_in = [f"{GEN}/isa.py", LANE_FILE]
     names = list(_instances(root))
     for n in names:
@@ -88,7 +89,9 @@ def nodes(root: Path = ROOT):
     p = list(_outputs("isb-patches", None, root))
     out.append(Node("isb-patches", FAMILY_ID, ["/generation/isb/instances"],
                     isa_in + [f"{GEN}/gen_qemu.py"] + [f"spec/reps/machine/{n}.yaml" for n in names], p,
-                    py + ["isb-patches"], kind="tier_b", edges=[("requires", o, f"{FAMILY_ID}#/generation/isb") for o in p]))
+                    py + ["isb-patches"], kind="tier_b",
+                    edges=[("implements", o, f"{FAMILY_ID}#/generation/isb") for o in p]
+                          + [("requires", o, f"{FAMILY_ID}#/generation/isb") for o in p]))
     if "bwm" in names:
         w = list(_outputs("isb-workloads", None, root))
         out.append(Node("isb-workloads", "bwm", ["/interfaces/memory_map"], isa_in + [f"{GEN}/gen_workloads.py", "spec/reps/machine/bwm.yaml"],

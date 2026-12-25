@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 # repsynth-os (MRD 9.7): derived builds of xv6-riscv and Linux (hmnsq/linux v6.12, the paras fork) with the Tier A
 # test programs, a static initramfs, and boots under the patched qemu-system-riscv64 with the OpenSBI bundled with
 # the pinned QEMU (P4.6, P4.7). Sources and build trees stay in the run folder.

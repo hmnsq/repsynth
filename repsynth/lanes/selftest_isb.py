@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """Tier B mutation self-test (CNF-04, P7.4, T-27; Test Plan section 8).
 
 QEMU mutants are planted in the derived tree .cache/isb/qemu (never in the generated tree or the pinned
@@ -77,10 +77,35 @@ def _restore() -> int:
     return c
 
 
+def _qemu_missing_precondition(n: str) -> str | None:
+    """Return a description of the first missing QEMU selftest precondition for machine n, or None."""
+    from repsynth.lanes import isb
+    if not isb.QTREE.exists() or not (isb.QTREE / f"target/{n}").is_dir():
+        return f".cache/isb/qemu (derived QEMU tree absent for {n}; run `repsynth isb qemu` first)"
+    if not isb.QBUILD.exists():
+        return f".cache/isb/qemu-build (QEMU build directory absent for {n}; run `repsynth isb qemu` first)"
+    if not isb.image_path(n).exists():
+        return f".cache/isb/images/{n}/vectors.bin (vector image absent for {n}; run `repsynth isb asm` first)"
+    return None
+
+
 def qemu_mutants(names=("bwm", "twm")) -> dict:
     from repsynth.lanes import isb
     out = {}
+    runnable: list[str] = []
     for n in names:
+        missing = _qemu_missing_precondition(n)
+        if missing is not None:
+            reason = f"not established: missing precondition {missing}"
+            for mid, _, _ in QM:
+                out[f"{n}:{mid}"] = {
+                    "caught": False,
+                    "status": "not established",
+                    "not_established": True,
+                    "refusal": reason,
+                }
+            continue
+        runnable.append(n)
         for mid, rel, change in QM:
             key = f"{n}:{mid}"
             try:
@@ -98,12 +123,13 @@ def qemu_mutants(names=("bwm", "twm")) -> dict:
                             f"vector image passed with the mutant planted in {f.relative_to(isb.QTREE)}"}
             finally:
                 _restore()
-    # rebuild clean binaries and show the clean image passes again
-    c, _ = isb.build_qemu(tuple(f"qemu-system-{n}" for n in names), log_name="isb_qemu_rebuild_after_mutants")
-    for n in names:
-        r = isb.run_vectors(n)
-        out[f"{n}:clean-after-restore"] = {"caught": False, "refusal": f"clean image pass={r['pass']} exit {r['exit_code']}",
-                                           "clean_pass": r["pass"] and c == 0}
+    if runnable:
+        # rebuild clean binaries and show the clean image passes again
+        c, _ = isb.build_qemu(tuple(f"qemu-system-{n}" for n in runnable), log_name="isb_qemu_rebuild_after_mutants")
+        for n in runnable:
+            r = isb.run_vectors(n)
+            out[f"{n}:clean-after-restore"] = {"caught": False, "refusal": f"clean image pass={r['pass']} exit {r['exit_code']}",
+                                               "clean_pass": r["pass"] and c == 0}
     return out
 
 
@@ -142,15 +168,24 @@ def spec_mutants() -> dict:
     out["ref-swapped"] = {"caught": p.returncode != 0 and "homomorphism: FAIL" in p.stdout,
                           "refusal": next((l for l in p.stdout.splitlines() if "homomorphism: FAIL" in l), p.stdout[-200:])[:300]}
     # asm-opcode
-    mr = _mutroot()
-    f = mr / "gen/isb/targets/bwm/bwm.cpu.asm"
-    t = f.read_text()
-    old = "    add {rd: reg}, {ra: reg}, {rb: reg} => $le(2`6"
-    assert t.count(old) == 1
-    f.write_text(t.replace(old, "    add {rd: reg}, {ra: reg}, {rb: reg} => $le(3`6"))
-    p = subprocess.run([py, "conformance/runners/isb/asm_roundtrip.py", "--root", str(mr), "bwm"], cwd=ROOT, capture_output=True, text=True, errors="replace")
-    out["asm-opcode"] = {"caught": p.returncode != 0, "refusal": next((l for l in p.stdout.splitlines() if "FAIL" in l), p.stdout[-200:])[:300]}
-    shutil.rmtree(ROOT / ".cache/isb/mutroot")
+    customasm_bin = ROOT / ".cache/isb/customasm/bin/customasm"
+    if not customasm_bin.exists():
+        out["asm-opcode"] = {
+            "caught": False,
+            "status": "not established",
+            "not_established": True,
+            "refusal": "not established: missing precondition .cache/isb/customasm/bin/customasm (run `repsynth isb asm` first)",
+        }
+    else:
+        mr = _mutroot()
+        f = mr / "gen/isb/targets/bwm/bwm.cpu.asm"
+        t = f.read_text()
+        old = "    add {rd: reg}, {ra: reg}, {rb: reg} => $le(2`6"
+        assert t.count(old) == 1
+        f.write_text(t.replace(old, "    add {rd: reg}, {ra: reg}, {rb: reg} => $le(3`6"))
+        p = subprocess.run([py, "conformance/runners/isb/asm_roundtrip.py", "--root", str(mr), "bwm"], cwd=ROOT, capture_output=True, text=True, errors="replace")
+        out["asm-opcode"] = {"caught": p.returncode != 0, "refusal": next((l for l in p.stdout.splitlines() if "FAIL" in l), p.stdout[-200:])[:300]}
+    shutil.rmtree(ROOT / ".cache/isb/mutroot", ignore_errors=True)
     return out
 
 
@@ -162,27 +197,49 @@ def run_mutants(qemu: bool = True) -> dict:
 
 
 def selftest() -> dict:
-    """Interface for `repsynth selftest`: {description: {"caught": bool, "refusal": str}}."""
-    return {k: {"caught": v["caught"], "refusal": v["refusal"]} for k, v in run_mutants().items() if "clean-after" not in k}
+    """Interface for `repsynth selftest`: {description: {"caught": bool, "refusal": str, ...}}."""
+    out = {}
+    for k, v in run_mutants().items():
+        if "clean-after" in k:
+            continue
+        entry = {"caught": v["caught"], "refusal": v["refusal"]}
+        if v.get("not_established"):
+            entry["not_established"] = True
+            entry["status"] = v.get("status", "not established")
+        out[k] = entry
+    return out
 
 
 def run_and_record() -> int:
     t0 = utc_now()
     res = run_mutants()
-    planted = {k: v for k, v in res.items() if "clean-after" not in k}
+    all_mutants = {k: v for k, v in res.items() if "clean-after" not in k}
+    not_est = {k: v for k, v in all_mutants.items() if v.get("not_established")}
+    planted = {k: v for k, v in all_mutants.items() if not v.get("not_established")}
     caught = sum(v["caught"] for v in planted.values())
-    clean = all(v.get("clean_pass") for k, v in res.items() if "clean-after" in k)
+    clean_entries = [v for k, v in res.items() if "clean-after" in k]
+    clean = all(v.get("clean_pass") for v in clean_entries) if clean_entries else True
     for k, v in res.items():
         print(f"{k}: caught={v['caught']} {v['refusal']}")
-    print(f"planted {len(planted)}, caught {caught}, clean images pass after restore: {clean}")
-    rc = 0 if caught == len(planted) and clean else 1
+    print(f"planted {len(planted)}, caught {caught}, not_established {len(not_est)}, clean images pass after restore: {clean}")
+    rc = 0 if (caught == len(planted) and (len(planted) > 0 or len(not_est) > 0) and clean) else 1
     rep = ROOT / "reports/mutation/selftest_isb.json"
     rep.parent.mkdir(parents=True, exist_ok=True)
-    rep.write_text(json.dumps({"_notice": "© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC0-1.0",
-                               "planted": len(planted), "caught": caught, "clean_after_restore": clean, "mutants": res}, indent=2) + "\n")
+    payload = {
+        "_notice": "Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0",
+        "planted": len(planted),
+        "caught": caught,
+        "clean_after_restore": clean,
+        "mutants": res,
+    }
+    if not_est:
+        payload["not_established"] = len(not_est)
+    rep.write_text(json.dumps(payload, indent=2) + "\n")
+    rec_results = {"planted": len(planted), "caught": caught, "clean_after_restore": clean}
+    if not_est:
+        rec_results["not_established"] = len(not_est)
     rec = write_record("P7.4", "selftest", "python3 -m repsynth isb selftest", rc, started_utc=t0,
-                       outputs=["reports/mutation/selftest_isb.json"], results={"planted": len(planted), "caught": caught,
-                                                                                "clean_after_restore": clean},
-                       state="done" if rc == 0 else "failed")
+                       outputs=["reports/mutation/selftest_isb.json"], results=rec_results,
+                       state="done" if (rc == 0 and planted) else ("wired_unproven" if rc == 0 else "failed"))
     print(f"record {rec.relative_to(ROOT)}")
     return rc

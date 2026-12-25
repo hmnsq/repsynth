@@ -1,5 +1,5 @@
-/* © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
- * SPDX-License-Identifier: GPL-3.0-or-later
+/* Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+ * SPDX-License-Identifier: GPL-3.0-only
  * Driver for the author's traced build of APCISR (hindawiai/hindawi2026.10 docs/trace/apcisr/src: the original
  * acii2csr.c with two APCISR_TRACE lines that record state and change nothing else). For each input line (hex
  * ACII bytes) it runs acii2cisr() and prints, as one JSON line, every trace record: the cursors matrik, lipik,

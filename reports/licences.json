@@ -1,5 +1,5 @@
 {
-  "_notice": "© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC0-1.0",
+  "_notice": "Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0",
   "generator": "repsynth.lanes.intake 0.3.0",
   "method": "Each tool's licence files are read from its upstream repository at the commit recorded (a tree-less shallow clone, then git show of the root licence files), from the Debian copyright file of the installed package, or from the installed Python distribution's licence files. Identifiers are established only from the text of those files (classify_licence).",
   "tools": [
@@ -86,7 +86,7 @@
       "sources": [
         {
           "source": "https://github.com/bminor/binutils-gdb",
-          "command": "git -c credential.helper= -c clone -q --depth 1 --filter=tree:0 --no-checkout https://github.com/bminor/binutils-gdb /home/user/build/repsynth/.cache/licences/GNU_binutils/bminor__binutils-gdb",
+          "command": "git -c credential.helper= -c clone -q --depth 1 --filter=tree:0 --no-checkout https://github.com/bminor/binutils-gdb <REPO_ROOT>/.cache/licences/GNU_binutils/bminor__binutils-gdb",
           "exit_code": 128,
           "state": "not fetched",
           "stderr_tail": "remote: Invalid username or token. Password authentication is not supported for Git operations.\nfatal: Authentication failed for 'https://github.com/bminor/binutils-gdb/'",

@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """RC7 INGEST: GNU userland through BURP and paras (ARCHITECTURE_SPINE.md RC7). BOUNDARY: runs only when the author
 releases ingestion (REPSYNTH_INGEST=released); otherwise every entry point refuses and says so.
 

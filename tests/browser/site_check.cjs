@@ -1,4 +1,4 @@
-// © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: GPL-3.0-only
 // GLB-03, WEB-01: every page opens from file:// (no server) on a desktop and a phone profile without errors;
 // the Numbers page computes every operation of every representation and width, and every result agrees with
 // the page's independent BigInt implementation. Prints one JSON line; exit 0 only when all hold.

@@ -1,0 +1,6 @@
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0
+# Paths left out of the public tree (R1.3 hybrid). Raw logs stay byte for byte (doc 13 section 7.5),
+# so they are not rewritten; they and the 0.3.0 intake test output live in the private evidence bundle.
+# release/EXCLUDED.sha256 lists each left-out file with its sha256 so the bundle can be checked.
+records/logs/
+sources/package_0.3.0_test/

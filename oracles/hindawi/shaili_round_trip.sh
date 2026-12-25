@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 # Runs Chintamani's own Hindawi drivers (Hindawi/hindrv: hincc, hin2std, std2hin), as built by Hindawi 2026.10's
 # scripts/build.sh in .build/chintamani of the exported work tree, on the shailis' own Hindi samples
 # (Hindawi/samples/*.uhin). Each sample runs in its own scratch folder because the drivers write fixed temporary

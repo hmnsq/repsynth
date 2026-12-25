@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 # Runs AyeHandSum through its own drivers inside AyeVDI's sourcefrom environment, activated with the command the
 # statutory header of every AyeHandSum script prints:
 #   ayesh=$(tempfile) && wget https://bit.ly/ayevdi-sfrom-init -O${ayesh} -q && . ${ayesh}

@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """Item F, dynamic linking (written, not run). Text checks of the generated binutils, GCC and glibc pieces, and
 arithmetic checks of the pc-relative sequence and the PLT encodings against the family's own encoder (isa.encode).
 The real proof is the laptop run: lanes/wmlinux.py bwm --step userland, then the boot with /usr/bin/dyncheck.

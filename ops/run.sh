@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 # One command: ops/run.sh --iteration <N> [--native] [--fresh]
 #   default  builds the kept containers once (repsynth doctor --build) and runs every step inside them;
 #   --native runs on the current machine (used on build machines that already carry the tools).
@@ -20,7 +20,7 @@ while [ $# -gt 0 ]; do
   esac
 done
 [ -n "$ITERATION" ] || { echo "give --iteration <N>, for example --iteration I1" >&2; exit 2; }
-echo "© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. repsynth, iteration $ITERATION"
+echo "Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. repsynth, iteration $ITERATION"
 if [ -n "$NATIVE" ]; then
   exec python3 -m repsynth run --iteration "$ITERATION" --native $FRESH
 fi

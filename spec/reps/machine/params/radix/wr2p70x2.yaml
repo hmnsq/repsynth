@@ -1,0 +1,14 @@
+_notice: 'Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0'
+# What this file is: a radix LARGER than the host word (DES-REPR-105; MRD REP-02, REP-03): radix 2^70, two digits,
+# radix complement. Each digit takes 70 bits and spans 2 limbs of 64; the word is 4 limbs. Every code is valid.
+id: wr2p70x2
+parameters:
+  numeric: positional
+  radix: 1180591620717411303424
+  digits: 2
+  alphabet: standard
+  interpretation: complement
+  storage_encoding: residue
+  address_bits: 64
+  limb_bits: 64
+  title: "Word machine of two digits of radix 2^70"

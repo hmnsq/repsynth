@@ -1,4 +1,4 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC-BY-SA-4.0
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0
 produced:
 - spec/schema/application.schema.json, the application specification interface (APP-01)
 - repsynth/lanes/apps.py (`repsynth apps`): proposes each representation that covers the kernel's values on each profile and measures it as a whole program in QEMU with the Tier A lane's tools

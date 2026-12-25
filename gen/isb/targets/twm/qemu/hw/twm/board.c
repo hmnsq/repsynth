@@ -1,5 +1,5 @@
 /*
- * © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
+ * Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
  * SPDX-License-Identifier: GPL-2.0-or-later
  *
  * twm-board: RAM, a 16550 UART and the sifive_test finisher (interfaces/memory_map).

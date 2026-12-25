@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """WP-G1: substrate synthesis. Given a system or an algorithm, choose the substrates that can realise it, with the
 MRD 9.12 class and the evidence for each, best first.
 

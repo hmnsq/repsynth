@@ -1,5 +1,5 @@
-/* © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
- * SPDX-License-Identifier: GPL-3.0-or-later
+/* Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+ * SPDX-License-Identifier: GPL-3.0-only
  *
  * Runner for a generated AyeHandSum codec (P2.2): reads one hexadecimal digest per line on standard input and
  * writes "<encoding>\t<decoding of that encoding>" per line. Built natively and for WebAssembly (wasm32-wasi)

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hmnsq.github.io/repsynth/spec/schema/machine_device.schema.json",
+  "title": "repsynth declared device specification (DES-DEV-201)",
+  "$comment": "Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0",
+  "type": "object",
+  "required": ["device", "version", "model", "primitives", "register_shift", "registers", "size", "interrupts"],
+  "additionalProperties": false,
+  "properties": {
+    "_notice": {"type": "string"},
+    "device": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+    "version": {"type": "string", "minLength": 1},
+    "model": {"type": "string", "minLength": 1},
+    "primitives": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"}
+    },
+    "register_shift": {"type": "integer", "minimum": 0},
+    "dma_bits": {"type": "integer", "minimum": 1},
+    "registers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "offset", "bits", "access", "primitive", "meaning"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "offset": {"type": "integer", "minimum": 0},
+          "bits": {"type": "integer", "minimum": 1},
+          "access": {"enum": ["ro", "wo", "rw"]},
+          "primitive": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+          "reset": {"type": "integer", "minimum": 0},
+          "meaning": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "size": {"type": "integer", "minimum": 1},
+    "interrupts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "level", "meaning"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+          "level": {"type": "boolean"},
+          "meaning": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  }
+}

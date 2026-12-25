@@ -1,4 +1,4 @@
-<!-- © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<!-- Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0 -->
 # Issue text for hmnsq/burp: Tagalog round trip is not exact for Python keywords
 
 BURP 2026.10.1 (burp-ilm). Commands, run on the harness's tracked sources:

@@ -1,0 +1,15 @@
+_notice: 'Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0'
+# What this file is: the parameters of the instance twm41, the only hand-written part of it (DES-WM-INST-101); the
+# instance specification spec/reps/machine/twm41.yaml is generated from them by gen/isb/instantiate.py.
+# Filled in phase 5 from docs/build/02_DESIGN.md, Part C.2. The family and numeric specifications are not changed
+# (finding F-13): the width is declared here, since the numeric operations are defined for any width.
+id: twm41
+parameters:
+  numeric: balanced_ternary
+  radix: 3
+  digits: 41        # 3^41 > 2^64: every 64-bit integer is a value (Part G.1; from_ac/Q-009)
+  storage_encoding: pair
+  address_bits: 64
+  limb_bits: 64
+  system: spec/reps/system/twm41.yaml   # the core, the binary memory and the translator between them (Part G)
+  title: "Balanced ternary word machine of 41 trits, with binary memory through a translator"

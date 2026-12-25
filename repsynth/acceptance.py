@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """Acceptance commands of the spine's packets (Build Plan accepted_when), each writing a run record
 and the packet's status file. Usage: python3 -m repsynth.acceptance <packet>"""
 from __future__ import annotations
@@ -162,41 +162,91 @@ def p5_9():
     return rc
 
 
+def _d2_state(results: dict, blocked: list[str]) -> str:
+    """Do not call the four-change demonstrator done while any case is blocked or unrun."""
+    if any(rc != 0 for rc in results.values()):
+        return "failed"
+    if blocked or set(results) != {"a", "b", "c", "d"}:
+        return "wired_unproven"
+    return "done"
+
+
+def _d2_exit_code(state: str) -> int:
+    """An incomplete or failed acceptance must not exit successfully."""
+    return 0 if state == "done" else 1
+
+
+def _packet_is_done(packet: str, root: Path = ROOT) -> bool:
+    try:
+        return json.loads((root / "reports" / "status" / f"{packet}.json").read_text(encoding="utf-8")).get("state") == "done"
+    except (OSError, json.JSONDecodeError):
+        return False
+
+
+def _clone_d2_worktree(work: Path, root: Path = ROOT) -> dict:
+    """Clone the committed source snapshot and retain clone errors instead of raising before the run record."""
+    try:
+        result = subprocess.run(["git", "clone", "-q", str(root), str(work)],
+                                capture_output=True, text=True)
+        return {"exit_code": result.returncode, "stdout": result.stdout, "stderr": result.stderr}
+    except OSError as exc:
+        return {"exit_code": 127, "stdout": "", "stderr": f"{type(exc).__name__}: {exc}"}
+
+
 def p3_5():
-    """D2 over software artefacts for the changes that exist; (a) and (b) are blocked until P1.7 and P1.6."""
+    """D2 over software artefacts; each case runs only when its declared source/build prerequisites are done."""
     t0 = utc_now()
     work = ROOT / ".cache" / "tmp" / "d2"
     if work.exists():
         shutil.rmtree(work)
     work.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["git", "clone", "-q", str(ROOT), str(work)], check=True)
-    subprocess.run([PY, "-m", "repsynth", "gen"], cwd=work, capture_output=True)
+    clone = _clone_d2_worktree(work)
     res = {}
-    for c in ("c", "d"):
-        rc, o = _sh([PY, "-m", "repsynth", "impact", c, "--confirm"], cwd=work)
-        res[c] = rc
-    for p in (work / "reports" / "impact").glob("*.json"):
-        dst = ROOT / "reports" / "impact" / p.name
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy(p, dst)
     blocked = []
-    for c, why in (("a", "P1.7 (AyeHandSum not located)"), ("b", "P1.6 and P6.3 (APCISR grid specification and derived build)")):
-        try:
-            from .impact_cases import resolve_change
-            resolve_change(c, ROOT)
-        except NotImplementedError:
-            blocked.append(why)
-    ok_cd = all(v == 0 for v in res.values())
-    state = "wired_unproven" if ok_cd and blocked else ("done" if ok_cd else "failed")
-    rec = write_record("P3.5", "acceptance", "repsynth impact c|d --confirm (in a clone)", 0 if ok_cd else 1, started_utc=t0,
-                       outputs=list((ROOT / "reports" / "impact").glob("*.json")), results=res, state=state)
-    write_status("P3.5", state, [rec.relative_to(ROOT)],
-                 ("Changes (c) new operation and (d) trit encoding regenerate exactly their expected sets (predicted = observed = expected) and the baseline is restored; "
-                  "changes (a) and (b) are not run yet.") if ok_cd else "A DEP-05 change did not regenerate exactly its expected set.", blocked)
-    # P3.4 rides on the same runs: predicted equals observed for every case run
-    write_status("P3.4", "done" if ok_cd else "failed", [rec.relative_to(ROOT)],
-                 "repsynth impact predicts artefacts and conformance cells before the build; post-build confirmation shows predicted equal to observed for cases (c) and (d)." if ok_cd else "Prediction differed from observation.")
-    return 0 if ok_cd else 1
+    generation_exit = None
+    if clone["exit_code"] != 0:
+        res["clone"] = clone["exit_code"]
+    else:
+        gen = subprocess.run([PY, "-m", "repsynth", "gen"], cwd=work, capture_output=True, text=True)
+        generation_exit = gen.returncode
+    prerequisites = {
+        "a": (("P1.7",), "AyeHandSum extraction/validation"),
+        "b": (("P1.6", "P6.3"), "APCISR Devanagari derived build"),
+        "c": (("P2.3",), "software differential conformance"),
+        "d": (("P2.3",), "software differential conformance"),
+    }
+    if clone["exit_code"] == 0 and generation_exit != 0:
+        res["generation"] = generation_exit
+    elif clone["exit_code"] == 0:
+        for case in ("a", "b", "c", "d"):
+            required, label = prerequisites[case]
+            missing = [packet for packet in required if not _packet_is_done(packet)]
+            if missing:
+                blocked.append(f"case {case}: {label} requires " + ", ".join(missing) + " in done state")
+                continue
+            rc, _ = _sh([PY, "-m", "repsynth", "impact", case, "--confirm"], cwd=work)
+            res[case] = rc
+    for report in (work / "reports" / "impact").glob("*.json"):
+        dst = ROOT / "reports" / "impact" / report.name
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(report, dst)
+    state = _d2_state(res, blocked)
+    rc = _d2_exit_code(state)
+    summary = ("All four DEP-05 changes regenerated exactly their expected sets; baseline build and restoration succeeded."
+               if state == "done" else
+               "Executed cases passed, but one or more DEP-05 cases remain blocked/unrun; see blocked_by and retained records."
+               if state == "wired_unproven" else
+               "A DEP-05 case or graph generation failed; inspect retained impact records.")
+    rec = write_record("P3.5", "acceptance", "repsynth impact a|b|c|d --confirm (eligible cases in a clone)",
+                       rc, started_utc=t0, outputs=list((ROOT / "reports" / "impact").glob("*.json")),
+                       results={"cases": res, "blocked": blocked, "state": state,
+                                "generation_exit": generation_exit, "clone": clone}, state=state)
+    write_status("P3.5", state, [rec.relative_to(ROOT)], summary, blocked)
+    # P3.4 is verified only for all four cases; partial successful comparisons remain unproven.
+    write_status("P3.4", state, [rec.relative_to(ROOT)],
+                 ("Prediction equals observation for all four DEP-05 cases, with successful builds and baseline restoration."
+                  if state == "done" else summary), blocked)
+    return rc
 
 
 PACKETS = {"P1.1": p1_1, "P1.2": p1_2, "P1.3": p1_3, "P1.4": p1_4, "P2.1": p2_1, "P2.3": p2_3, "P2.4": p2_4,

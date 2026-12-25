@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """P8.1: application specifications validate, planted defects are refused with their path, and the example's
 representation choices are measured and verified (every program reproduced the Python-integer outputs)."""
 import copy

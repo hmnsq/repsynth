@@ -1,5 +1,5 @@
-// © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+// SPDX-License-Identifier: GPL-3.0-only
 //
 // Harness for the Verilated co-simulation platform (P5.5, P5.11). It loads a static RV32 ELF exactly as
 // a Linux loader would (every PT_LOAD segment at its address, .bss zeroed), places the trap stub at

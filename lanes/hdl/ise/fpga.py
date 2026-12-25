@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """Spartan-3A build of the soft core (WP-D2).
 
 Usage: python3 lanes/hdl/ise/fpga.py [--part xc3s700a-4-fg484] [--clk-pin E12] [--yosys-only]
@@ -36,14 +36,14 @@ def fw_hex():
 
 def ise_files(part: str, clk_pin: str):
     srcs = sources()
-    (OUT / "project.tcl").write_text("# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: GPL-3.0-or-later\n"
+    (OUT / "project.tcl").write_text("# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: GPL-3.0-only\n"
         "# Xilinx ISE 14.7: xtclsh project.tcl\n"
         f"project new repsynth_core.xise\nproject set family Spartan3A\nproject set device {part.split('-')[0]}\n"
         f"project set package {part.split('-')[2]}\nproject set speed -{part.split('-')[1]}\n"
         "project set \"Preferred Language\" Verilog\n"
         + "".join(f"xfile add \"{s}\"\n" for s in srcs) + "xfile add board.ucf\nproject set top fpga_top\n"
         "process run \"Generate Programming File\"\nproject close\n")
-    (OUT / "board.ucf").write_text("# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC0-1.0\n"
+    (OUT / "board.ucf").write_text("# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0\n"
         "# EDIT for the author's board. Defaults: Spartan-3A Starter Kit (50 MHz oscillator); confirm against its manual.\n"
         f'NET "clk" LOC = "{clk_pin}" | IOSTANDARD = LVCMOS33;\nNET "clk" TNM_NET = "clk";\nTIMESPEC "TS_clk" = PERIOD "clk" 20 ns HIGH 50%;\n'
         'NET "btn_reset" LOC = "T14" | IOSTANDARD = LVCMOS33;\nNET "uart_tx" LOC = "E15" | IOSTANDARD = LVCMOS33;\n'

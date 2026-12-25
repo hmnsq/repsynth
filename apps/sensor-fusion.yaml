@@ -1,4 +1,4 @@
-_notice: "© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC0-1.0"
+_notice: "Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0"
 # The first application specification (P8.1). It follows the example received on 6 November
 # (origin/received-2026-11-06: applications/example_app_spec.yaml, "Low-latency sensor fusion"), with its kernel
 # written out so the harness can measure it: three readings weighted, summed with a bias, and compared with a

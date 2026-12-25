@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """repsynth doctor (P0.1, CLI-04): timed, installs nothing on the host, reports what is missing;
 doctor --build builds every container once and keeps it."""
 from __future__ import annotations

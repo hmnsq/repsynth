@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """PRV-01, PRF-01: every run record in records/ validates against spec/schema/run_record.schema.json; a record
 in state done has exit code 0; every run step written by the runner after PRF-01 landed carries resources."""
 import json

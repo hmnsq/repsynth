@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 # repsynth-base (MRD 9.7): Python, build tools, Ninja, the JSON Schema validator, Hypothesis, Z3,
 # clang and lld for WebAssembly, Node.js for the WebAssembly runner, and the Docker client so the
 # runner can start the other kept containers as siblings. Upstream image: docker.io/library/ubuntu:24.04.

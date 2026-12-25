@@ -1,5 +1,5 @@
-# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.
-# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.
+# SPDX-License-Identifier: GPL-3.0-only
 """P4.1 allocation ledger (ISA-01, ISA-02, ISA-04).
 
 Allocates R-type encodings in the RISC-V custom opcode space for every specification
@@ -37,7 +37,7 @@ sys.path.insert(0, str(ROOT))
 from repsynth.spec import load_spec, spec_sha256  # noqa: E402
 
 GENERATOR = "repsynth.ledger.allocate 0.3.0"
-NOTICE = "© 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI. SPDX-License-Identifier: CC0-1.0"
+NOTICE = "Copyright © 1993-2026 Abhishek Choudhary. All rights reserved. SPDX-License-Identifier: CC-BY-SA-4.0"
 LEDGER = ROOT / "ledger" / "allocations"
 EXTFILE = ROOT / "ledger" / "extensions.yaml"
 REPORT = ROOT / "ledger" / "collisions.json"
@@ -157,8 +157,8 @@ def init_extensions(path: Path, vendors, standard) -> list[str]:
                                     "appended, never reordered); fixed once written"}
         added.append(sid)
     if added:
-        path.write_text("# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.\n"
-                        "# SPDX-License-Identifier: CC0-1.0\n"
+        path.write_text("# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.\n"
+                        "# SPDX-License-Identifier: CC-BY-SA-4.0\n"
                         "# Extension slots of the allocation ledger (ISA-04). Written once by ledger/allocate.py.\n"
                         + yaml.safe_dump(data, sort_keys=False, allow_unicode=True, width=120), encoding="utf-8")
     return added
@@ -193,8 +193,8 @@ def render_op(ctx: dict, root: Path = ROOT) -> dict:
                  "allocated_in": ctx["version"]}
     entry["semantics_slice_sha256"] = ctx["slice_sha256"]
     entry["generator"] = GENERATOR
-    head = ("# © 1993–2026 Abhishek Choudhary. All rights reserved. AyeAI.\n"
-            "# SPDX-License-Identifier: CC0-1.0\n"
+    head = ("# Copyright © 1993-2026 Abhishek Choudhary. All rights reserved.\n"
+            "# SPDX-License-Identifier: CC-BY-SA-4.0\n"
             "# Allocation ledger entry (ISA-04). The encoding fields are never moved once written; the slice\n"
             "# hash records the operation semantics (including the active encoding) last checked against it.\n")
     return {rel: head + yaml.safe_dump(entry, sort_keys=False, allow_unicode=True, width=120)}
