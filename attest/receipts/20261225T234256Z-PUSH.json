@@ -1,0 +1,22 @@
+{
+ "gate": "PUSH",
+ "reason": "Publish RepSynth r8 per principal intent cmsg_01QKyxkwGkS6BkRFmpjMGyhfGeLMfj9EhAYw6pqfjVRCiq 2026-12-25 17:24 IST",
+ "utc": "20261225T234256Z",
+ "commit": "4676b2de771ba18faf43d10d13afe7eaf5c61366",
+ "author_verified": false,
+ "note": "",
+ "known_failures": [
+  "tests/os/test_apt.py::test_apt_runs_on_machine",
+  "tests/os/test_apt.py::test_dpkg_runs_on_machine",
+  "tests/os/test_apt.py::test_handover_transcript",
+  "tests/os/test_selfhost.py::test_cross_build_make",
+  "tests/os/test_selfhost.py::test_native_as_runs_on_machine",
+  "tests/os/test_selfhost.py::test_native_gcc_compiles_hello",
+  "tests/os/test_virtio_boot.py::test_ping_gateway",
+  "tests/os/test_virtio_boot.py::test_root_on_virtio",
+  "tests/os/test_virtio_boot.py::test_uart_interrupt_counted",
+  "tests/os/test_wmlinux.py::test_first_login_transcript",
+  "tests/os/test_wmlinux.py::test_gcc_final_builds_libstdcxx"
+ ],
+ "known_failures_note": "11 unfinished placeholder tests recorded as known failures (Gate 4, ruling 2B)"
+}
