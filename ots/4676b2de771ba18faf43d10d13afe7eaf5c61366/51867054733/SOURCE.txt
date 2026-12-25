@@ -1,0 +1,5 @@
+workflow=Git commit OpenTimestamps provenance
+run_id=51867054733
+run_url=https://github.com/hmnsq/repsynth/actions/runs/51867054733
+artifact=ots-4676b2de771ba18faf43d10d13afe7eaf5c61366-51867054733
+committed_back_utc=2026-12-25T23:53:44Z
