@@ -1,0 +1,136 @@
+name: Git commit OpenTimestamps provenance
+
+on:
+  push:
+    branches:
+      - "**"
+  workflow_dispatch:
+    inputs:
+      commit_sha:
+        description: "Commit SHA to timestamp (defaults to the workflow-triggering commit)"
+        required: false
+        type: string
+
+# v2 (23 Dec 2026): each run also commits its proof back into the repo at ots/<commit>/<run_id>/,
+# beside the CI artifact. Loop-safe: commits made with GITHUB_TOKEN do not start workflow runs,
+# and pushes whose head commit message carries [ots-proof] are skipped.
+# Source: v1 = sanguine-knight/conversation-log .github/workflows/commit-ots-provenance.yml (sha256 66b5ec53...67fa).
+permissions:
+  contents: write
+
+concurrency:
+  group: commit-ots-${{ github.repository }}-${{ inputs.commit_sha || github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  stamp:
+    name: Stamp Git commit with Misty DOI / OpenTimestamps
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    if: github.event_name != 'push' || (github.ref_type == 'branch' && !contains(github.event.head_commit.message, '[ots-proof]'))
+    steps:
+      - name: Check out target commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.commit_sha || github.sha }}
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Misty DOI with OpenTimestamps support
+        run: python -m pip install "misty-doi[ots]==1.2.0"
+
+      - name: Prepare immutable commit descriptor
+        id: target
+        env:
+          TARGET_SHA: ${{ inputs.commit_sha || github.sha }}
+          REPOSITORY: ${{ github.repository }}
+          REF_NAME: ${{ github.ref_name }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          mkdir -p provenance
+          TARGET_SHA="$(git rev-parse "${TARGET_SHA}^{commit}")"
+          {
+            printf 'repository=%s\n' "$REPOSITORY"
+            printf 'commit=%s\n' "$TARGET_SHA"
+            printf 'ref=%s\n' "$REF_NAME"
+            printf 'event=%s\n' "$EVENT_NAME"
+            printf 'commit_time_utc=%s\n' "$(git show -s --format=%cI "$TARGET_SHA")"
+            printf 'timestamp_requested_utc=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          } > provenance/commit.txt
+          echo "sha=$TARGET_SHA" >> "$GITHUB_OUTPUT"
+          cat provenance/commit.txt
+
+      - name: Create OpenTimestamps proof
+        run: |
+          set -euo pipefail
+          misty ots stamp provenance/commit.txt
+          test -s provenance/commit.txt.ots
+          sha256sum provenance/commit.txt provenance/commit.txt.ots > provenance/SHA256SUMS
+
+      - name: Publish timestamp evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ots-${{ steps.target.outputs.sha || github.sha }}-${{ github.run_id }}
+          path: provenance/
+          if-no-files-found: error
+          retention-days: 400
+
+      - name: Commit the proof back into the repo (ots/<commit>/<run_id>/)
+        id: commitback
+        env:
+          TARGET_SHA: ${{ steps.target.outputs.sha }}
+          BRANCH: ${{ github.ref_name }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          test -s provenance/commit.txt.ots
+          out="$RUNNER_TEMP/out"
+          git clone -q --depth 20 --branch "$BRANCH" \
+            "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" "$out"
+          dest="ots/${TARGET_SHA}/${RUN_ID}"
+          mkdir -p "$out/$dest"
+          cp provenance/commit.txt provenance/commit.txt.ots provenance/SHA256SUMS "$out/$dest/"
+          {
+            printf 'workflow=%s\n' "$GITHUB_WORKFLOW"
+            printf 'run_id=%s\n' "$RUN_ID"
+            printf 'run_url=%s/%s/actions/runs/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$RUN_ID"
+            printf 'artifact=ots-%s-%s\n' "$TARGET_SHA" "$RUN_ID"
+            printf 'committed_back_utc=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          } > "$out/$dest/SOURCE.txt"
+          cd "$out"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$dest"
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -q -m "ots: proof for ${TARGET_SHA:0:12} run ${RUN_ID} [ots-proof]"
+          for i in 1 2 3 4 5; do
+            git push -q origin "HEAD:${BRANCH}" && { echo "proof_commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"; exit 0; }
+            git pull -q --rebase origin "$BRANCH" || exit 1
+            sleep $((i*5))
+          done
+          exit 1
+
+      - name: Summarize timestamp evidence
+        if: always()
+        run: |
+          {
+            echo "## Git commit OpenTimestamps provenance"
+            echo
+            echo "- Repository: ${GITHUB_REPOSITORY}"
+            echo "- Commit: ${{ steps.target.outputs.sha || github.sha }}"
+            echo "- Workflow run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            if [ -s provenance/commit.txt.ots ]; then
+              echo "- OTS proof: generated"
+              echo "- Descriptor SHA-256: $(sha256sum provenance/commit.txt | cut -d' ' -f1)"
+              echo "- OTS SHA-256: $(sha256sum provenance/commit.txt.ots | cut -d' ' -f1)"
+              echo "- Proof in repo: ots/${{ steps.target.outputs.sha }}/${GITHUB_RUN_ID}/ (commit ${{ steps.commitback.outputs.proof_commit || 'not committed' }})"
+            else
+              echo "- OTS proof: NOT GENERATED"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
